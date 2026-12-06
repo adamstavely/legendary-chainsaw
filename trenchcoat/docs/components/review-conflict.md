@@ -357,11 +357,11 @@ mode, the note “A conflict exists. …” is a `note`, and the other reviewer'
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.8 ms** | the gallery demo's data, 75 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | one item of reviews replaced |
-| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.7 ms | reviews: first render, 75 nodes; update 0.1 ms |
-| 1,000 items | 0.6 ms | reviews: first render, 75 nodes; update 0.0 ms |
+| First render | **2.3 ms** | the gallery demo's data, 75 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of reviews replaced |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.5 ms | reviews: first render, 75 nodes; update 0.2 ms |
+| 1,000 items | 2.6 ms | reviews: first render, 75 nodes; update 0.2 ms |
 
 What it renders doesn't grow with reviews (tested to 1,000 items).
 

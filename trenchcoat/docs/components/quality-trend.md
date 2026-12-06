@@ -42,7 +42,7 @@ before it is studied.
 
 ### When not to use
 
-- One drop to act on – what fell, why, and a rollback – use [Quality Drop](quality-drop.md).
+- One drop to act on – what fell, why, and a rollback – use [Anomaly Card](anomaly-card.md).
 - Before against after for one change, with how sure the difference is – use [Change Impact](change-impact.md).
 - One metric with a headline number and a delta – use [KPI Chart](kpi-chart.md).
 - A fixed set of test cases across versions – use [Eval Scorecard](eval-scorecard.md).
@@ -531,7 +531,7 @@ What it renders doesn't grow with days (tested to 1,000 items).
 
 ## Related
 
-- [Quality Drop](quality-drop.md) – One drop in a judge score on live chats – what fell and since when, a small chart round it, the likely cause with how sure in words and failing chats as quotes, the topics it clusters in, and Roll back (after saying what reverts), Investigate or Dismiss as expected
+- [Anomaly Card](anomaly-card.md) – One value outside its expected range – a cost spike or a quality drop – with the deviation in words, a chart of the expected band, the likely cause and the others, evidence, remedies, and Mark as expected with Undo
 - [Change Impact](change-impact.md) – Did a change make the agent better or worse – before against after per judge criterion as a dumbbell, the difference and a verdict in words (Better, likely · No clear change · Worse, likely) from the counts, cost and latency, sample sizes, a summing-up line and a segment switch
 - [KPI Chart](kpi-chart.md) – Metric card with a multi-line chart and a tooltip that follows the pointer
 - [Eval Scorecard](eval-scorecard.md) – Test cases run against prompt or model versions – pass and fail per case, the score across versions, and a failing case opened beside its expected answer

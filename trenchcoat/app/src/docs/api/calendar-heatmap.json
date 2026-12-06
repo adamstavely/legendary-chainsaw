@@ -70,6 +70,38 @@
      "readonly": false
     },
     {
+     "name": "levels",
+     "attribute": "levels",
+     "type": "number | undefined",
+     "default": "undefined",
+     "description": "How many shades, counting empty (5 is empty and four steps); unset shades continuously",
+     "readonly": false
+    },
+    {
+     "name": "layout",
+     "attribute": "layout",
+     "type": "CalendarLayout",
+     "default": "\"year\"",
+     "description": "\"year\": a column per week; \"month\": a block per month, seven days across",
+     "readonly": false
+    },
+    {
+     "name": "goal",
+     "attribute": "goal",
+     "type": "number | undefined",
+     "default": "undefined",
+     "description": "With `layout=\"month\"`: the daily goal – each day a ring filled to it, a check when met, the month's figures in the header",
+     "readonly": false
+    },
+    {
+     "name": "selected",
+     "attribute": "selected",
+     "type": "string | null",
+     "default": "null",
+     "description": "The selected day, \"YYYY-MM-DD\". Changed by Enter, Space or a click unless a tc-selected-change listener calls preventDefault()",
+     "readonly": false
+    },
+    {
      "name": "heading",
      "attribute": "heading",
      "type": "string",
@@ -264,6 +296,12 @@
      "cancelable": true
     },
     {
+     "name": "tc-selected-change",
+     "detail": "",
+     "description": "A day was selected or cleared ({ selected, value }: CalendarSelectedChange); cancelable – prevented, `selected` stays as it was",
+     "cancelable": true
+    },
+    {
      "name": "tc-export",
      "detail": "",
      "description": "Download CSV (table view) or Download SVG (chart view) was pressed ({ format, content, filename }: ChartExport); cancelable – without a listener preventing it, the file downloads",
@@ -298,53 +336,8 @@
     }
    ],
    "ui": "clh",
-   "cssProperties": [
-    {
-     "name": "--tc-clh-ink",
-     "value": "var(--tc-plot-accent)",
-     "looks": [
-      "both"
-     ]
-    },
-    {
-     "name": "--tc-clh-empty",
-     "value": "var(--tc-plot-grid)",
-     "looks": [
-      "both"
-     ]
-    },
-    {
-     "name": "--tc-clh-mark",
-     "value": "var(--tc-plot-focus)",
-     "looks": [
-      "both"
-     ]
-    }
-   ],
-   "tokens": [
-    "--tc-border-control",
-    "--tc-clh-cat",
-    "--tc-clh-delay",
-    "--tc-duration-slow",
-    "--tc-ease-out",
-    "--tc-ease-standard",
-    "--tc-fill-hover",
-    "--tc-focus-outline",
-    "--tc-focus-ring-offset",
-    "--tc-font-size-xs",
-    "--tc-hairline",
-    "--tc-line-height-tight",
-    "--tc-plot-accent",
-    "--tc-plot-focus",
-    "--tc-plot-grid",
-    "--tc-radius-sm",
-    "--tc-space-0-5",
-    "--tc-space-1",
-    "--tc-space-1-5",
-    "--tc-space-6",
-    "--tc-text-muted",
-    "--tc-text-primary"
-   ]
+   "cssProperties": [],
+   "tokens": []
   }
  ],
  "functions": [],
@@ -406,12 +399,31 @@
      "type": "(categories: string[]) => void",
      "optional": true,
      "description": "A category was toggled in the legend"
+    },
+    {
+     "name": "selected",
+     "type": "string | null",
+     "optional": true,
+     "description": "The selected day, \"YYYY-MM-DD\" – controlled when given (null for none)"
+    },
+    {
+     "name": "defaultSelected",
+     "type": "string | null",
+     "optional": true,
+     "description": "The day selected on mount when `selected` isn't controlled"
+    },
+    {
+     "name": "onSelectedChange",
+     "type": "(selected: string | null, value?: number | null) => void",
+     "optional": true,
+     "description": "A day was selected or cleared; `value` is its total (null when it has no data)"
     }
    ],
    "hides": [
     "heading",
     "view",
     "categories",
+    "selected",
     "children"
    ],
    "events": {
@@ -419,6 +431,7 @@
     "tc-mark-hover": "onMarkHover",
     "tc-mark-click": "onMarkClick",
     "tc-categories-change": null,
+    "tc-selected-change": null,
     "tc-export": "onTcExport"
    }
   }
@@ -457,6 +470,22 @@
     {
      "name": "colorBy",
      "attribute": "color-by"
+    },
+    {
+     "name": "levels",
+     "attribute": "levels"
+    },
+    {
+     "name": "layout",
+     "attribute": "layout"
+    },
+    {
+     "name": "goal",
+     "attribute": "goal"
+    },
+    {
+     "name": "selected",
+     "attribute": "selected"
     },
     {
      "name": "heading",
@@ -541,6 +570,10 @@
      "cancelable": true
     },
     {
+     "name": "tc-selected-change",
+     "cancelable": true
+    },
+    {
      "name": "tc-export",
      "cancelable": true
     }
@@ -549,6 +582,10 @@
     {
      "property": "categories",
      "event": "tc-categories-change"
+    },
+    {
+     "property": "selected",
+     "event": "tc-selected-change"
     },
     {
      "property": "view",
@@ -669,9 +706,9 @@
     "progressive": false,
     "why": "Focus rings for keyboard users.",
     "via": [
-     "itself",
      "internal/kit",
-     "internal/chart/element"
+     "internal/chart/element",
+     "internal/chart/calendar-month"
     ]
    },
    {
@@ -856,11 +893,11 @@
     "progressive": true,
     "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
     "via": [
-     "itself",
      "internal/card-head",
      "internal/kit",
      "internal/chart/element",
      "internal/popover",
+     "internal/chart/calendar-month",
      "tokens.css"
     ]
    }
@@ -904,7 +941,7 @@
   "windowed": false
  },
  "size": {
-  "min": 80678,
-  "gzip": 27531
+  "min": 91258,
+  "gzip": 31160
  }
 }

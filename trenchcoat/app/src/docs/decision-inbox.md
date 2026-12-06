@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: stable
-related: approval-card, agent-inbox, tips-panel
+related: approval-card, agent-inbox, progress-tracker
 ---
 
 ## Overview
@@ -24,7 +24,7 @@ if it fails.
 
 - One action an agent wants to take, with a preview and a risk level to weigh – use `approval-card`.
 - Background agent tasks with status, steps and more than two outcomes – use `agent-inbox`.
-- Suggestions people can take or leave, with no decision owed – use `tips-panel`.
+- Suggestions people can take or leave, with no decision owed – use `progress-tracker`.
 
 ## Anatomy
 

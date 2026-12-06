@@ -4,6 +4,7 @@ import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { isMac } from "./internal/util";
 import { canvasUnderlay, paintCanvas } from "./internal/chart/canvas";
+import { heatClockCss, heatClocks } from "./internal/heatmap-layouts";
 
 /*
  * <tc-heatmap> – a matrix of rows by columns, each cell shaded by its value: utilisation by weekday and hour, error
@@ -21,6 +22,8 @@ import { canvasUnderlay, paintCanvas } from "./internal/chart/canvas";
  *   · the chart is a WAI-ARIA grid: arrows move a cell, Home / End to the row's ends, Page Up / Down to the column's
  *     ends, ⌘/Ctrl+Home / End to the first and last cell; Enter or Space selects, Escape clears; Tab leaves
  *   · narrow, the cells keep their size and the grid scrolls sideways under the row labels
+ *   · `layout="clock"`: a clock per row, its 24 columns as hours on an AM and a PM ring (internal/heatmap-clock); the
+ *     same grid, Page Up / Down swap AM and PM
  * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
  *
  *   <tc-heatmap heading="Instrument use" unit="%" .rows=${["Mon", …]} .columns=${["08:00", …]} .values=${[[…], …]}></tc-heatmap>
@@ -32,6 +35,7 @@ const gridIcon = svg`<rect width="18" height="18" x="3" y="3" rx="2"></rect><pat
 export type HeatmapCell = { row: number; column: number };
 export type HeatmapScale = "sequential" | "diverging";
 export type HeatmapView = "chart" | "table";
+export type HeatmapLayout = "grid" | "clock";
 
 /** Details of the events */
 export type HeatmapSelectedChange = {
@@ -100,6 +104,8 @@ export class TcHeatmap extends TcElement {
   @property({ attribute: false }) accessor legendLabels: [string, string] | undefined = undefined;
   /** Above this many cells (rows × columns) they're painted on a canvas; the focused cell stays in the DOM */
   @property({ type: Number, attribute: "canvas-threshold" }) accessor canvasThreshold = 2500;
+  /** "grid", or "clock": a clock per row, its 24 columns the hours on an AM and a PM ring */
+  @property() accessor layout: HeatmapLayout = "grid";
 
   /** The focusable cell */
   @state() private accessor active: HeatmapCell | null = null;
@@ -341,8 +347,8 @@ export class TcHeatmap extends TcElement {
       ArrowDown: [r + 1, c],
       ArrowLeft: [r, c - 1],
       ArrowRight: [r, c + 1],
-      PageUp: [0, c],
-      PageDown: [last.r, c],
+      PageUp: this.layout === "clock" ? [r, (c + 12) % 24] : [0, c],
+      PageDown: this.layout === "clock" ? [r, (c + 12) % 24] : [last.r, c],
       Home: mod ? [0, 0] : [r, 0],
       End: mod ? [last.r, last.c] : [r, last.c],
     };
@@ -644,7 +650,29 @@ export class TcHeatmap extends TcElement {
       })}
       <div class="ui-heat__card">
         ${has
-          ? html`${table ? this.renderTable() : this.canvasMode ? this.renderCanvas() : this.renderGrid(st)}
+          ? html`${table
+              ? this.renderTable()
+              : this.layout === "clock"
+                ? heatClocks("heat", {
+                    rows: this.rows,
+                    columns: this.columns,
+                    selected: this.selected,
+                    value: (r, c) => this.valueAt(r, c),
+                    fill: (v) => this.fillOf(this.shade(v, st.lo, st.hi)),
+                    say: (v) => this.say(v),
+                    name: (r, c) => this.cellName(r, c),
+                    stop: this.stop,
+                    hot: this.hot,
+                    labelledby: `${id}-title`,
+                    describedby: `${id}-keys ${id}-summary`,
+                    onKey: this.onKey,
+                    hover: (p) => (this.hot = p),
+                    activate: (p) => (this.active = this.hot = p),
+                    toggle: (p) => this.setSelected(this.selected?.row === p.row && this.selected.column === p.column ? null : p),
+                  })
+                : this.canvasMode
+                  ? this.renderCanvas()
+                  : this.renderGrid(st)}
               <div class="ui-heat__foot">
                 <p class="ui-heat__summary" id=${`${id}-summary`}>
                   ${st.top && st.bottom
@@ -659,7 +687,7 @@ export class TcHeatmap extends TcElement {
     `;
   }
 
-  static override css = /* css */ `
+  static override css = heatClockCss("heat") + /* css */ `
 /* Standard: a gray tray holding a white card */
 :where([data-look="standard"], [data-look="standard"] *)[data-ui="heat"] {
   position: relative;
@@ -747,20 +775,6 @@ export class TcHeatmap extends TcElement {
 .ui-heat__tip[data-side="start"] { left: 0; transform: none; }
 .ui-heat__tip[data-side="end"] { left: auto; right: 0; transform: none; }
 @keyframes ui-heat-tip { from { opacity: 0; } }
-/* ----- Canvas mode: the painted cells, thinned labels, and one cell element over the canvas for the focus ----- */
-.ui-heat__matrix { display: grid; grid-template-columns: calc(var(--tc-heat-label) + var(--tc-space-4)) minmax(var(--tc-heat-min), 1fr); grid-template-rows: auto auto; }
-.ui-heat__xlabels { position: relative; grid-column: 2; height: 18px; overflow: visible; }
-.ui-heat__xlabel { position: absolute; bottom: var(--tc-space-1); transform: translateX(-50%); font-size: var(--tc-font-size-2xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); white-space: nowrap; }
-.ui-heat__ylabels { position: sticky; left: 0; z-index: 1; grid-column: 1; grid-row: 2; background: var(--tc-heat-bg); }
-.ui-heat__ylabel { position: absolute; left: var(--tc-space-4); right: var(--tc-space-2); overflow: hidden; transform: translateY(-50%); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); text-overflow: ellipsis; white-space: nowrap; }
-.ui-heat__xlabel[data-hot], .ui-heat__ylabel[data-hot] { color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); }
-.ui-heat__plot { position: relative; grid-column: 2; grid-row: 2; cursor: pointer; }
-.ui-heat__plot > .tc-chart__canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
-.ui-heat__band { position: absolute; box-shadow: inset 0 0 0 1px var(--tc-border-strong); pointer-events: none; }
-.ui-heat__mark, .ui-heat__vcell { position: absolute; border-radius: var(--tc-radius-2xs); outline: none; pointer-events: none; }
-.ui-heat__mark[data-hot] { box-shadow: 0 0 0 1px var(--tc-text-primary); }
-.ui-heat__mark[data-selected], .ui-heat__vcell[data-selected] { box-shadow: 0 0 0 2px var(--tc-text-primary); }
-.ui-heat__vcell:focus-visible { outline: var(--tc-focus-outline); outline-offset: 1px; }
 /* ----- The table view ----- */
 .ui-heat__table { width: 100%; padding-left: var(--tc-space-4); border-collapse: collapse; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); font-variant-numeric: tabular-nums; }
 .ui-heat__table th, .ui-heat__table td { padding: var(--tc-space-1-5) var(--tc-space-2); border-bottom: 1px solid var(--tc-border-subtle); text-align: right; white-space: nowrap; }

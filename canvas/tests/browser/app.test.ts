@@ -488,7 +488,7 @@ describe("the toolbar", () => {
     await settle();
     expect(button.getAttribute("aria-expanded")).toBe("true");
     expect(await violations()).toEqual([]);
-    key(host.querySelector(".filter__panel tc-filter-menu")!, "Escape");
+    key(host.querySelector(".filter__panel tc-facet-sidebar")!, "Escape");
     await settle();
     expect(button.getAttribute("aria-expanded")).toBe("false");
     expect(document.activeElement).toBe(button);

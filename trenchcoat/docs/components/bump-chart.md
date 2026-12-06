@@ -504,11 +504,11 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.8 ms** | the gallery demo's data, 43 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of data replaced |
-| First on the page | 9.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.7 ms | data: first render, 43 nodes; update 0.1 ms |
-| 1,000 items | 0.9 ms | data: first render, 43 nodes; update 0.3 ms |
+| First render | **1.6 ms** | the gallery demo's data, 43 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of data replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.4 ms | data: first render, 43 nodes; update 0.2 ms |
+| 1,000 items | 1.2 ms | data: first render, 43 nodes; update 0.3 ms |
 
 What it renders doesn't grow with data (tested to 1,000 items).
 

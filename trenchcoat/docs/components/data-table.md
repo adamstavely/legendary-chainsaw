@@ -41,7 +41,7 @@ viewport render, so it stays quick with thousands of rows.
 
 ### When not to use
 
-- Narrowing a table by several facets – pair it with [Filter Menu](filter-menu.md); the table itself doesn't filter.
+- Narrowing a table by several facets – pair it with [Facet Sidebar](facet-sidebar.md); the table itself doesn't filter.
 - Showing how a total splits up, where the shape matters more than the numbers – use [Breakdown Chart](breakdown-chart.md).
 - One metric over time – use [KPI Chart](kpi-chart.md).
 
@@ -549,7 +549,7 @@ Windowed: 10,000 items of rows render 809 nodes in 6.5 ms – only the rows near
 
 ## Related
 
-- [Filter Menu](filter-menu.md) – Grouped filters with removable chips, collapsible checkbox groups, Clear all and full keyboard control
+- [Facet Sidebar](facet-sidebar.md) – Filters beside search results, with counts – checkbox, radio, range and date facets that fold, the filters in use as removable chips with Clear all, Show more and a search box in long facets
 - [Breakdown Chart](breakdown-chart.md) – Stacked bar chart with measure, slice and segment pickers, a hover breakdown and a linked table
 - [KPI Chart](kpi-chart.md) – Metric card with a multi-line chart and a tooltip that follows the pointer
 

@@ -1,7 +1,7 @@
 ---
 pattern: listbox
 status: new
-related: fingerprint-card, setup-guide, usage-meter, progress-tracker
+related: fingerprint-card, progress-tracker, usage-meter
 ---
 
 ## Overview
@@ -22,7 +22,7 @@ Rows can be selected, so the page can show more about one.
 ## When not to use
 
 - Each finger of a ten-print card – use `fingerprint-card`.
-- Steps someone works through to set something up – use `setup-guide`.
+- Steps someone works through to set something up – use `progress-tracker`.
 - Usage against a limit – use `usage-meter`.
 - Progress through a long-running job – use `progress-tracker`.
 

@@ -329,11 +329,11 @@ the rows say, so they're hidden from screen readers.
 | --- | --- | --- |
 | First render | **1.1 ms** | the gallery demo's data, 84 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of places replaced |
-| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.3 ms | places: first render, 554 nodes; update 1.8 ms |
-| 1,000 items | 36 ms | places: first render, 5,054 nodes; update 17 ms |
+| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.4 ms | places: first render, 554 nodes; update 1.9 ms |
+| 1,000 items | 37 ms | places: first render, 5,054 nodes; update 19 ms |
 
-1,000 items of places: 36 ms, 5,054 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of places: 37 ms, 5,054 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -42,7 +42,7 @@ app supplies the amounts; the kinds' names are properties.
 
 ### When not to use
 
-- One total split into parts, with no sections – use [Compact Breakdown](compact-breakdown.md).
+- One total split into parts, with no sections – use [Segmented Bar](segmented-bar.md).
 - Comparing amounts across many categories and series – use [Breakdown Chart](breakdown-chart.md).
 - Following one output back through every step to its sources – use [Lineage Graph](lineage-graph.md).
 - Marking up the claims of one answer – use [Claim Answer](claim-answer.md).
@@ -402,11 +402,11 @@ a list named “In total”.
 
 - Don't present it as a quality score – a sourced section can still be wrong, and original writing can be right.
 - Don't round small amounts away; a section with 2% from sources should still say so.
-- Don't use it for fewer than two sections – `total-only` or `compact-breakdown` says the same with less.
+- Don't use it for fewer than two sections – `total-only` or `segmented-bar` says the same with less.
 
 ## Related
 
-- [Compact Breakdown](compact-breakdown.md) – A total split into its parts in one small card – numbers roll, the bar glides and the ranked rows trade places when the period changes
+- [Segmented Bar](segmented-bar.md) – Shares of one whole as a single bar cut into parts, with a list of names, values and shares – largest first in the accent, the rest in quiet shades or chart inks, tall or thin, parts that grow and glide
 - [Breakdown Chart](breakdown-chart.md) – Stacked bar chart with measure, slice and segment pickers, a hover breakdown and a linked table
 - [Lineage Graph](lineage-graph.md) – Where an output came from – run, turns, queries and tools, source chunks, claims and artifacts in columns, every node's record a click away
 - [Claim Answer](claim-answer.md) – An answer you can check claim by claim – where each came from (a source, the model's knowledge, an inference), how sure it is, and the strongest case against it

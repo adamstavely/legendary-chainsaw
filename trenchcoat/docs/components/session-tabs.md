@@ -41,7 +41,7 @@ button lists the ones out of view.
 ### When not to use
 
 - Every past chat, searchable and grouped – use [Chat History](chat-history.md).
-- Sessions in a sidebar, grouped by project – use [Session List](session-list.md).
+- Sessions in a sidebar, grouped by project – use [Chat History](chat-history.md).
 - The bar above one thread, with its title and actions – use [Thread Header](thread-header.md).
 - Switching between two to six views of one thing – use [Segmented Control](segmented-control.md).
 
@@ -489,9 +489,9 @@ many tabs it holds and opens a `menu`.
 | --- | --- | --- |
 | First render | **1.0 ms** | the gallery demo's data, 75 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of tabs replaced |
-| First on the page | 8.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.3 ms | tabs: first render, 1,005 nodes; update 0.6 ms |
-| 1,000 items | 44 ms | tabs: first render, 9,855 nodes; update 6.2 ms |
+| First on the page | 7.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.3 ms | tabs: first render, 1,005 nodes; update 0.7 ms |
+| 1,000 items | 44 ms | tabs: first render, 9,855 nodes; update 6.8 ms |
 
 1,000 items of tabs: 44 ms, 9,855 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
@@ -530,7 +530,6 @@ many tabs it holds and opens a `menu`.
 
 ## Related
 
-- [Session List](session-list.md) – sessions in a sidebar, pinned first and grouped by project or status, with status, unread dot, branch, time, Pin and Archive.
 - [Chat History](chat-history.md) – Your conversations, grouped by date – search, pin, folders, rename and delete with undo, smooth with thousands of chats
 - [Thread Header](thread-header.md) – The bar at the top of a chat thread – the title renamed in place, model and project chips, Share, side-panel toggles and a menu of actions, folding into the menu when narrow
 - [Panel Dock](panel-dock.md) – One side panel beside a chat, with a tab per open item – an artifact, a file, a source or a preview – resized from its edge, folded to a rail of icons, closed with Escape, and a full-width sheet when space is narrow

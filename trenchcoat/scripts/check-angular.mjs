@@ -91,15 +91,15 @@ const problems = [];
 // Must compile: typed inputs, typed $event, the form accessors
 const good = compile(
   "good",
-  "Button, Checkbox, Combobox, Switch, StatusTracker, CoverageRing",
+  "Button, Checkbox, Combobox, Switch, StatusTracker, Gauge",
   `
     <tc-button label="Save" variant="primary" (click)="count = count + 1"></tc-button>
     <tc-combobox heading="Reviewers" [options]="options" [value]="picked" (tc-value-change)="picked = $event.detail.value"></tc-combobox>
     <tc-combobox [options]="options" [formControl]="who"></tc-combobox>
     <tc-switch label="Notify" [(ngModel)]="on"></tc-switch>
     <tc-status-tracker noun="Gate" [steps]="[]" (tc-selected-change)="last = $event.detail.selected"></tc-status-tracker>
-    <tc-coverage-ring [value]="0.61" unit="topics" unitOne="topic"></tc-coverage-ring>
-    <tc-coverage-ring value="0.61"></tc-coverage-ring>
+    <tc-gauge [value]="61" unit="%" [editable]="true"></tc-gauge>
+    <tc-gauge value="61"></tc-gauge>
     <tc-checkbox label="Agree" required disabled="false"></tc-checkbox>
   `,
   "count = 0; last: string | null = null;",
@@ -119,9 +119,9 @@ if (entry) problems.push(`a directive from its own entry point (angular/side-nav
 // Must not compile, each with Angular's error for it
 const bad = [
   ["misspelt input", "Button", `<tc-button [lable]="'Save'"></tc-button>`, /NG8002|Can't bind to 'lable'|not a known property/, ""],
-  ["wrong input type", "CoverageRing", `<tc-coverage-ring [value]="'sixty'"></tc-coverage-ring>`, /TS2322|not assignable to type 'number'/, ""],
+  ["wrong input type", "Gauge", `<tc-gauge [value]="'sixty'"></tc-gauge>`, /TS2322|not assignable to type 'number'/, ""],
   ["misread $event", "Combobox", `<tc-combobox (tc-value-change)="n = $event.detail.value"></tc-combobox>`, /TS2322|not assignable to type 'number'/, "n = 0;"],
-  ["non-numeric attribute for a number", "CoverageRing", `<tc-coverage-ring value="sixty"></tc-coverage-ring>`, /TS2322|not assignable/, ""],
+  ["non-numeric attribute for a number", "Gauge", `<tc-gauge value="sixty"></tc-gauge>`, /TS2322|not assignable/, ""],
   ["unknown element", "Button", `<tc-buton label="Save"></tc-buton>`, /NG8001|'tc-buton' is not a known element/, ""],
 ];
 for (const [what, imports, template, want, members] of bad) {

@@ -6,7 +6,9 @@ import { caption, textButton } from "../demo-kit";
 /* How busy a core facility's shared instruments were last week, by weekday and hour: share of each hour booked. A
    cell starts selected; the legend's ends say "Quieter" and "Busier". "Show change from the week before" switches to a
    diverging scale of the difference. Below it, a detector's 48 channels over 8 hours in 5-minute bins – 4,608 cells,
-   above the canvas threshold, so they're painted on a canvas and keep the keyboard, tooltip and selection. */
+   above the canvas threshold, so they're painted on a canvas and keep the keyboard, tooltip and selection. Last, a week
+   of agent runs by hour as clocks (`layout="clock"`) – the inner ring AM, the outer PM – with a Wednesday-night outage
+   that has no data. */
 
 /** A small deterministic noise, so the demo looks the same every time */
 const noise = (seed: number) => {
@@ -36,6 +38,16 @@ const COUNTS = CHANNELS.map((_, c) =>
     const band = Math.exp(-(((c - 20) / 7) ** 2));
     const burst = Math.exp(-(((t - 48) / 5) ** 2));
     return Math.round(40 + 25 * Math.sin(t / 15) + 120 * band + 260 * band * burst + noise(c * 131 + t) * 40);
+  }),
+);
+/** A week of agent runs by hour: weekday morning and afternoon peaks, a quiet weekend, an outage late on Wednesday */
+const CLOCK_HOURS = Array.from({ length: 24 }, (_, h) => `${h % 12 || 12} ${h < 12 ? "AM" : "PM"}`);
+const CLOCK_DAYS = ["Mon 19", "Tue 20", "Wed 21", "Thu 22", "Fri 23", "Sat 24", "Sun 25"];
+const RUNS = CLOCK_DAYS.map((_, d) =>
+  CLOCK_HOURS.map((_, h) => {
+    if (d === 2 && h >= 22) return null;
+    const shape = Math.exp(-((h - 10) ** 2) / 6) + 0.75 * Math.exp(-((h - 15) ** 2) / 8) + 0.12 * Math.exp(-((h - 21) ** 2) / 4);
+    return Math.round(shape * (d === 5 ? 18 : d === 6 ? 9 : 60) * (0.7 + 0.6 * noise(500 + d * 24 + h)));
   }),
 );
 const CHANGE = LAST.map((row, d) => row.map((v, h) => (v === null || BEFORE[d][h] === null ? null : v - (BEFORE[d][h] as number))));
@@ -74,6 +86,18 @@ export default function Demo({ ui }: { ui: typeof UI }) {
         rowHeader="Channel"
         legendLabels={["Low", "High"]}
         defaultSelected={{ row: 20, column: 48 }}
+      />
+      <Heatmap
+        title="Agent runs"
+        description="Runs per hour, support team, last week – the inner ring AM, the outer PM."
+        layout="clock"
+        rows={CLOCK_DAYS}
+        columns={CLOCK_HOURS}
+        values={RUNS}
+        unit="runs"
+        rowHeader="Day"
+        legendLabels={["Fewer", "More"]}
+        defaultSelected={{ row: 1, column: 10 }}
       />
       <div style={{ ...caption, textAlign: "center" }}>
         {selected ? `Selected ${DAYS[selected.row]} ${HOURS[selected.column]}: ${v === null ? "no data" : `${v}${change ? " points" : "%"}`}. ` : "Point at a cell, or move with the arrow keys and press Enter. "}

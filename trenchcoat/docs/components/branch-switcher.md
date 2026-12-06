@@ -495,9 +495,9 @@ grouped by section, and the current branch is the selected option. Picking or cr
 | --- | --- | --- |
 | First render | **0.6 ms** | the gallery demo's data, 22 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of branches replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.4 ms | branches: first render, 22 nodes; update 0.2 ms |
-| 1,000 items | 0.7 ms | branches: first render, 22 nodes; update 0.3 ms |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.5 ms | branches: first render, 22 nodes; update 0.1 ms |
+| 1,000 items | 1.0 ms | branches: first render, 22 nodes; update 0.5 ms |
 
 What it renders doesn't grow with branches (tested to 1,000 items).
 

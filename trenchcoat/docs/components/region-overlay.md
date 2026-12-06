@@ -493,11 +493,11 @@ regions are shown (“6 of 9 regions”).
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | the gallery demo's data, 168 DOM nodes – to layout, median of 7 |
+| First render | **1.5 ms** | the gallery demo's data, 168 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of regions replaced |
 | First on the page | 8.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.2 ms | regions: first render, 1,331 nodes; update 0.9 ms |
-| 1,000 items | 66 ms | regions: first render, 12,831 nodes; update 7.8 ms |
+| 100 items | 7.3 ms | regions: first render, 1,331 nodes; update 1.1 ms |
+| 1,000 items | 66 ms | regions: first render, 12,831 nodes; update 7.4 ms |
 
 1,000 items of regions: 66 ms. It renders every item, so a first render passes 50 ms (a long task) at about 760 items – page or filter longer lists.
 

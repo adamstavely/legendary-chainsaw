@@ -479,12 +479,12 @@ control, Hand back is described by “2 still open – Scout will see which” (
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **1.1 ms** | the gallery demo's data, 62 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of needs replaced |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| Typical update | **0.5 ms** | one item of needs replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
 | 100 items | 3.8 ms | needs: first render, 450 nodes; update 0.3 ms |
-| 1,000 items | 28 ms | needs: first render, 4,050 nodes; update 1.9 ms |
+| 1,000 items | 32 ms | needs: first render, 4,050 nodes; update 2.4 ms |
 
-1,000 items of needs: 28 ms, 4,050 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of needs: 32 ms, 4,050 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

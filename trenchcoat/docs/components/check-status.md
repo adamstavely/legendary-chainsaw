@@ -343,11 +343,11 @@ summary, not "5/11". Pressing Re-run is announced through `role="status"`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.8 ms** | the gallery demo's data, 69 DOM nodes – to layout, median of 7 |
+| First render | **0.7 ms** | the gallery demo's data, 69 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of checks replaced |
 | First on the page | 8.2 ms | default properties; includes adding its CSS to the document |
 | 100 items | 3.4 ms | checks: first render, 948 nodes; update 0.5 ms |
-| 1,000 items | 27 ms | checks: first render, 9,348 nodes; update 3.8 ms |
+| 1,000 items | 27 ms | checks: first render, 9,348 nodes; update 5.9 ms |
 
 1,000 items of checks: 27 ms, 9,348 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

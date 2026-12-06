@@ -506,10 +506,10 @@ that arrive – one by its title and severity, several as a count – never the 
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **5.0 ms** | the gallery demo's data, 180 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of tasks replaced |
+| Typical update | **0.9 ms** | one item of tasks replaced |
 | First on the page | 9.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.8 ms | tasks: first render, 140 nodes; update 0.3 ms |
-| 1,000 items | 32 ms | tasks: first render, 1,040 nodes; update 3.0 ms |
+| 100 items | 3.7 ms | tasks: first render, 140 nodes; update 0.4 ms |
+| 1,000 items | 32 ms | tasks: first render, 1,040 nodes; update 2.7 ms |
 
 1,000 items of tasks: 32 ms, 1,040 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

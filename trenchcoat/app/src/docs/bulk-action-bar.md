@@ -1,7 +1,7 @@
 ---
 pattern: toolbar
 status: new
-related: data-table, access-review, team-flag-picker, toaster
+related: data-table, access-grants, team-flag-picker, toaster
 ---
 
 ## Overview

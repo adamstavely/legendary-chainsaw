@@ -23,53 +23,10 @@
     ]
   },
   {
-    "tag": "tc-access-review",
-    "name": "AccessReview",
-    "description": "A periodic check of who can see what: keep or remove each one, with a reason for keeping anyone flagged.",
-    "events": [
-      "tc-decisions-change",
-      "tc-filter-change",
-      "tc-review-submit"
-    ]
-  },
-  {
     "tag": "tc-accessibility-principles",
     "name": "AccessibilityPrinciples",
     "description": "The four kinds of need accessibility serves, above the four principles that serve them, joined by connectors.",
     "events": []
-  },
-  {
-    "tag": "tc-account-list",
-    "name": "AccountList",
-    "description": "The financial accounts linked to a person or a company – institution, type, a masked identifier shown one at a time,",
-    "events": [
-      "tc-open",
-      "tc-revealed-change"
-    ]
-  },
-  {
-    "tag": "tc-active-days",
-    "name": "ActiveDays",
-    "description": "A month calendar of rings, each day filled to how much of its goal it met – with the month's goal days, best",
-    "events": [
-      "tc-date-change"
-    ]
-  },
-  {
-    "tag": "tc-activity-calendar",
-    "name": "ActivityCalendar",
-    "description": "A year of activity, a square per day in a column per week, shaded by how much happened – with month and weekday",
-    "events": [
-      "tc-selected-change"
-    ]
-  },
-  {
-    "tag": "tc-activity-clock",
-    "name": "ActivityClock",
-    "description": "Activity by hour, a clock per day: an AM ring and a PM ring of hour segments shaded by how busy each hour was, with",
-    "events": [
-      "tc-selected-change"
-    ]
   },
   {
     "tag": "tc-agent-create",
@@ -97,14 +54,6 @@
       "tc-open-change",
       "tc-answer",
       "tc-resolve"
-    ]
-  },
-  {
-    "tag": "tc-agent-gallery",
-    "name": "AgentGallery",
-    "description": "A showcase of agents as slim gradient panels, one open in the middle with its product screen.",
-    "events": [
-      "tc-index-change"
     ]
   },
   {
@@ -318,6 +267,17 @@
     ]
   },
   {
+    "tag": "tc-anomaly-card",
+    "name": "AnomalyCard",
+    "description": "One value that left its expected range – the deviation in words, a chart with the expected band, the likely cause,",
+    "events": [
+      "tc-status-change",
+      "tc-action",
+      "tc-investigate",
+      "tc-evidence-open"
+    ]
+  },
+  {
     "tag": "tc-answer-arena",
     "name": "AnswerArena",
     "description": "Two to six models' answers to the same prompt side by side, with a vote: which is better (or best), a tie or all bad, and a reason.",
@@ -345,15 +305,6 @@
       "tc-query-change",
       "tc-show-paths-change",
       "tc-collapsed-change"
-    ]
-  },
-  {
-    "tag": "tc-app-directory",
-    "name": "AppDirectory",
-    "description": "Browse, search and connect integrations – categories, a filter menu and app cards with a connect flow.",
-    "events": [
-      "tc-connected-change",
-      "tc-learn-more"
     ]
   },
   {
@@ -385,18 +336,6 @@
     ]
   },
   {
-    "tag": "tc-area-chart",
-    "name": "AreaChart",
-    "description": "Totals and their make-up over time as filled areas – stacked, stacked to 100% or overlapping – with names at their",
-    "events": [
-      "tc-view-change",
-      "tc-mark-hover",
-      "tc-mark-click",
-      "tc-brush",
-      "tc-export"
-    ]
-  },
-  {
     "tag": "tc-artifact-panel",
     "name": "ArtifactPanel",
     "description": "The files, code and documents a run produced: a list, a preview per type, versions with a diff, download.",
@@ -405,15 +344,6 @@
       "tc-version-change",
       "tc-view-change",
       "tc-download"
-    ]
-  },
-  {
-    "tag": "tc-asset-list",
-    "name": "AssetList",
-    "description": "Assets in groups – vehicles, devices – each with its kind, name, a masked identifier, a detail line, what it's linked",
-    "events": [
-      "tc-open",
-      "tc-revealed-change"
     ]
   },
   {
@@ -601,7 +531,9 @@
       "tc-measure-change",
       "tc-slice-change",
       "tc-segment-change",
-      "tc-hidden-change"
+      "tc-hidden-change",
+      "tc-row-open",
+      "tc-slice-select"
     ]
   },
   {
@@ -700,6 +632,7 @@
       "tc-mark-hover",
       "tc-mark-click",
       "tc-categories-change",
+      "tc-selected-change",
       "tc-export"
     ]
   },
@@ -809,6 +742,7 @@
       "tc-move",
       "tc-delete",
       "tc-restore",
+      "tc-archive",
       "tc-new-chat",
       "tc-context-change",
       "tc-search",
@@ -886,17 +820,6 @@
     "events": [
       "tc-value-change",
       "tc-send"
-    ]
-  },
-  {
-    "tag": "tc-client-context",
-    "name": "ClientContext",
-    "description": "One client's numbers, reports and shared context – switch clients, sync, regenerate reports and keep a team timeline.",
-    "events": [
-      "tc-client-change",
-      "tc-add-context",
-      "tc-create-client",
-      "tc-tab-change"
     ]
   },
   {
@@ -1001,14 +924,6 @@
     ]
   },
   {
-    "tag": "tc-compact-breakdown",
-    "name": "CompactBreakdown",
-    "description": "One total split into its parts: a big number, a stacked bar and a ranked list, with an optional period switch.",
-    "events": [
-      "tc-period-change"
-    ]
-  },
-  {
     "tag": "tc-confetti",
     "name": "Confetti",
     "description": "A celebration burst of confetti for a finished milestone.",
@@ -1057,16 +972,6 @@
       "tc-filter-change",
       "tc-expanded-change",
       "tc-clear"
-    ]
-  },
-  {
-    "tag": "tc-contact-channels",
-    "name": "ContactChannels",
-    "description": "The ways to reach a person or an account – email, phone, messaging and address – each masked until revealed, with",
-    "events": [
-      "tc-revealed-change",
-      "tc-copy",
-      "tc-action"
     ]
   },
   {
@@ -1122,17 +1027,6 @@
     ]
   },
   {
-    "tag": "tc-coordinate-details",
-    "name": "CoordinateDetails",
-    "description": "Coordinates in text, checked and marked: hover, focus or right-click one for the place, both notations, mapping links and a map.",
-    "events": [
-      "tc-coordinate-lookup",
-      "tc-copy",
-      "tc-open",
-      "tc-open-change"
-    ]
-  },
-  {
     "tag": "tc-copy-page-menu",
     "name": "CopyPageMenu",
     "description": "A docs page's Copy page button: copy it as Markdown for a model, view it, copy its link, open it in an assistant, download it.",
@@ -1156,17 +1050,6 @@
     ]
   },
   {
-    "tag": "tc-cost-anomaly",
-    "name": "CostAnomaly",
-    "description": "Cost anomaly: one spend spike – how far over expected, a chart of daily spend with the expected band, the likely",
-    "events": [
-      "tc-status-change",
-      "tc-set-limit",
-      "tc-investigate",
-      "tc-evidence-open"
-    ]
-  },
-  {
     "tag": "tc-cover-flow",
     "name": "CoverFlow",
     "description": "Browse covers in 3D: the front one faces you, the others stack up on both sides.",
@@ -1182,14 +1065,6 @@
     "description": "A heatmap of checks × parts – covered, partial or gap – with totals, a legend with counts, and a cell's detail on",
     "events": [
       "tc-open-change"
-    ]
-  },
-  {
-    "tag": "tc-coverage-ring",
-    "name": "CoverageRing",
-    "description": "One share as a large ring – the percentage and a caption in the middle, a title and a line – with an optional bar of",
-    "events": [
-      "tc-select"
     ]
   },
   {
@@ -1332,26 +1207,6 @@
     "events": []
   },
   {
-    "tag": "tc-document-list",
-    "name": "DocumentList",
-    "description": "Identity and record documents with masked numbers, expiry and a status each – Active, Verified, Expired, Flagged,",
-    "events": [
-      "tc-open",
-      "tc-revealed-change"
-    ]
-  },
-  {
-    "tag": "tc-donut-chart",
-    "name": "DonutChart",
-    "description": "Shares of a whole round a hole holding the total, each slice in its own ink or one emphasised, with a legend of",
-    "events": [
-      "tc-view-change",
-      "tc-mark-hover",
-      "tc-mark-click",
-      "tc-export"
-    ]
-  },
-  {
     "tag": "tc-drag-lift",
     "name": "DragLift",
     "description": "Lifts its child while it's dragged, following the pointer and leaving a gap.",
@@ -1381,16 +1236,6 @@
       "tc-tool-change",
       "tc-instruction-change",
       "tc-edit"
-    ]
-  },
-  {
-    "tag": "tc-element-inspector",
-    "name": "ElementInspector",
-    "description": "A page's elements as a tree beside the chosen element's box model and styles.",
-    "events": [
-      "tc-selected-change",
-      "tc-expanded-change",
-      "tc-highlight"
     ]
   },
   {
@@ -1461,17 +1306,6 @@
     "name": "EnrichmentOrbit",
     "description": "A tile inside two rings with comets and orbiting data nodes.",
     "events": []
-  },
-  {
-    "tag": "tc-entity-details",
-    "name": "EntityDetails",
-    "description": "Email addresses, phone numbers, links and",
-    "events": [
-      "tc-entity-lookup",
-      "tc-copy",
-      "tc-open",
-      "tc-open-change"
-    ]
   },
   {
     "tag": "tc-entity-timeline",
@@ -1702,24 +1536,6 @@
     ]
   },
   {
-    "tag": "tc-filter-menu",
-    "name": "FilterMenu",
-    "description": "Grouped filters: removable chips on top, collapsible groups of checkboxes below.",
-    "events": [
-      "tc-value-change",
-      "tc-open-change"
-    ]
-  },
-  {
-    "tag": "tc-fine-tune-card",
-    "name": "FineTuneCard",
-    "description": "An inspector where an agent tunes a design's properties and the person can take over: numbers, a percentage, a choice and swatches, a live preview, Agent markers and a revert.",
-    "events": [
-      "tc-values-change",
-      "tc-adjust-request"
-    ]
-  },
-  {
     "tag": "tc-fingerprint-card",
     "name": "FingerprintCard",
     "description": "A ten-print card: each finger's print and status – captured with its NFIQ quality, poor, not captured, unable to",
@@ -1792,7 +1608,8 @@
     "name": "Gauge",
     "description": "One value against its range – a dial, a half dial or a bar – with the band it's in, the bands round it, a target",
     "events": [
-      "tc-value-change"
+      "tc-value-change",
+      "tc-selected-change"
     ]
   },
   {
@@ -1952,17 +1769,6 @@
     ]
   },
   {
-    "tag": "tc-identifier-details",
-    "name": "IdentifierDetails",
-    "description": "DOIs, IP addresses, file hashes, CVE ids and tracking numbers in text, marked: hover, focus or right-click one for what it is, Copy and what the app knows.",
-    "events": [
-      "tc-identifier-lookup",
-      "tc-copy",
-      "tc-open",
-      "tc-open-change"
-    ]
-  },
-  {
     "tag": "tc-image-generation",
     "name": "ImageGeneration",
     "description": "One image while it's generated: queued, a picture that sharpens as it progresses with the step and time left, then the image – or why it failed.",
@@ -2067,27 +1873,6 @@
     ]
   },
   {
-    "tag": "tc-invoice-credit",
-    "name": "InvoiceCredit",
-    "description": "An invoice and its credit note stacked like paper – switch between them, pick lines to credit, adjust amounts and issue.",
-    "events": [
-      "tc-view-change",
-      "tc-issue",
-      "tc-pdf",
-      "tc-pay"
-    ]
-  },
-  {
-    "tag": "tc-isbn-details",
-    "name": "IsbnDetails",
-    "description": "ISBN numbers in text, validated and marked: hover or focus one for the book's details.",
-    "events": [
-      "tc-isbn-lookup",
-      "tc-copy",
-      "tc-open-change"
-    ]
-  },
-  {
     "tag": "tc-json-viewer",
     "name": "JsonViewer",
     "description": "A JSON document laid out for review – Document and Raw, one at a time or side by side, search across them, flags with notes on fields,",
@@ -2143,17 +1928,6 @@
     ]
   },
   {
-    "tag": "tc-kpi-board",
-    "name": "KpiBoard",
-    "description": "A dashboard's top: a date range, three trend cards, an overview that compares two periods, and a focus card.",
-    "events": [
-      "tc-range-change",
-      "tc-segment-change",
-      "tc-setup",
-      "tc-action"
-    ]
-  },
-  {
     "tag": "tc-kpi-chart",
     "name": "KpiChart",
     "description": "A metric card with a multi-line chart, a legend and a hover tooltip.",
@@ -2187,7 +1961,7 @@
   {
     "tag": "tc-line-chart",
     "name": "LineChart",
-    "description": "Values over time or along x as lines – one emphasised or each in its own ink – with names at their ends, reference",
+    "description": "Values over time or along x as lines or filled areas – overlapping, stacked, stacked to 100% or as a streamgraph –",
     "events": [
       "tc-view-change",
       "tc-mark-hover",
@@ -2211,7 +1985,8 @@
     "description": "Where an output came from: run, turns, queries and tools, source chunks, claims and artifacts in columns, every",
     "events": [
       "tc-selected-change",
-      "tc-view-change"
+      "tc-view-change",
+      "tc-action"
     ]
   },
   {
@@ -2234,17 +2009,6 @@
     "description": "The endless \"Trusted by\" strip: rows of logos that loop, ease to a stop on hover, scrub with inertia and pause for good.",
     "events": [
       "tc-paused-change"
-    ]
-  },
-  {
-    "tag": "tc-lollipop-chart",
-    "name": "LollipopChart",
-    "description": "One value per item as a stem and a dot, ordered from the largest, the largest emphasised, with values past the dots",
-    "events": [
-      "tc-view-change",
-      "tc-mark-hover",
-      "tc-mark-click",
-      "tc-export"
     ]
   },
   {
@@ -2346,32 +2110,12 @@
     ]
   },
   {
-    "tag": "tc-metrics-dashboard",
-    "name": "MetricsDashboard",
-    "description": "A compact sales overview: KPI tabs that pick the charted metric, a line or bar chart with an optional previous-period",
-    "events": [
-      "tc-range-change",
-      "tc-metric-change",
-      "tc-chart-change",
-      "tc-compare-change",
-      "tc-export"
-    ]
-  },
-  {
     "tag": "tc-mission-control",
     "name": "MissionControl",
-    "description": "The home of an agent product – what happened since you looked, who runs under whom, and what needs you, under one",
+    "description": "The home of an agent product – what happened since you looked, the agents (as a tree or on lanes of a timeline),",
     "events": [
       "tc-filter-change",
-      "tc-select"
-    ]
-  },
-  {
-    "tag": "tc-mission-timeline",
-    "name": "MissionTimeline",
-    "description": "The home of an agent product on one clock – what happened since you looked, every agent on its own lane, and what",
-    "events": [
-      "tc-filter-change",
+      "tc-select",
       "tc-open"
     ]
   },
@@ -2469,15 +2213,6 @@
       "tc-mark-hover",
       "tc-mark-click",
       "tc-export"
-    ]
-  },
-  {
-    "tag": "tc-network-log",
-    "name": "NetworkLog",
-    "description": "The requests a web page made: status, method, name, type, size, time and a waterfall, with type chips and a detail of headers and response.",
-    "events": [
-      "tc-types-change",
-      "tc-selected-change"
     ]
   },
   {
@@ -2642,20 +2377,12 @@
   {
     "tag": "tc-pie-chart",
     "name": "PieChart",
-    "description": "A few shares of a whole as slices, each in its own ink or one emphasised, with the shares beside them and a table",
+    "description": "A few shares of a whole as slices – or, with `inner-radius`, a donut with the total in the middle and a legend –",
     "events": [
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
       "tc-export"
-    ]
-  },
-  {
-    "tag": "tc-place-list",
-    "name": "PlaceList",
-    "description": "Places on record – type with an icon, whether each is confirmed, the address, coordinates and when it applies –",
-    "events": [
-      "tc-selected-change"
     ]
   },
   {
@@ -2726,16 +2453,6 @@
     ]
   },
   {
-    "tag": "tc-pricing-plans",
-    "name": "PricingPlans",
-    "description": "A pricing section: a Monthly / Yearly switch and a card per plan with limits, a call to action and collapsible details.",
-    "events": [
-      "tc-billing-change",
-      "tc-details-change",
-      "tc-plan-select"
-    ]
-  },
-  {
     "tag": "tc-prioritisation-matrix",
     "name": "PrioritisationMatrix",
     "description": "Value against effort, a 2 × 2 – numbered points you drag or move with the keys, gathered when they overlap, and the",
@@ -2802,18 +2519,11 @@
     "name": "ProgressTracker",
     "description": "A checklist with a progress bar.",
     "events": [
-      "tc-done-change"
-    ]
-  },
-  {
-    "tag": "tc-project-card",
-    "name": "ProjectCard",
-    "description": "A project summary with a segmented progress ring that unfolds into its subtasks, people and status.",
-    "events": [
-      "tc-tasks-change",
-      "tc-status-change",
-      "tc-open-change",
-      "tc-action"
+      "tc-done-change",
+      "tc-step-action",
+      "tc-open-groups-change",
+      "tc-minimized-change",
+      "tc-close"
     ]
   },
   {
@@ -2900,17 +2610,6 @@
     "description": "Alert rules for an agent's quality, written as sentences with the choices in them – each with an on/off switch,",
     "events": [
       "tc-rules-change"
-    ]
-  },
-  {
-    "tag": "tc-quality-drop",
-    "name": "QualityDrop",
-    "description": "One drop in a judge score on live chats – what fell, the likely cause with its evidence, the topics it clusters in,",
-    "events": [
-      "tc-rollback",
-      "tc-status-change",
-      "tc-investigate",
-      "tc-chat-open"
     ]
   },
   {
@@ -3012,6 +2711,19 @@
       "tc-units-change",
       "tc-step-change",
       "tc-timer-done"
+    ]
+  },
+  {
+    "tag": "tc-record-list",
+    "name": "RecordList",
+    "description": "Records in a list – an icon or avatar, a title, a masked identifier shown one at a time, meta, an amount and a status",
+    "events": [
+      "tc-open",
+      "tc-revealed-change",
+      "tc-selected-change",
+      "tc-filter-change",
+      "tc-copy",
+      "tc-action"
     ]
   },
   {
@@ -3231,16 +2943,6 @@
     ]
   },
   {
-    "tag": "tc-route-map",
-    "name": "RouteMap",
-    "description": "An app's routes as an indented list, with status, load time and last visit, filterable by status; pressing one opens it.",
-    "events": [
-      "tc-selected-change",
-      "tc-statuses-change",
-      "tc-open"
-    ]
-  },
-  {
     "tag": "tc-routine-form",
     "name": "RoutineForm",
     "description": "A form that creates or edits a routine – name, frequency and start time in a time zone with the next run worked out,",
@@ -3298,14 +3000,6 @@
     ]
   },
   {
-    "tag": "tc-run-inspector",
-    "name": "RunInspector",
-    "description": "One multi-agent run on one screen – its numbers, who started whom as agent cards, each agent's calls as small bars,",
-    "events": [
-      "tc-selected-change"
-    ]
-  },
-  {
     "tag": "tc-run-log",
     "name": "RunLog",
     "description": "Every agent run on one line – status, agent, trigger, when, duration, steps, tokens, cost and user – with filters, search, a time range, errors that open in place, and new runs held behind Show new.",
@@ -3335,17 +3029,6 @@
       "tc-copy",
       "tc-trace-open",
       "tc-download"
-    ]
-  },
-  {
-    "tag": "tc-running-now",
-    "name": "RunningNow",
-    "description": "A live status of agents' background tasks for a header or sidebar – a quiet pill with how many are running and how",
-    "events": [
-      "tc-task-action",
-      "tc-open-change",
-      "tc-notify-change",
-      "tc-notify"
     ]
   },
   {
@@ -3422,14 +3105,6 @@
       "tc-expanded-change",
       "tc-query-change",
       "tc-anchor-copy"
-    ]
-  },
-  {
-    "tag": "tc-score-ring",
-    "name": "ScoreRing",
-    "description": "One overall score from weighted sub-scores – a ring with a segment per sub-score, the score and its band in the",
-    "events": [
-      "tc-subscore-change"
     ]
   },
   {
@@ -3558,19 +3233,6 @@
     ]
   },
   {
-    "tag": "tc-session-list",
-    "name": "SessionList",
-    "description": "The sessions in a sidebar: pinned first, then grouped by project or status, each with its status, title, unread dot, branch and time, plus Pin and Archive.",
-    "events": [
-      "tc-selected-change",
-      "tc-query-change",
-      "tc-pin",
-      "tc-archive",
-      "tc-create",
-      "tc-action"
-    ]
-  },
-  {
     "tag": "tc-session-panel",
     "name": "SessionPanel",
     "description": "The side panel of a working session: tools, environment, context, connectors, outputs, subagents, changes and background tasks.",
@@ -3601,18 +3263,6 @@
       "tc-order-change",
       "tc-close",
       "tc-new"
-    ]
-  },
-  {
-    "tag": "tc-setup-guide",
-    "name": "SetupGuide",
-    "description": "An onboarding panel: a progress bar and collapsible groups of tasks that unlock one after another.",
-    "events": [
-      "tc-done-change",
-      "tc-open-group-change",
-      "tc-minimized-change",
-      "tc-edit",
-      "tc-close"
     ]
   },
   {
@@ -3771,17 +3421,6 @@
     ]
   },
   {
-    "tag": "tc-spend-breakdown",
-    "name": "SpendBreakdown",
-    "description": "Spend breakdown: AI spend by model, feature, user or team for a period – a ranked list with shares and the change on",
-    "events": [
-      "tc-dimension-change",
-      "tc-period-change",
-      "tc-view-change",
-      "tc-slice-select"
-    ]
-  },
-  {
     "tag": "tc-spend-limits",
     "name": "SpendLimits",
     "description": "Spend limits: caps per member, team or API key with spent of the cap in words and a bar, what happens at the cap,",
@@ -3795,16 +3434,6 @@
     "name": "StackSpread",
     "description": "An overlapping stack – avatars, file chips, tags – that fans apart on hover or focus, with \"+N\" past `max`.",
     "events": []
-  },
-  {
-    "tag": "tc-stage-bars",
-    "name": "StageBars",
-    "description": "A funnel as a list: a pill per stage sized to its share of the first, the counts and shares beside it, a headline that",
-    "events": [
-      "tc-range-change",
-      "tc-stage-change",
-      "tc-view-change"
-    ]
   },
   {
     "tag": "tc-staggered-reveal",
@@ -3856,17 +3485,6 @@
     ]
   },
   {
-    "tag": "tc-stream-graph",
-    "name": "StreamGraph",
-    "description": "Several series flowing over time as a streamgraph – one emphasised against shades of the quiet ink – with names",
-    "events": [
-      "tc-view-change",
-      "tc-mark-hover",
-      "tc-mark-click",
-      "tc-export"
-    ]
-  },
-  {
     "tag": "tc-structured-output",
     "name": "StructuredOutput",
     "description": "Streaming JSON as a collapsible, typed tree, checked against a JSON Schema as it arrives.",
@@ -3882,18 +3500,6 @@
     "description": "The sub-agents a session started, grouped Active and Done, each with its mark, what it's doing and a live clock.",
     "events": [
       "tc-selected-change"
-    ]
-  },
-  {
-    "tag": "tc-subprocessor-list",
-    "name": "SubprocessorList",
-    "description": "Every vendor that touches customer data – purpose, data categories, location, transfer mechanism, when added and",
-    "events": [
-      "tc-query-change",
-      "tc-category-change",
-      "tc-location-change",
-      "tc-subscribe",
-      "tc-export"
     ]
   },
   {
@@ -4040,6 +3646,17 @@
     ]
   },
   {
+    "tag": "tc-text-details",
+    "name": "TextDetails",
+    "description": "Contact details, identifiers, coordinates, ISBNs and times in text, marked: hover, focus or right-click one for its card – what it is, Copy, links and what the app knows.",
+    "events": [
+      "tc-lookup",
+      "tc-copy",
+      "tc-open",
+      "tc-open-change"
+    ]
+  },
+  {
     "tag": "tc-text-to-speech",
     "name": "TextToSpeech",
     "description": "Reads a passage aloud – the sentence and word being spoken marked in the text, with play, pause, stop, sentence",
@@ -4070,24 +3687,6 @@
       "tc-panels-change",
       "tc-share",
       "tc-action"
-    ]
-  },
-  {
-    "tag": "tc-time-details",
-    "name": "TimeDetails",
-    "description": "Times in text, underlined: hover or focus one to see it in your own time zone.",
-    "events": [
-      "tc-open-change"
-    ]
-  },
-  {
-    "tag": "tc-tips-panel",
-    "name": "TipsPanel",
-    "description": "A panel of short tips, each with one action that marks it done.",
-    "events": [
-      "tc-done-change",
-      "tc-tip-action",
-      "tc-close"
     ]
   },
   {
@@ -4133,15 +3732,6 @@
     ]
   },
   {
-    "tag": "tc-top-spenders",
-    "name": "TopSpenders",
-    "description": "Top spenders: who is behind most of the spend, ranked, with share bars, change in words, top model and a sparkline,",
-    "events": [
-      "tc-kind-change",
-      "tc-spender-open"
-    ]
-  },
-  {
     "tag": "tc-trace-waterfall",
     "name": "TraceWaterfall",
     "description": "An agent run as a tree of spans next to a timeline: durations, costs, folding and a details window per span.",
@@ -4149,15 +3739,6 @@
       "tc-collapsed-change",
       "tc-open-change",
       "tc-sort-change"
-    ]
-  },
-  {
-    "tag": "tc-traceability-spine",
-    "name": "TraceabilitySpine",
-    "description": "The chain from questions to outcomes in stage columns, linked cards joined by lines, and a card's whole path traced",
-    "events": [
-      "tc-selected-change",
-      "tc-action"
     ]
   },
   {
@@ -4318,16 +3899,6 @@
     ]
   },
   {
-    "tag": "tc-watchlist",
-    "name": "Watchlist",
-    "description": "A watchlist of people, accounts or entities – avatar, name, reference, group and a risk badge – most at risk first,",
-    "events": [
-      "tc-open",
-      "tc-filter-change",
-      "tc-action"
-    ]
-  },
-  {
     "tag": "tc-waterfall-chart",
     "name": "WaterfallChart",
     "description": "Steps from a starting figure to an ending one – increases and decreases bridged by connectors, totals on the",
@@ -4336,14 +3907,6 @@
       "tc-mark-hover",
       "tc-mark-click",
       "tc-export"
-    ]
-  },
-  {
-    "tag": "tc-web-vitals",
-    "name": "WebVitals",
-    "description": "Core Web Vitals for a page: a tile per measure with its value, a rating word, a three-zone track and earlier readings.",
-    "events": [
-      "tc-device-change"
     ]
   },
   {
@@ -4357,15 +3920,6 @@
       "tc-endpoint-delete",
       "tc-endpoint-test",
       "tc-delivery-retry"
-    ]
-  },
-  {
-    "tag": "tc-week-bars",
-    "name": "WeekBars",
-    "description": "A week of daily totals as bars against a goal line, with the week's total and average, a week switcher and a table view.",
-    "events": [
-      "tc-week-change",
-      "tc-view-change"
     ]
   },
   {

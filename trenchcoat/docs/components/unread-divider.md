@@ -46,7 +46,7 @@ where it is while the reader is in the thread: it marks where "new" began on thi
 
 - While the reader is still in the thread and scrolled up: Collaboration Stream's "New messages" pill takes them down
   to what just arrived – use [Collaboration Stream](collaboration-stream.md).
-- Showing which chats have something unread: use the unread dots in [Session List](session-list.md) or [Session Tabs](session-tabs.md).
+- Showing which chats have something unread: use the unread dots in [Chat History](chat-history.md) or [Session Tabs](session-tabs.md).
 - A list of alerts with read state: use [Notifications](notifications.md).
 
 ## Anatomy
@@ -370,9 +370,9 @@ with the first unread message. The waves are hidden.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.3 ms** | the gallery demo's data, 14 DOM nodes – to layout, median of 7 |
+| First render | **0.2 ms** | the gallery demo's data, 14 DOM nodes – to layout, median of 7 |
 | Typical update | **0.0 ms** | re-render with the same data |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| First on the page | 7.3 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -412,7 +412,7 @@ with the first unread message. The waves are hidden.
 
 - [Collaboration Stream](collaboration-stream.md) – What agents say to each other in a run, as a quiet chat – who to whom on every message, handoffs as slim rows, questions for you with an answer box, files that preview, details with tool calls, filter tabs and an @-composer
 - [Multiplayer Thread](multiplayer-thread.md) – One chat thread shared by several people and one model – grouped messages with names, joins and leaves, who's here and typing, @-mentions, a switch for whether the model answers every message or only when mentioned, and "Replying to" on its answers
-- [Session List](session-list.md) – sessions in a sidebar, pinned first and grouped by project or status, with status, unread dot, branch, time, Pin and Archive.
+- [Chat History](chat-history.md) – Your conversations, grouped by date – search, pin, folders, rename and delete with undo, smooth with thousands of chats
 - [Notifications](notifications.md) – The notification center – a bell with an unread badge that opens a panel of notifications grouped by day, with tabs, read state, inline actions, Mark all as read and Load more
 
 ## Changelog

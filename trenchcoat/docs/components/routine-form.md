@@ -521,7 +521,7 @@ moves focus to the first. Creating says “Routine created” with the next run.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.0 ms** | the gallery demo's data, 80 DOM nodes – to layout, median of 7 |
+| First render | **1.9 ms** | the gallery demo's data, 80 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | re-render with the same data |
 | First on the page | 17 ms | default properties; includes adding its CSS to the document |
 

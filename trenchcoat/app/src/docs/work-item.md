@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: org-unit-card, project-card, usage-meter, background-tasks
+related: org-unit-card, usage-meter, background-tasks
 ---
 
 ## Overview
@@ -28,7 +28,6 @@ button, and either way opening it fires tc-open.
 ## When not to use
 
 - A whole unit and its teams – use `org-unit-card`.
-- A project with its subtasks and a status you change in place – use `project-card`.
 - Use against a plan's limit – use `usage-meter`.
 - Long-running jobs with cancel and retry – use `background-tasks`.
 

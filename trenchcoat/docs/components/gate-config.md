@@ -532,13 +532,13 @@ a form, a gate without any action is invalid (“Allow at least one action.”).
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.0 ms** | the gallery demo's data, 135 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of conditions replaced |
+| First render | **2.2 ms** | the gallery demo's data, 135 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of conditions replaced |
 | First on the page | 16 ms | default properties; includes adding its CSS to the document |
 | 100 items | 12 ms | conditions: first render, 895 nodes; update 0.4 ms |
-| 1,000 items | 437 ms | conditions: first render, 8,095 nodes; update 2.6 ms |
+| 1,000 items | 436 ms | conditions: first render, 8,095 nodes; update 2.8 ms |
 
-1,000 items of conditions: 437 ms. It renders every item, so a first render passes 50 ms (a long task) at about 110 items – page or filter longer lists.
+1,000 items of conditions: 436 ms. It renders every item, so a first render passes 50 ms (a long task) at about 110 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

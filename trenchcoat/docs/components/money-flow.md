@@ -51,7 +51,7 @@ of every transfer.
 
 ### When not to use
 
-- The accounts themselves, with their identifiers and status – use [Account List](account-list.md).
+- The accounts themselves, with their identifiers and status – use [Record List](record-list.md).
 - Where an AI output came from – use [Lineage Graph](lineage-graph.md).
 - Totals by category, with no flow between them – use [Breakdown Chart](breakdown-chart.md).
 - Thousands of transactions to sort and filter – use [Data Table](data-table.md).
@@ -486,12 +486,12 @@ status message, and clearing with “Selection cleared”. The table has a capti
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **1.7 ms** | the gallery demo's data, 161 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of nodes replaced |
-| First on the page | 7.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.6 ms | nodes: first render, 1,238 nodes; update 1.3 ms |
-| 1,000 items | 55 ms | nodes: first render, 11,588 nodes; update 22 ms |
+| Typical update | **0.8 ms** | one item of nodes replaced |
+| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.6 ms | nodes: first render, 1,238 nodes; update 1.2 ms |
+| 1,000 items | 61 ms | nodes: first render, 11,588 nodes; update 20 ms |
 
-1,000 items of nodes: 55 ms. It renders every item, so a first render passes 50 ms (a long task) at about 910 items – page or filter longer lists.
+1,000 items of nodes: 61 ms. It renders every item, so a first render passes 50 ms (a long task) at about 820 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -522,7 +522,7 @@ status message, and clearing with “Selection cleared”. The table has a capti
 - Give transfers their own `currency` when they're in more than one. Amounts in different currencies are never added
   together: an entity's totals are given per currency ("out $100 + ¥10,000"), and band widths are only comparable
   within a currency.
-- Pair a selected entity with its accounts in `account-list`.
+- Pair a selected entity with its accounts in `record-list`.
 
 ### Don't
 
@@ -532,7 +532,7 @@ status message, and clearing with “Selection cleared”. The table has a capti
 
 ## Related
 
-- [Account List](account-list.md) – The financial accounts linked to a person or a company – institution, type, an IBAN-style identifier masked until shown one at a time, a balance or flagged amount and a status each (Monitored, Flagged, Under review, Closed or your own), with your own stats above
+- [Record List](record-list.md) – The records on file for a person or a company – accounts, assets, documents, contact points, places or a watchlist – with identifiers masked until shown one at a time, statuses in words, groups, stats, filters and selection
 - [Lineage Graph](lineage-graph.md) – Where an output came from – run, turns, queries and tools, source chunks, claims and artifacts in columns, every node's record a click away
 - [Breakdown Chart](breakdown-chart.md) – Stacked bar chart with measure, slice and segment pickers, a hover breakdown and a linked table
 - [Data Table](data-table.md) – Spreadsheet-style table: select cells and ranges, edit in place, copy and paste, undo and sort

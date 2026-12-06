@@ -567,9 +567,9 @@ its placeholder.
 | --- | --- | --- |
 | First render | **1.4 ms** | the gallery demo's data, 114 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of sources replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.4 ms | sources: first render, 114 nodes; update 0.1 ms |
-| 1,000 items | 1.5 ms | sources: first render, 114 nodes; update 0.2 ms |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.1 ms | sources: first render, 114 nodes; update 0.2 ms |
+| 1,000 items | 1.1 ms | sources: first render, 114 nodes; update 0.1 ms |
 
 What it renders doesn't grow with sources (tested to 1,000 items).
 

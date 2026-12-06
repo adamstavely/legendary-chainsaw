@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: help-video, tooltip, tips-panel, setup-guide
+related: help-video, tooltip, progress-tracker
 ---
 
 ## Overview
@@ -22,7 +22,7 @@ Opening fires `tc-guide-open` first, with the guide's `href` and title. It's can
 
 - The help is a video – use `help-video`.
 - A sentence or two of explanation – use `tooltip`.
-- A list of tips or a getting-started checklist – use `tips-panel` or `setup-guide`.
+- A list of tips or a getting-started checklist – use `progress-tracker`.
 
 ## Anatomy
 

@@ -403,10 +403,10 @@ changes.”, “Couldn't compare v1.2 with v1.3.”, “Restore of v1.1 requeste
 | --- | --- | --- |
 | First render | **1.1 ms** | the gallery demo's data, 104 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of versions replaced |
-| First on the page | 8.6 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 4.3 ms | versions: first render, 590 nodes; update 0.7 ms |
+| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 4.5 ms | versions: first render, 590 nodes; update 1.0 ms |
 
-Windowed: 10,000 items of versions render 590 nodes in 4.3 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of versions render 590 nodes in 4.5 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

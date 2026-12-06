@@ -480,12 +480,12 @@ with exit code 1”), how many matches a search found (“12 matches”, “No m
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 178 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of steps replaced |
-| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 9444 ms | steps: first render, 506,702 nodes; update 8783 ms |
+| First render | **2.0 ms** | the gallery demo's data, 178 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of steps replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 4897 ms | steps: first render, 506,702 nodes; update 3647 ms |
 
-Windowed: 10,000 items of steps render 506,702 nodes in 9444 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of steps render 506,702 nodes in 4897 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

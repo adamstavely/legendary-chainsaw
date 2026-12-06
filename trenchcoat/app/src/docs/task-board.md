@@ -1,7 +1,7 @@
 ---
 pattern: grid
 status: new
-related: progress-tracker, coverage-matrix, filter-menu, data-table
+related: progress-tracker, coverage-matrix, facet-sidebar, data-table
 ---
 
 ## Overview

@@ -16,7 +16,10 @@ const LABS = [
 describe("chart specs", () => {
   test("every type maps to a chart tag, by name or tag, with ztd's aliases", () => {
     expect(chartTypes.length).toBe(39);
-    expect(new Set(chartTypes.map((t) => t.tag)).size).toBe(39);
+    // Area, stream, donut and lollipop are drawn by the line, pie and bar charts
+    expect(new Set(chartTypes.map((t) => t.tag)).size).toBe(35);
+    expect(chartType("tc-line-chart")?.type).toBe("line");
+    expect(chartType("streamgraph")?.tag).toBe("tc-line-chart");
     expect(chartType("bar")?.tag).toBe("tc-bar-chart");
     expect(chartType("tc-sankey-chart")?.type).toBe("sankey");
     expect(chartType("radialBar")?.tag).toBe("tc-radial-bar-chart");
@@ -51,6 +54,18 @@ describe("chart specs", () => {
     expect(specToElement({ type: "dumbbell", data: [], options: { labels: ["2025", "2026"] } }).props).toMatchObject({ startLabel: "2025", endLabel: "2026" });
     expect(specToElement({ type: "line", data: [], options: { brush: true } }).props.brush).toBe("select");
     expect(() => specToElement({ type: "bar", data: { url: "x" } })).toThrow(/resolveSpecData/);
+  });
+
+  test("area, stream, donut and lollipop: another chart with its type's defaults", () => {
+    expect(specToElement({ type: "area", data: [], options: { stack: "percent" } })).toMatchObject({ tag: "tc-line-chart", props: { fill: "area", stack: "percent" } });
+    expect(specToElement({ type: "stream", data: [] })).toMatchObject({ tag: "tc-line-chart", props: { stack: "stream" } });
+    expect(specToElement({ type: "donut", data: [], options: { centerLabel: "Samples" } })).toMatchObject({ tag: "tc-pie-chart", props: { innerRadius: 0.62, centerLabel: "Samples" } });
+    expect(specToElement({ type: "pie", data: [] }).props.innerRadius).toBeUndefined();
+    // A lollipop's label and value channels are the bar chart's x and y
+    expect(specToElement({ type: "lollipop", data: [] })).toMatchObject({ tag: "tc-bar-chart", props: { mark: "lollipop", orientation: "horizontal", sort: true, x: "label", y: "value" } });
+    expect(specToElement({ type: "lollipop", data: [], encoding: { label: "lab", value: "n" }, options: { sort: false } }).props).toMatchObject({ x: "lab", y: "n", sort: false });
+    // Line Chart's old soft fill
+    expect(specToElement({ type: "line", data: [], options: { area: true } }).props.fill).toBe("under");
   });
 
   test("gauge, heatmap, radar and sparkline: rows reshaped into their properties", () => {

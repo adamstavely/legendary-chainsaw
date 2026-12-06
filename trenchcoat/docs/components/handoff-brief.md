@@ -52,7 +52,7 @@ Priya to accept” – with Cancel handoff.
 - An agent handing a running task to a person and taking it back – use [Handoff](handoff.md).
 - Two reviewers disagreeing about the same item – use [Review Conflict](review-conflict.md).
 - Approving a single action – use [Approval Card](approval-card.md).
-- A checklist of set-up steps – use [Setup Guide](setup-guide.md).
+- A checklist of set-up steps – use [Progress Tracker](progress-tracker.md).
 
 ## Anatomy
 
@@ -556,11 +556,11 @@ described by its hint (“Priya Shah will be asked to accept. The run pauses unt
 | --- | --- | --- |
 | First render | **1.2 ms** | the gallery demo's data, 80 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of unresolved replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
 | 100 items | 3.2 ms | unresolved: first render, 501 nodes; update 0.3 ms |
-| 1,000 items | 22 ms | unresolved: first render, 4,401 nodes; update 1.7 ms |
+| 1,000 items | 23 ms | unresolved: first render, 4,401 nodes; update 2.1 ms |
 
-1,000 items of unresolved: 22 ms, 4,401 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of unresolved: 23 ms, 4,401 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -609,7 +609,7 @@ described by its hint (“Priya Shah will be asked to accept. The run pauses unt
 - [Handoff](handoff.md) – The agent hands the task to you mid-run – what it did, why it stopped and what it needs – and takes it back when you're done
 - [Review Conflict](review-conflict.md) – Two reviewers disagree – both verdicts with who gave them, resolved by a third person with a reason, or kept blind
 - [Approval Card](approval-card.md) – An agent asks before it acts – risk badge, preview with an optional diff or arguments, Approve and Deny with shortcuts, a pausing countdown, and a smooth morph into a resolved row
-- [Setup Guide](setup-guide.md) – Onboarding panel with a progress bar and collapsible task groups that strike through when done
+- [Progress Tracker](progress-tracker.md) – Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
 
 ## Changelog
 

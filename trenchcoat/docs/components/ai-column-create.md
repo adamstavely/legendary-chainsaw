@@ -533,13 +533,13 @@ While the column can't run, Try and Create are `aria-disabled` with the reasons 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 72 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of columns replaced |
-| First on the page | 26 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.5 ms | columns: first render, 557 nodes; update 0.5 ms |
-| 1,000 items | 28 ms | columns: first render, 5,057 nodes; update 3.0 ms |
+| First render | **1.1 ms** | the gallery demo's data, 72 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of columns replaced |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.0 ms | columns: first render, 557 nodes; update 0.3 ms |
+| 1,000 items | 18 ms | columns: first render, 5,057 nodes; update 2.3 ms |
 
-1,000 items of columns: 28 ms, 5,057 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of columns: 18 ms, 5,057 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

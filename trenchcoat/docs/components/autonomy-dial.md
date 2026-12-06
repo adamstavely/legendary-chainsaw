@@ -451,12 +451,12 @@ stays on its lock.
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **1.1 ms** | the gallery demo's data, 144 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of actions replaced |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.7 ms | actions: first render, 1,679 nodes; update 1.6 ms |
-| 1,000 items | 52 ms | actions: first render, 16,598 nodes; update 17 ms |
+| Typical update | **0.4 ms** | one item of actions replaced |
+| First on the page | 9.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.4 ms | actions: first render, 1,679 nodes; update 1.5 ms |
+| 1,000 items | 49 ms | actions: first render, 16,598 nodes; update 17 ms |
 
-1,000 items of actions: 52 ms. It renders every item, so a first render passes 50 ms (a long task) at about 970 items – page or filter longer lists.
+1,000 items of actions: 49 ms, 16,598 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 3 React commits (clean), 4 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

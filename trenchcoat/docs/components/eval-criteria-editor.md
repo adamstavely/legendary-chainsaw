@@ -454,13 +454,13 @@ labelled block that scrolls.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 235 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of criteria replaced |
-| First on the page | 9.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | criteria: first render, 6,642 nodes; update 5.2 ms |
-| 1,000 items | 182 ms | criteria: first render, 66,042 nodes; update 32 ms |
+| First render | **1.6 ms** | the gallery demo's data, 235 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of criteria replaced |
+| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 17 ms | criteria: first render, 6,642 nodes; update 5.4 ms |
+| 1,000 items | 176 ms | criteria: first render, 66,042 nodes; update 33 ms |
 
-1,000 items of criteria: 182 ms. It renders every item, so a first render passes 50 ms (a long task) at about 270 items – page or filter longer lists.
+1,000 items of criteria: 176 ms. It renders every item, so a first render passes 50 ms (a long task) at about 280 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

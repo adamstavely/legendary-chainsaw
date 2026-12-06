@@ -427,7 +427,7 @@ is shown or hidden. Give the content its own names and alt text.
 | --- | --- | --- |
 | First render | **1.1 ms** | the gallery demo's data, 125 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 8.8 ms | default properties; includes adding its CSS to the document |
+| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

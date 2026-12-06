@@ -484,11 +484,11 @@ how many fields match, and Copy link announces "Link copied" through `role="stat
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 212 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of expanded replaced |
-| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.2 ms | expanded: first render, 212 nodes; update 0.2 ms |
-| 1,000 items | 1.1 ms | expanded: first render, 212 nodes; update 0.1 ms |
+| First render | **3.7 ms** | the gallery demo's data, 212 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of expanded replaced |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.1 ms | expanded: first render, 212 nodes; update 0.6 ms |
+| 1,000 items | 3.5 ms | expanded: first render, 212 nodes; update 0.6 ms |
 
 What it renders doesn't grow with expanded (tested to 1,000 items).
 

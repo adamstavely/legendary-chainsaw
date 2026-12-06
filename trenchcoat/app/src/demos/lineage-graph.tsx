@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type * as UI from "../../../src/elements/react";
-import type { LineageEdge, LineageNode, LineageView } from "../../../src/elements/react";
+import type { LineageColumn, LineageEdge, LineageNode, LineageView } from "../../../src/elements/react";
 import { caption, textButton } from "../demo-kit";
 
 /* The lineage of a vendor risk memo: one run, two turns, the searches and tools they called, the chunks that came
@@ -51,6 +51,40 @@ const EDGES: LineageEdge[] = [
   { from: "k1", to: "a2" },
 ];
 
+/* The same component as a traceability spine: a fictional institute's neuromorphic computing topic, from the
+   questions it set out to answer to the work that cited its papers. Status pills on the steps, "+N more" under a
+   column. */
+const STAGES: LineageColumn[] = [
+  { id: "question", label: "Questions", tone: "neutral" },
+  { id: "gap", label: "Gaps", tone: "blue" },
+  { id: "work", label: "Work in flight", tone: "violet" },
+  { id: "paper", label: "Papers", tone: "green" },
+  { id: "cited", label: "Cited by", tone: "amber", more: 80 },
+];
+const SPINE: LineageNode[] = [
+  { id: "q1", column: "question", label: "Spiking nets at 1% energy?", status: "Open" },
+  { id: "q2", column: "question", label: "Memristors past 10⁹ cycles?", status: "Partial", statusTone: "amber" },
+  { id: "q3", column: "question", label: "On-chip training?", status: "Open" },
+  { id: "g1", column: "gap", label: "No energy benchmark", status: "High", statusTone: "amber" },
+  { id: "g2", column: "gap", label: "Local learning rule", status: "Critical", statusTone: "rose" },
+  { id: "g3", column: "gap", label: "Endurance data", status: "High", statusTone: "amber", detail: "Uncovered" },
+  { id: "w1", column: "work", label: "NeuroBench-E", status: "Active", statusTone: "blue", detail: "60% · Jonah Tran" },
+  { id: "w2", column: "work", label: "Plasticity rule", status: "Blocked", statusTone: "rose", detail: "35% · Elena Castellanos" },
+  { id: "p1", column: "paper", label: "Sparse spiking networks", detail: "Nature Mach. Intell. · 73 cites" },
+  { id: "c1", column: "cited", label: "Edge inference", detail: "IEEE TNNLS · 2026" },
+  { id: "c2", column: "cited", label: "SNN benchmarks survey", detail: "ACM Comput. Surv. · 2026" },
+];
+const LINKS: LineageEdge[] = [
+  { from: "q1", to: "g1" },
+  { from: "q2", to: "g3" },
+  { from: "q3", to: "g2" },
+  { from: "g1", to: "w1" },
+  { from: "g2", to: "w2" },
+  { from: "w1", to: "p1" },
+  { from: "p1", to: "c1" },
+  { from: "p1", to: "c2" },
+];
+
 const ORDER = [...NODES].sort((a, b) => (a.at ?? 0) - (b.at ?? 0)).map((n) => n.id);
 
 export default function Demo({ ui }: { ui: typeof UI }) {
@@ -59,6 +93,7 @@ export default function Demo({ ui }: { ui: typeof UI }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [view, setView] = useState<LineageView>("graph");
   const [last, setLast] = useState("");
+  const [spine, setSpine] = useState(false);
 
   // The run's steps arrive in the order they happened; once they're all in, the shaky claim opens. Then it stops.
   useEffect(() => {
@@ -76,18 +111,30 @@ export default function Demo({ ui }: { ui: typeof UI }) {
 
   return (
     <div style={{ width: "100%", maxWidth: 760, display: "grid", gap: 10 }}>
-      <LineageGraph
-        title="Vendor risk memo"
-        nodes={nodes}
-        edges={edges}
-        selected={selected}
-        onSelectedChange={(id, node) => {
-          setSelected(id);
-          setLast(node ? `Opened: ${node.label}` : "Record closed");
-        }}
-        view={view}
-        onViewChange={setView}
-      />
+      {spine ? (
+        <LineageGraph
+          title="Neuromorphic computing"
+          columns={STAGES}
+          nodes={SPINE}
+          edges={LINKS}
+          defaultSelected="w1"
+          onSelectedChange={(id, node, path) => setLast(node ? `Traced: ${node.label} – ${path?.length ?? 0} steps` : "Trace cleared")}
+          onMore={(column) => setLast(`Asked for more under ${STAGES.find((c) => c.id === column)?.label}`)}
+        />
+      ) : (
+        <LineageGraph
+          title="Vendor risk memo"
+          nodes={nodes}
+          edges={edges}
+          selected={selected}
+          onSelectedChange={(id, node) => {
+            setSelected(id);
+            setLast(node ? `Opened: ${node.label}` : "Record closed");
+          }}
+          view={view}
+          onViewChange={setView}
+        />
+      )}
       <p style={{ ...caption, margin: 0, textAlign: "center" }}>
         {last || "Arrow keys follow the links · Enter opens a step's record"}{" "}
         <button
@@ -100,6 +147,16 @@ export default function Demo({ ui }: { ui: typeof UI }) {
           }}
         >
           Replay
+        </button>{" "}
+        <button
+          type="button"
+          style={textButton}
+          onClick={() => {
+            setSpine(!spine);
+            setLast("");
+          }}
+        >
+          {spine ? "Show the memo's lineage" : "Show as a traceability spine"}
         </button>
       </p>
     </div>

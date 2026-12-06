@@ -54,6 +54,22 @@
      "readonly": false
     },
     {
+     "name": "total",
+     "attribute": "total",
+     "type": "string | undefined",
+     "default": "undefined",
+     "description": "Shows the sum as a big headline in the header, with this label under it (e.g. \"Total\"); hovering a part rolls it to that part's value",
+     "readonly": false
+    },
+    {
+     "name": "delta",
+     "attribute": "delta",
+     "type": "number | undefined",
+     "default": "undefined",
+     "description": "The change on the period before in percent, e.g. 12.4 or -3 – a pill beside the headline (needs `total`)",
+     "readonly": false
+    },
+    {
      "name": "heading",
      "attribute": "heading",
      "type": "string",
@@ -278,7 +294,28 @@
    "ui": "sgb",
    "cssProperties": [],
    "tokens": [
-    "--tc-plot-grid"
+    "--tc-font-size-2xl",
+    "--tc-font-size-sm",
+    "--tc-font-weight-medium",
+    "--tc-font-weight-semibold",
+    "--tc-line-height-tight",
+    "--tc-pill-font-size-lg",
+    "--tc-pill-font-weight",
+    "--tc-pill-h-lg",
+    "--tc-pill-radius",
+    "--tc-plot-grid",
+    "--tc-space-0-5",
+    "--tc-space-1",
+    "--tc-space-1-5",
+    "--tc-space-2",
+    "--tc-status-danger-bg",
+    "--tc-status-danger-fg",
+    "--tc-status-success-bg",
+    "--tc-status-success-fg",
+    "--tc-text-muted",
+    "--tc-text-primary",
+    "--tc-text-strong",
+    "--tc-tracking-tight"
    ]
   }
  ],
@@ -371,6 +408,14 @@
     {
      "name": "colorMode",
      "attribute": "color-mode"
+    },
+    {
+     "name": "total",
+     "attribute": "total"
+    },
+    {
+     "name": "delta",
+     "attribute": "delta"
     },
     {
      "name": "heading",
@@ -658,6 +703,7 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
+     "itself",
      "internal/base",
      "internal/chart/element",
      "tokens.css"
@@ -779,7 +825,8 @@
   "frames": [
    "requestAnimationFrame (internal/chart/motion › subscribeTick)",
    "requestAnimationFrame (internal/chart/motion › loop)",
-   "requestAnimationFrame, cancelled (internal/popover › PopoverController)"
+   "requestAnimationFrame, cancelled (internal/popover › PopoverController)",
+   "requestAnimationFrame, cancelled (internal/rolling-number › RollingNumber)"
   ],
   "animations": 0,
   "observers": [
@@ -809,7 +856,7 @@
   "windowed": false
  },
  "size": {
-  "min": 70131,
-  "gzip": 23900
+  "min": 73609,
+  "gzip": 24867
  }
 }

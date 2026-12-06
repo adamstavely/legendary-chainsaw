@@ -504,13 +504,13 @@ starters are a group of buttons, and Send is `aria-disabled` while the field is 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 51 DOM nodes – to layout, median of 7 |
+| First render | **1.1 ms** | the gallery demo's data, 51 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of messages replaced |
-| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
+| First on the page | 8.1 ms | default properties; includes adding its CSS to the document |
 | 100 items | 2.2 ms | messages: first render, 393 nodes; update 0.2 ms |
-| 1,000 items | 15 ms | messages: first render, 3,633 nodes; update 1.4 ms |
+| 1,000 items | 16 ms | messages: first render, 3,633 nodes; update 1.4 ms |
 
-1,000 items of messages: 15 ms, 3,633 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of messages: 16 ms, 3,633 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

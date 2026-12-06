@@ -550,13 +550,13 @@ changed makes the control invalid.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 139 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of messages replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.2 ms | messages: first render, 1,051 nodes; update 1.1 ms |
-| 1,000 items | 68 ms | messages: first render, 9,601 nodes; update 10 ms |
+| First render | **2.9 ms** | the gallery demo's data, 139 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of messages replaced |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 17 ms | messages: first render, 1,051 nodes; update 1.9 ms |
+| 1,000 items | 85 ms | messages: first render, 9,601 nodes; update 7.7 ms |
 
-1,000 items of messages: 68 ms. It renders every item, so a first render passes 50 ms (a long task) at about 730 items – page or filter longer lists.
+1,000 items of messages: 85 ms. It renders every item, so a first render passes 50 ms (a long task) at about 590 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

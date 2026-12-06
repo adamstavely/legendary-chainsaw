@@ -283,3 +283,194 @@ describe("tc-facet-sidebar", () => {
     });
   }
 });
+
+/* What <tc-facet-sidebar> took over from <tc-filter-menu>: form submission, chip prefixes, Clean's one line of chips,
+   key hints, ↑ ↓ across options, and windowing for long facets */
+describe("tc-facet-sidebar: form, chips, hints and long facets", () => {
+  // Up to 3 s, like the other windowing tests: a slow runner (WebKit on CI) takes longer than half a second to scroll
+  // the window to the end and focus the last option
+  const until = (check: () => boolean) => expect.poll(check, { timeout: 3000 }).toBe(true);
+
+  test("name: the form gets name[facet] per picked option, [min]/[max] for a range, [from]/[to] for a date", async () => {
+    const value: FacetValues = { kind: ["doc", "note"], access: ["staff"], pages: [10, 60], when: { from: "2026-01-01" } };
+    const form = await fixture<HTMLFormElement>(html`<form><tc-facet-sidebar name="f" .facets=${FACETS} .value=${value}></tc-facet-sidebar></form>`);
+    const el = form.querySelector("tc-facet-sidebar")!;
+    const data = new FormData(form);
+    expect(data.getAll("f[kind]")).toEqual(["doc", "note"]);
+    expect(data.getAll("f[access]")).toEqual(["staff"]);
+    expect([data.get("f[pages][min]"), data.get("f[pages][max]")]).toEqual(["10", "60"]);
+    expect(data.get("f[when][from]")).toBe("2026-01-01");
+    expect(data.has("f[when][to]")).toBe(false);
+    option(el, "kind", "Documents").click();
+    await settle();
+    expect(new FormData(form).getAll("f[kind]")).toEqual(["note"]);
+    el.name = "";
+    await settle();
+    expect([...new FormData(form).keys()]).toEqual([]);
+  });
+
+  test("chipPrefix goes in front of a facet's chips, and replaces “Label: ” on a range", async () => {
+    const facets: Facet[] = [
+      { ...FACETS[0], chipPrefix: "Kind: " },
+      { ...FACETS[3], chipPrefix: "Pages " },
+    ];
+    const el = await fixture<TcFacetSidebar>(html`<tc-facet-sidebar .facets=${facets} .value=${{ kind: ["doc"], pages: [10, 60] }}></tc-facet-sidebar>`);
+    expect(chips(el)).toEqual(["Kind: Documents", "Pages 10–60 pages"]);
+    expect(el.querySelector(".ui-fct__chip-x .tc-sr-only")!.textContent).toBe("Remove Kind: Documents");
+  });
+
+  test("clean: chips stay on one line; “+N” shows every hidden chip (removable) and folds back", async () => {
+    const many: FacetValues = { kind: ["doc", "note"], prog: ["coral", "kelp", "seagrass"] };
+    const wrap = await fixture(html`<div style="width: 220px"><tc-facet-sidebar look="clean" .facets=${FACETS} .value=${many}></tc-facet-sidebar></div>`);
+    const el = wrap.firstElementChild as TcFacetSidebar;
+    await settle();
+    await expect.poll(() => !!el.querySelector(".ui-fct__chips button.ui-fct__chip-more")).toBe(true);
+    const more = el.querySelector<HTMLButtonElement>(".ui-fct__chips button.ui-fct__chip-more")!;
+    expect(more.getAttribute("aria-expanded")).toBe("false");
+    const hidden = Number(text(more.querySelector("[aria-hidden]")).slice(1));
+    expect(hidden).toBeGreaterThan(0);
+    expect(el.querySelectorAll(".ui-fct__chips > li.ui-fct__chip")).toHaveLength(5 - hidden);
+    expect(more.querySelector(".tc-sr-only")!.textContent).toMatch(new RegExp(`^Show ${hidden} more: `));
+    // The row is one line: every chip shown sits on the first chip's line
+    const tops = [...el.querySelectorAll<HTMLElement>(".ui-fct__chips > li")].map((c) => Math.round(c.getBoundingClientRect().top));
+    expect(new Set(tops).size).toBe(1);
+    more.click();
+    await settle();
+    expect(el.querySelectorAll(".ui-fct__chips > li.ui-fct__chip")).toHaveLength(5);
+    expect(el.querySelector<HTMLButtonElement>(".ui-fct__chips button.ui-fct__chip-more")!.textContent!.trim()).toBe("Show less");
+    // A hidden chip, shown, can be removed
+    el.querySelectorAll<HTMLButtonElement>(".ui-fct__chip-x")[4].click();
+    await settle();
+    expect(el.value.prog).toEqual(["coral", "kelp"]);
+    el.querySelector<HTMLButtonElement>(".ui-fct__chips button.ui-fct__chip-more")!.click();
+    await settle();
+    expect(el.querySelector(".ui-fct__chips")!.hasAttribute("data-wrap")).toBe(false);
+    // Wide enough, every chip fits and there's no "+N"
+    wrap.style.width = "900px";
+    await expect.poll(() => el.querySelector(".ui-fct__chips button.ui-fct__chip-more"), { timeout: 3000 }).toBeNull();
+    expect(el.querySelectorAll(".ui-fct__chips > li.ui-fct__chip")).toHaveLength(4);
+  });
+
+  test("standard: chips wrap onto as many lines as they need, with no “+N”", async () => {
+    const wrap = await fixture(html`<div style="width: 220px"><tc-facet-sidebar look="standard" .facets=${FACETS} .value=${{ kind: ["doc", "note"], prog: ["coral", "kelp", "seagrass"] }}></tc-facet-sidebar></div>`);
+    await settle();
+    expect(wrap.querySelectorAll(".ui-fct__chips > li.ui-fct__chip")).toHaveLength(5);
+    expect(wrap.querySelector(".ui-fct__chip-more")).toBeNull();
+    expect(wrap.querySelector(".ui-fct__measure")).toBeNull();
+  });
+
+  for (const look of ["standard", "clean"] as const)
+    test(`${look}: hints are off by default; on, a hidden row – in the tray under the card, or the card's last row`, async () => {
+      const el = await make(look);
+      expect(el.querySelector(".ui-fct__hints")).toBeNull();
+      el.hints = true;
+      await settle();
+      const row = el.querySelector(".ui-fct__hints")!;
+      expect(row.getAttribute("aria-hidden")).toBe("true");
+      expect(row.parentElement!.classList.contains("ui-fct__card")).toBe(look === "clean");
+      expect([...row.querySelectorAll("kbd")].map((k) => k.textContent)).toEqual(["↑", "↓", "Space"]);
+      expect(text(row)).toMatch(/to move.*to pick/);
+    });
+
+  test("keyboard: ↑ ↓ Home End move across a checkbox facet's options; Space picks", async () => {
+    const el = await make();
+    const input = (label: string) => option(el, "prog", label).querySelector("input")!;
+    input("Coral").focus();
+    key(input("Coral"), "ArrowDown");
+    await settle();
+    expect(document.activeElement).toBe(input("Kelp"));
+    key(document.activeElement!, "End");
+    await settle();
+    expect(document.activeElement).toBe(input("Mangrove"));
+    key(document.activeElement!, "ArrowDown");
+    await settle();
+    expect(document.activeElement).toBe(input("Mangrove"));
+    key(document.activeElement!, "Home");
+    await settle();
+    expect(document.activeElement).toBe(input("Coral"));
+    // A radio keeps the browser's own arrows
+    const open = option(el, "access", "Open").querySelector("input")!;
+    open.focus();
+    const e = new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true });
+    open.dispatchEvent(e);
+    expect(e.defaultPrevented).toBe(false);
+  });
+
+  describe("windowing", () => {
+    const N = 5000;
+    const LONG: Facet[] = [
+      { id: "tag", label: "Tag", type: "checkbox", options: Array.from({ length: N }, (_, i) => ({ value: `t${i}`, label: `Tag ${i}` })) },
+      { id: "kind", label: "Kind", type: "checkbox", options: [{ value: "doc", label: "Documents" }] },
+    ];
+    const list = (el: Element) => el.querySelector<HTMLElement>('.ui-fct__options[data-list="tag"]')!;
+    const has = (el: Element, i: number) => !!list(el).querySelector(`[data-index="${i}"]`);
+    const expand = async (el: Element) => {
+      facet(el, "tag").querySelector<HTMLButtonElement>(".ui-fct__more")!.click();
+      await settle();
+    };
+
+    test("folded to five, nothing to window; shown in full, only the options near the viewport render, spacers hold the rest", async () => {
+      const el = await fixture<TcFacetSidebar>(html`<tc-facet-sidebar .facets=${LONG}></tc-facet-sidebar>`);
+      expect(list(el).querySelectorAll(".ui-fct__option")).toHaveLength(5);
+      expect(list(el).querySelector(".ui-fct__spacer")).toBeNull();
+      await expand(el);
+      const rendered = list(el).querySelectorAll(".ui-fct__option").length;
+      expect(rendered).toBeGreaterThan(0);
+      expect(rendered).toBeLessThan(200);
+      const row = list(el).querySelector<HTMLElement>(".ui-fct__option")!.offsetHeight;
+      expect(list(el).scrollHeight).toBeGreaterThan(N * row * 0.95);
+    });
+
+    test("scrolling the page moves the window", async () => {
+      const el = await fixture<TcFacetSidebar>(html`<tc-facet-sidebar .facets=${LONG}></tc-facet-sidebar>`);
+      await expand(el);
+      expect(has(el, 2500)).toBe(false);
+      const row = list(el).querySelector<HTMLElement>(".ui-fct__option")!.offsetHeight;
+      window.scrollTo(0, list(el).getBoundingClientRect().top + window.scrollY + 2500 * row);
+      await expect.poll(() => has(el, 2500), { timeout: 3000 }).toBe(true);
+      await settle();
+      expect(has(el, 0)).toBe(false);
+      window.scrollTo(0, 0);
+    });
+
+    test("End reaches the last option outside the window; Space picks it and the form gets it", async () => {
+      const form = await fixture<HTMLFormElement>(html`<form><tc-facet-sidebar name="f" .facets=${LONG}></tc-facet-sidebar></form>`);
+      const el = form.querySelector("tc-facet-sidebar")!;
+      await expand(el);
+      list(el).querySelector<HTMLInputElement>('[data-index="0"] input')!.focus();
+      key(document.activeElement!, "End");
+      await until(() => (document.activeElement as HTMLElement).closest<HTMLElement>("[data-index]")?.dataset.index === String(N - 1));
+      (document.activeElement as HTMLInputElement).click();
+      await settle();
+      expect(new FormData(form).getAll("f[tag]")).toEqual([`t${N - 1}`]);
+      window.scrollTo(0, 0);
+    });
+
+    test("the focused option stays rendered when the page scrolls away from it", async () => {
+      const el = await fixture<TcFacetSidebar>(html`<tc-facet-sidebar .facets=${LONG}></tc-facet-sidebar>`);
+      await expand(el);
+      const first = list(el).querySelector<HTMLInputElement>('[data-index="0"] input')!;
+      first.focus();
+      const row = list(el).querySelector<HTMLElement>(".ui-fct__option")!.offsetHeight;
+      window.scrollTo(0, list(el).getBoundingClientRect().top + window.scrollY + 3000 * row);
+      await expect.poll(() => has(el, 3000), { timeout: 3000 }).toBe(true);
+      await settle();
+      expect(document.activeElement).toBe(first);
+      expect(first.isConnected).toBe(true);
+      expect(Math.abs(list(el).scrollHeight - N * row)).toBeLessThan(row * 3);
+      window.scrollTo(0, 0);
+    });
+  });
+
+  for (const theme of ["light", "dark"] as const)
+    test(`axe (${theme}): one-line chips with “+N”, hints and hidden inputs in both looks`, async () => {
+      const many: FacetValues = { kind: ["doc", "note"], prog: ["coral", "kelp", "seagrass"] };
+      const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); width: 260px">
+        <tc-facet-sidebar name="a" hints .facets=${FACETS} .value=${many}></tc-facet-sidebar>
+        <tc-facet-sidebar look="clean" name="b" hints .facets=${FACETS} .value=${many}></tc-facet-sidebar>
+      </div>`);
+      await finish(wrap);
+      const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    });
+});

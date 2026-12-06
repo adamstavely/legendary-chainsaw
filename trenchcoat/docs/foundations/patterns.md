@@ -49,7 +49,7 @@ behind a placeholder of the right size so nothing shifts.
 
 ## Long lists
 
-Lists and tables over a few dozen rows render only the rows in view (data-table, filter-menu, combobox, chat-history,
+Lists and tables over a few dozen rows render only the rows in view (data-table, facet-sidebar, combobox, chat-history,
 sandbox-log), so 10,000 rows cost about as much as 60.
 
 ## Size

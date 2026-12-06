@@ -3,6 +3,9 @@ import { property } from "lit/decorators.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { TcElement } from "./internal/base";
 import { arcLine, polar } from "./internal/chart/geometry";
+import { GaugeParts, gaugeMetrics, gaugePartsCss, partsAverage, type GaugeMetric, type GaugePart, type GaugePartChange } from "./internal/gauge-parts";
+
+export type { GaugeMetric, GaugePart, GaugePartChange } from "./internal/gauge-parts";
 
 /*
  * <tc-gauge> – one value against its range: a 270° dial (`variant` arc), a half dial (semicircle), a straight bar, or
@@ -12,8 +15,9 @@ import { arcLine, polar } from "./internal/chart/geometry";
  * mark – and the bands themselves (good, warning, bad …) run round the outside with a tick between each. A target is
  * a line across the dial; `previous` adds the change under it (“Up 1.2 °C from the last reading”). A new value
  * sweeps to its place – tick by tick on the ticks ring, in the direction it moves (at once with reduced motion).
+ * `variant="segments"`, `metrics`, `caption` and the default slot: see internal/gauge-parts.
  *   · a `meter` named by its label, read as “72%, Warning”
- *   · `editable` makes it a slider: ← / → or ↑ / ↓ move by `step`, Page Up / Down by ten steps, Home / End to the
+ *   · `editable` makes it a slider (not with segments): ← / → or ↑ / ↓ move by `step`, Page Up / Down by ten steps, Home / End to the
  *     ends; dragging along the dial, ring or bar sets it too
  * Standard: a white card on a gray tray. Clean: one white card.
  *
@@ -28,7 +32,7 @@ export type GaugeBand = {
   /** Its name, said with the value: "Warning" */
   label: string;
 };
-export type GaugeVariant = "arc" | "semicircle" | "bar" | "ticks";
+export type GaugeVariant = "arc" | "semicircle" | "bar" | "ticks" | "segments";
 
 /** Details of the events */
 export type GaugeValueChange = { value: number };
@@ -69,6 +73,8 @@ const dialArc = (from: number, to: number, r: number) => arcLine(CX, CY, r, toAr
  * and the change since last time; optionally a slider.
  * @tag tc-gauge
  * @fires tc-value-change - The value was moved, when editable ({ value }: GaugeValueChange); cancelable – prevented, `value` stays as it was
+ * @fires tc-selected-change - A part was selected or cleared ({ selected, item }: GaugePartChange); cancelable – prevented, `selected` stays as it was
+ * @slot - Content at the foot of the card, under the dial: a split bar, more rows
  */
 export class TcGauge extends TcElement {
   static override ui = "gau";
@@ -95,7 +101,7 @@ export class TcGauge extends TcElement {
   @property({ attribute: "previous-label" }) accessor previousLabel = "last time";
   /** Which way is good, to colour the change: "up" or "down"; unset leaves it neutral */
   @property() accessor good: "up" | "down" | undefined = undefined;
-  /** The shape: a 270° dial, a half dial, a straight bar, or a 270° ring of tick marks lit up to the value ("ticks") */
+  /** The shape: a 270° dial, a half dial, a straight bar, a 270° ring of tick marks lit up to the value ("ticks"), or a ring of `parts` ("segments") */
   @property() accessor variant: GaugeVariant = "arc";
   /** The size of the dial */
   @property() accessor size: "sm" | "md" | "lg" = "md";
@@ -113,6 +119,16 @@ export class TcGauge extends TcElement {
   @property({ type: Number }) accessor step = 1;
   /** The language for numbers, e.g. "de"; by default the browser's */
   @property() accessor locale: string | undefined = undefined;
+  /** With `variant="segments"`: the parts, each as long as its weight, filled to its value; `value` is their weighted average */
+  @property({ attribute: false }) accessor parts: GaugePart[] = [];
+  /** The selected part's id; a tc-selected-change listener can preventDefault() */
+  @property() accessor selected: string | null = null;
+  /** Rows of facts under the dial: a label, a value, a change */
+  @property({ attribute: false }) accessor metrics: GaugeMetric[] = [];
+  /** A line under the reading: "covered", "out of 100" */
+  @property() accessor caption: string | undefined = undefined;
+
+  private seg = new GaugeParts(this, (d) => this.emit<GaugePartChange>("tc-selected-change", d, { cancelable: true }));
 
   private uid = `tc-gau-${++uidCount}`;
   private dragging = false;
@@ -171,6 +187,8 @@ export class TcGauge extends TcElement {
 
   protected override willUpdate(changed: PropertyValues) {
     super.willUpdate(changed);
+    const avg = this.variant === "segments" ? partsAverage(this.parts) : null;
+    if (avg !== null) this.value = avg;
     const f = this.frac(Number.isFinite(this.value) ? this.value : this.range.lo);
     // Only a new value moves the lights; a first render, or the shape or count changing, starts where it is
     this.litFrom = this.hasUpdated && changed.has("value") && !changed.has("variant") && !changed.has("ticks") ? this.litNow : f;
@@ -341,6 +359,8 @@ export class TcGauge extends TcElement {
     const v = Number.isFinite(this.value) ? this.value : lo;
     const band = this.current;
     const bar = this.variant === "bar";
+    const segs = this.variant === "segments";
+    const shown = segs ? this.seg.shown : undefined;
     const hasTarget = this.target !== undefined && Number.isFinite(this.target);
     // role goes through the ARIA-reflecting `role` property: lit-analyzer's role list predates ARIA 1.2's meter
     return html`<div class="ui-gau__card">
@@ -358,15 +378,16 @@ export class TcGauge extends TcElement {
         aria-valuemax=${hi}
         aria-valuetext=${this.valueText}
         aria-orientation=${ifDefined(this.editable ? "horizontal" : undefined)}
-        data-variant=${bar ? "bar" : this.variant === "semicircle" || this.variant === "ticks" ? this.variant : "arc"}
+        data-variant=${bar ? "bar" : ["semicircle", "ticks", "segments"].includes(this.variant) ? this.variant : "arc"}
         data-size=${this.size}
         @keydown=${this.onKey}
       >
         <div class="ui-gau__face" @pointerdown=${this.onDown} @pointermove=${this.onMove} @pointerup=${this.onUp} @pointercancel=${this.onUp}>
-          ${bar ? this.renderBar() : this.variant === "ticks" ? this.renderTicks() : this.renderDial()}
+          ${bar ? this.renderBar() : this.variant === "ticks" ? this.renderTicks() : segs ? this.seg.ring("gau", (x) => this.frac(x)) : this.renderDial()}
           <div class="ui-gau__read" aria-hidden="true">
-            <span class="ui-gau__value">${this.num(v)}</span>
-            ${band ? html`<span class="ui-gau__band-label" data-tone=${band.tone}><span class="ui-gau__dot"></span>${band.label}</span>` : nothing}
+            <span class="ui-gau__value">${this.num(shown ? shown.value : v)}</span>
+            ${shown ? html`<span class="ui-gau__band-label">${shown.label}</span>` : band ? html`<span class="ui-gau__band-label" data-tone=${band.tone}><span class="ui-gau__dot"></span>${band.label}</span>` : nothing}
+            ${this.caption && !shown ? html`<span class="ui-gau__caption">${this.caption}</span>` : nothing}
           </div>
         </div>
         ${bar
@@ -379,6 +400,7 @@ export class TcGauge extends TcElement {
             ${hasTarget ? html`<p class="ui-gau__target-text"><span class="ui-gau__target-mark" aria-hidden="true"></span>${this.targetLabel} ${this.num(this.target!)}</p>` : nothing}
           </div>`
         : nothing}
+      ${segs ? this.seg.rows("gau", (x) => this.num(x)) : nothing}${gaugeMetrics("gau", this.metrics, this.locale)}
     </div>`;
   }
 
@@ -489,7 +511,7 @@ export class TcGauge extends TcElement {
 @media (prefers-reduced-motion: reduce) {
   [data-ui="gau"] *, [data-ui="gau"] *::before, [data-ui="gau"] *::after { animation: none !important; transition: none !important; }
 }
-`;
+` + gaugePartsCss("gau");
 }
 
 if (!customElements.get("tc-gauge")) customElements.define("tc-gauge", TcGauge);

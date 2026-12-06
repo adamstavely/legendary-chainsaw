@@ -525,8 +525,8 @@ named “Steer Backend” whose message field is labelled “Message”. Send is
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **81.6 KB** | **22.1 KB** |
-| With Lit – the first component on a page | 104.0 KB | 29.4 KB |
+| **Added to a page that already has Lit** | **81.6 KB** | **21.9 KB** |
+| With Lit – the first component on a page | 104.0 KB | 29.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -534,7 +534,7 @@ named “Steer Backend” whose message field is labelled “Message”. Send is
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.8 ms** | the gallery demo's data, 56 DOM nodes – to layout, median of 7 |
+| First render | **1.2 ms** | the gallery demo's data, 56 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | re-render with the same data |
 | First on the page | 13 ms | default properties; includes adding its CSS to the document |
 

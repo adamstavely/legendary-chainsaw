@@ -47,7 +47,7 @@ version and the consents and stores nothing.
 - A short confirmation of one action ("Delete this project?") – use [Dialog](dialog.md).
 - Consent spread over several steps of setup, with other questions in between – use [Stepper Form](stepper-form.md).
 - Showing the history of a policy's versions and what each changed – use [Version History](version-history.md).
-- A checklist of things to do before going live – use [Setup Guide](setup-guide.md).
+- A checklist of things to do before going live – use [Progress Tracker](progress-tracker.md).
 
 ## Anatomy
 
@@ -605,7 +605,7 @@ While saving, the dialog is `aria-busy`.
 ## Related
 
 - [Dialog](dialog.md) – A native modal with interactive content and restored focus
-- [Setup Guide](setup-guide.md) – Onboarding panel with a progress bar and collapsible task groups that strike through when done
+- [Progress Tracker](progress-tracker.md) – Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
 - [Stepper Form](stepper-form.md) – A multi-step flow for onboarding and setup – steps that fill and check off, sliding steps, a card that morphs to each step, inline validation and a success state
 - [Version History](version-history.md) – The versions of an agent, prompt or workflow – draft, active or deprecated, who and when, and what changed in behaviour
 

@@ -61,10 +61,11 @@
       "enum": [
         "arc",
         "bar",
+        "segments",
         "semicircle",
         "ticks"
       ],
-      "description": "The shape: a 270° dial, a half dial, a straight bar, or a 270° ring of tick marks lit up to the value (\"ticks\")"
+      "description": "The shape: a 270° dial, a half dial, a straight bar, a 270° ring of tick marks lit up to the value (\"ticks\"), or a ring of `parts` (\"segments\")"
     },
     "size": {
       "type": "string",
@@ -105,6 +106,28 @@
     "locale": {
       "type": "string",
       "description": "The language for numbers, e.g. \"de\"; by default the browser's"
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/GaugePart"
+      },
+      "description": "With `variant=\"segments\"`: the parts, each as long as its weight, filled to its value; `value` is their weighted average"
+    },
+    "selected": {
+      "type": "string",
+      "description": "The selected part's id; a tc-selected-change listener can preventDefault()"
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/GaugeMetric"
+      },
+      "description": "Rows of facts under the dial: a label, a value, a change"
+    },
+    "caption": {
+      "type": "string",
+      "description": "A line under the reading: \"covered\", \"out of 100\""
     }
   },
   "additionalProperties": false,
@@ -140,6 +163,72 @@
         "success",
         "warning"
       ]
+    },
+    "GaugePart": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number",
+          "description": "Its own value, in the gauge's min–max range"
+        },
+        "weight": {
+          "type": "number",
+          "description": "How much it counts towards the whole; the segment's length. By default 1"
+        },
+        "color": {
+          "type": "string",
+          "description": "The segment's colour, any CSS colour; by default the chart palette in turn"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "GaugeMetric": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "The value as a number (formatted for `locale`) or as written"
+        },
+        "unit": {
+          "type": "string",
+          "description": "After the value: \"%\", \"days\""
+        },
+        "change": {
+          "type": "string",
+          "description": "The change since last time, as written: \"+4%\", \"−2 days\""
+        },
+        "trend": {
+          "type": "string",
+          "enum": [
+            "bad",
+            "good",
+            "neutral"
+          ],
+          "description": "Whether the change is good news; colours it, beside its sign"
+        }
+      },
+      "required": [
+        "label",
+        "value"
+      ],
+      "additionalProperties": false
     }
   }
 }

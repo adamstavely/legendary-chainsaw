@@ -511,13 +511,13 @@ says how much of each image shows (“50% Variation 1, 50% Variation 2”).
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | the gallery demo's data, 69 DOM nodes – to layout, median of 7 |
+| First render | **1.3 ms** | the gallery demo's data, 69 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of tiles replaced |
-| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | tiles: first render, 1,197 nodes; update 0.9 ms |
-| 1,000 items | 103 ms | tiles: first render, 11,772 nodes; update 7.1 ms |
+| First on the page | 9.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 15 ms | tiles: first render, 1,197 nodes; update 1.3 ms |
+| 1,000 items | 141 ms | tiles: first render, 11,772 nodes; update 7.4 ms |
 
-1,000 items of tiles: 103 ms. It renders every item, so a first render passes 50 ms (a long task) at about 480 items – page or filter longer lists.
+1,000 items of tiles: 141 ms. It renders every item, so a first render passes 50 ms (a long task) at about 350 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

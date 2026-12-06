@@ -1,6 +1,7 @@
 /*
- * What Line Chart and Area Chart share (ported from ztd-charts' XYChart, MIT, © 2026 Junhan2 –
- * https://github.com/Junhan2/ztd-charts): values over x – dates, numbers or categories – as lines or filled areas, the
+ * What Line Chart draws (ported from ztd-charts' XYChart, MIT, © 2026 Junhan2 –
+ * https://github.com/Junhan2/ztd-charts): values over x – dates, numbers or categories – as lines or filled areas
+ * (overlapping, stacked, stacked to 100%, or a streamgraph round a moving centre – ztd's StreamGraph), the
  * nearest x under the pointer read across every series, names at the lines' ends, reference lines, and long series
  * thinned to about two points per pixel. Not from ztd: `lower` and `upper` shade a band round each line – an
  * uncertainty or forecast range – that glides with it; `compare` draws the emphasised series' last period as a quiet
@@ -18,18 +19,23 @@ import { resolveHighlight } from "./highlight";
 import { dataSignature, lttb } from "./parse";
 import { extent, fitDomain, scaleLinear, timeTicks } from "./scale";
 import { bucketSeries, prepSeries, type SeriesModel, type XType } from "./series";
-import { stack } from "./stack";
+import { insideOut, stack } from "./stack";
 import { dodgeVertical, textWidth, truncate } from "./text";
+import { referenceLabels, referenceLines, type ReferenceLine } from "./reference";
 import type { Accessor, Row, TooltipData } from "./types";
 
 export type XYColorMode = "highlight" | "categorical";
-export type XYReferenceLine = { y: number; label?: string };
+export type XYReferenceLine = ReferenceLine;
+/** How series pile up: "none" (overlapping), "stacked", "percent" (to 100%) or "stream" (round a moving centre) */
+export type XYStack = "none" | "stacked" | "percent" | "stream";
+/** A streamgraph's centre: "wiggle" keeps the layers from swaying; "silhouette" centres them on a straight line */
+export type StreamOffset = "wiggle" | "silhouette";
 
 /** Details of tc-brush */
 export type ChartBrushChange = { range: XRange | null };
 
 /** A series as drawn: its points, an area's floor, and its band's x, low and high edges (px) where it has one */
-type SeriesDraw = { s: number; name: string; pts: number[]; xs: number[]; base?: number[]; band?: { xs: number[]; lo: number[]; up: number[] }; cmp?: { xs: number[]; ys: number[] }; ink: string; hi: boolean };
+type SeriesDraw = { s: number; name: string; pts: number[]; xs: number[]; base?: number[]; band?: { xs: number[]; lo: number[]; up: number[] }; cmp?: { xs: number[]; ys: number[] }; ink: string; hi: boolean; shade?: number };
 
 let gradCount = 0;
 
@@ -128,10 +134,24 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
   protected override stagger = 120;
   protected override modelKeys = ["x", "y", "series", "curve", "xType", "yDomain", "zero", "colorMode", "endLabels", "maxPoints", "referenceLines", "yLabel", "lower", "upper", "compare", "compareLabel", "currentLabel", "zoomed", ...this.extraKeys()];
 
-  protected abstract readonly isArea: boolean;
-  /** "none" (overlapping), "stacked" or "percent" – areas only */
-  protected stackMode(): "none" | "stacked" | "percent" {
+  /** Whether series are filled areas rather than lines (any stack fills them) */
+  protected isArea() {
+    return false;
+  }
+  /** How series pile up: "none" (overlapping), "stacked", "percent" or "stream" */
+  protected stackMode(): XYStack {
     return "none";
+  }
+  /** A streamgraph's centre line */
+  protected streamOffset(): StreamOffset {
+    return "wiggle";
+  }
+  /** Whether a streamgraph's layers are reordered inside-out (early peaks in the middle) */
+  protected streamReorder() {
+    return true;
+  }
+  private get filled() {
+    return this.isArea() || this.stackMode() !== "none";
   }
   protected extraKeys(): string[] {
     return [];
@@ -186,7 +206,7 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
 
   protected override buildModel(f: ChartFrame): ChartModel<SeriesDraw, T> {
     const { width: W, height: H } = f;
-    const isArea = this.isArea;
+    const isArea = this.filled;
     const full = prepSeries(this.data, this.x, this.y as never, this.series, { xType: this.xType, locale: f.locale });
     this.full = full;
     // A zoom holds only for the data it was picked on
@@ -197,13 +217,24 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
     // Stacked layers must share their x, so they're thinned by averaging buckets rather than LTTB
     const model = mode !== "none" ? bucketSeries(model0, Math.max(40, Math.round(this.maxPoints ?? W / 2))) : model0;
     this.sm = model;
-    const stacked = mode === "none" ? null : stack(model.values, mode === "percent" ? "expand" : "zero");
+    const stream = mode === "stream";
+    // A streamgraph's layers go inside-out, so early peaks sit in the middle; the stack is read back by series
+    const layerOrder = stream && this.streamReorder() ? insideOut(model.values) : model.series.map((_, s) => s);
+    let stacked: ReturnType<typeof stack> | null = null;
+    if (stream) {
+      const st = stack(layerOrder.map((s) => model.values[s]), this.streamOffset());
+      stacked = { y0: [], y1: [] };
+      layerOrder.forEach((s, li) => ((stacked!.y0[s] = st.y0[li]), (stacked!.y1[s] = st.y1[li])));
+    } else if (mode !== "none") stacked = stack(model.values, mode === "percent" ? "expand" : "zero");
     this.st = stacked;
     const totals = model.values.map((row) => row.reduce((a, v) => a + (Number.isFinite(v) ? v : 0), 0));
-    const hi = resolveHighlight(this.highlight as never, model.series as never[], model.series, totals, "first");
+    // A streamgraph emphasises its largest series
+    const hi = resolveHighlight(this.highlight as never, model.series as never[], model.series, totals, stream ? "max" : "first");
     this.hiSet = hi;
-    // Lines emphasise by default; several areas take the inks in order
-    const categorical = this.colorMode ? this.colorMode === "categorical" : isArea && nS > 1;
+    // Lines emphasise by default; several areas take the inks in order; a streamgraph's quiet layers are shades of one ink
+    const categorical = this.colorMode ? this.colorMode === "categorical" : isArea && nS > 1 && !stream;
+    const rest = layerOrder.filter((s) => !hi.has(s));
+    const shadeOf = (s: number) => (!stream || categorical || hi.has(s) || rest.length < 2 ? undefined : 1 - (0.55 * rest.indexOf(s)) / (rest.length - 1));
     // Bands, read from each series' own rows: a wide table's rows are shared, so only the emphasised series takes them
     const wide = Array.isArray(this.y);
     let bands: ([number, number] | null)[][] | null = null;
@@ -239,28 +270,30 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
 
     const allY: number[] = [];
     if (stacked) stacked.y1.forEach((r) => r.forEach((v) => allY.push(v)));
+    if (stream) stacked!.y0.forEach((r) => r.forEach((v) => allY.push(v)));
     else model.values.forEach((r) => r.forEach((v) => Number.isFinite(v) && allY.push(v)));
     bands?.forEach((r) => r.forEach((b) => b && allY.push(b[0], b[1])));
     cmp?.vals.forEach((v) => Number.isFinite(v) && allY.push(v));
     // A reference line outside the data still fits in the drawing
     this.referenceLines.forEach((r) => allY.push(r.y));
     const [mn, mx] = extent(allY.length ? allY : [0, 1]);
-    const dom: [number, number] = this.yDomain ?? (mode === "percent" ? [0, 100] : fitDomain(mn, mx, Math.max(2, Math.round(H / 70)), { zero: this.zero ?? isArea }));
+    const dom: [number, number] = this.yDomain ?? (mode === "percent" ? [0, 100] : stream ? [mn, mx === mn ? mn + 1 : mx] : fitDomain(mn, mx, Math.max(2, Math.round(H / 70)), { zero: this.zero ?? isArea }));
     const tickFmt = mode === "percent" ? (v: number) => `${v}%` : makeTickFormatter(this.format, f.locale, Math.max(Math.abs(dom[0]), Math.abs(dom[1])));
     const yTicks = scaleLinear(dom, [0, 1]).ticks(Math.max(2, Math.round(H / 70)));
-    const left = yAxisWidth(yTicks, tickFmt, f.locale);
+    // A streamgraph's values sit round a moving centre, so it has no y axis
+    const left = stream ? 0 : yAxisWidth(yTicks, tickFmt, f.locale);
     const endLabels = this.endLabels ?? nS > 1;
     const endW = endLabels ? Math.min(W * 0.28, Math.max(...model.series.map((s) => textWidth(s, AXIS_FONT, 700)), 20) + 14) : 10;
     const top = this.yLabel ? 22 : 10;
     const bottom = 22;
-    const x0 = left + 6;
+    const x0 = stream ? Math.max(4, Math.ceil(textWidth(model.labels[0] ?? "", AXIS_FONT) / 2) + 2) : left + 6;
     const x1 = W - endW;
     const y = scaleLinear(dom, [H - bottom, top]);
     const xs = this.xScaleFor(model, x0, x1);
     const centers = model.keys.map((_, k) => xs(k));
     const maxPts = this.maxPoints ?? Math.max(60, Math.round((x1 - x0) * 2));
-    // An area's floor: zero, kept inside the axis (the top when every value is negative)
-    const base0 = Math.min(dom[1], Math.max(dom[0], 0));
+    // An area's floor: zero, kept inside the axis (the top when every value is negative); a streamgraph's middle
+    const base0 = stream ? (dom[0] + dom[1]) / 2 : Math.min(dom[1], Math.max(dom[0], 0));
     this.g = { left, top, bottom, x0, x1, endW, base0, yTicks, tickFmt, y, xs, centers };
 
     this.draws = model.series.map((name, s) => {
@@ -273,7 +306,7 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
       const band = bk.length > 1 ? { xs: bk.map((k) => xs(k)), lo: bk.map((k) => y(bands![s][k]![0])), up: bk.map((k) => y(bands![s][k]![1])) } : undefined;
       const ck = cmp && cmp.s === s ? model.keys.map((_, k) => k).filter((k) => Number.isFinite(cmp.vals[k])) : [];
       const cmpDraw = ck.length > 1 ? { xs: ck.map((k) => xs(k)), ys: ck.map((k) => y(cmp!.vals[k])) } : undefined;
-      return { s, name, pts, xs: idx.map((k) => xs(k)), base, band, cmp: cmpDraw, ink: inkOf(s), hi: hi.has(s) };
+      return { s, name, pts, xs: idx.map((k) => xs(k)), base, band, cmp: cmpDraw, ink: inkOf(s), hi: hi.has(s), shade: shadeOf(s) };
     });
 
     // The emphasised series is drawn last, on top
@@ -483,7 +516,7 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
     const { left, top, bottom, x0, x1, endW, base0, yTicks, tickFmt, y, xs } = this.g;
     const model = this.sm;
     const stacked = this.st;
-    const isArea = this.isArea;
+    const isArea = this.filled;
     const mode = this.stackMode();
     const m = this.motion;
     const curve = this.curve;
@@ -516,7 +549,7 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
         return svg`<g opacity=${it.exiting ? 0.4 : 1}>
           ${band}
           ${cmpLine}
-          <path class="tc-xy__area" ?data-stacked=${mode !== "none"} ?data-hi=${d.hi} d=${areaPath(pts, floor, curve)} style=${`fill: ${d.ink}`}></path>
+          <path class="tc-xy__area" ?data-stacked=${mode !== "none"} ?data-hi=${d.hi} d=${areaPath(pts, floor, curve)} style=${`fill: ${d.ink}${d.shade === undefined ? "" : `; fill-opacity: ${d.shade.toFixed(2)}`}`}></path>
           <path class="tc-xy__edge" ?data-stacked=${mode !== "none"} ?data-hi=${d.hi} d=${linePath(pts, curve)} style=${`stroke: ${d.ink}`} opacity=${Math.min(1, drawn * 1.4)}></path>
         </g>`;
       }
@@ -570,17 +603,12 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
     return svg`
       ${this.underFill() ? svg`<defs><linearGradient id=${this.gid} x1="0" x2="0" y1="0" y2="1"><stop offset="0%" class="tc-xy__glow"></stop><stop offset="100%" class="tc-xy__glow" data-end></stop></linearGradient></defs>` : nothing}
       ${this.yLabel ? txt(left, 6, this.yLabel) : nothing}
-      ${gridY({ ticks: yTicks, y, x0: left, x1: x1 + 4, fmt: tickFmt, locale: f.locale })}
-      ${this.referenceLines.map((r) => svg`<line class="tc-xy__ref" x1=${x0} x2=${x1} y1=${y(r.y)} y2=${y(r.y)}></line>`)}
+      ${mode === "stream" ? nothing : gridY({ ticks: yTicks, y, x0: left, x1: x1 + 4, fmt: tickFmt, locale: f.locale })}
+      ${referenceLines(this.referenceLines, y, x0, x1, { part: "tc-xy__ref" })}
       <rect class="tc-chart__hit" x=${x0} y=${top} width=${Math.max(0, x1 - x0)} height=${Math.max(0, H - bottom - top)}></rect>
       ${pieces}
       ${cursor}
-      ${this.referenceLines.map((r) => {
-        if (!r.label) return nothing;
-        const w = textWidth(r.label, AXIS_FONT);
-        // On a backing of the card's colour, as a line may pass behind it
-        return svg`<g pointer-events="none"><rect class="tc-xy__ref-back" x=${x1 - w - 8} y=${y(r.y) - 17} width=${w + 8} height="15" rx="5"></rect>${txt(x1 - 4, y(r.y) - 9.5, r.label, { anchor: "end" })}</g>`;
-      })}
+      ${referenceLabels(this.referenceLines, y, x1)}
       ${ends}
       ${this.brushLayer(f)}
       ${this.xAxis(f)}`;
@@ -620,8 +648,6 @@ const xyCss = /* css */ `
 .tc-xy__swatch-line[data-dashed] { background: repeating-linear-gradient(90deg, var(--tc-xy-ink) 0 4px, transparent 4px 7px); }
 .tc-xy__cursor { stroke: var(--tc-plot-zero); stroke-width: 1; }
 .tc-xy__point { stroke: var(--tc-plot-bg); stroke-width: 2; }
-.tc-xy__ref { stroke: var(--tc-plot-zero); stroke-dasharray: 3 3; }
-.tc-xy__ref-back { fill: var(--tc-plot-bg); opacity: 0.94; }
 .tc-xy__glow { stop-color: var(--tc-plot-accent); stop-opacity: 0.28; }
 .tc-xy__glow[data-end] { stop-opacity: 0; }
 `;

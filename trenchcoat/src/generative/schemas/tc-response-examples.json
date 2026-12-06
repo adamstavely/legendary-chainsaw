@@ -45,10 +45,10 @@
         "info": {
           "type": "string"
         },
-        "client": {
+        "redirect": {
           "type": "string"
         },
-        "redirect": {
+        "client": {
           "type": "string"
         },
         "server": {

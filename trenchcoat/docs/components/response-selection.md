@@ -507,7 +507,7 @@ named after its quote. A polite status region says what happened:
 | First render | **0.4 ms** | the gallery demo's data, 5 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of actions replaced |
 | First on the page | 2.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.5 ms | actions: first render, 5 nodes; update 0.0 ms |
+| 100 items | 0.4 ms | actions: first render, 5 nodes; update 0.1 ms |
 | 1,000 items | 0.4 ms | actions: first render, 5 nodes; update 0.1 ms |
 
 What it renders doesn't grow with actions (tested to 1,000 items).

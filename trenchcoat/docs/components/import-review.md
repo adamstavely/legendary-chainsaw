@@ -481,13 +481,13 @@ described by why (“To import, fix 3 rows and resolve 1 duplicate, or skip rows
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.2 ms** | the gallery demo's data, 283 DOM nodes – to layout, median of 7 |
+| First render | **2.1 ms** | the gallery demo's data, 283 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of rows replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.8 ms | rows: first render, 1,365 nodes; update 1.2 ms |
-| 1,000 items | 8.6 ms | rows: first render, 1,365 nodes; update 1.6 ms |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.0 ms | rows: first render, 1,365 nodes; update 1.2 ms |
+| 1,000 items | 8.8 ms | rows: first render, 1,365 nodes; update 1.7 ms |
 
-1,000 items of rows: 8.6 ms, 1,365 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of rows: 8.8 ms, 1,365 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

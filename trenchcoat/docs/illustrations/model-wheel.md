@@ -293,12 +293,12 @@ Decorative by default: the host is `aria-hidden="true"` and screen readers skip 
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **0.7 ms** | the gallery demo's data, 34 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of models replaced |
-| First on the page | 6.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.5 ms | models: first render, 402 nodes; update 0.1 ms |
-| 1,000 items | 18 ms | models: first render, 4,002 nodes; update 1.5 ms |
+| Typical update | **0.1 ms** | one item of models replaced |
+| First on the page | 5.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.5 ms | models: first render, 402 nodes; update 0.2 ms |
+| 1,000 items | 17 ms | models: first render, 4,002 nodes; update 1.6 ms |
 
-1,000 items of models: 18 ms, 4,002 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of models: 17 ms, 4,002 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

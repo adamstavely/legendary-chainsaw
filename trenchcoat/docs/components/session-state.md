@@ -363,11 +363,11 @@ and its mark is hidden. The chips are a list labelled “Status”; a chip that'
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 46 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | one item of chips replaced |
-| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.9 ms | chips: first render, 238 nodes; update 0.2 ms |
-| 1,000 items | 8.7 ms | chips: first render, 2,038 nodes; update 1.2 ms |
+| First render | **0.8 ms** | the gallery demo's data, 46 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of chips replaced |
+| First on the page | 9.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.8 ms | chips: first render, 238 nodes; update 0.2 ms |
+| 1,000 items | 8.7 ms | chips: first render, 2,038 nodes; update 1.5 ms |
 
 1,000 items of chips: 8.7 ms, 2,038 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

@@ -552,8 +552,8 @@ move buttons are named “Move B up” and “Move B down”, `aria-disabled` at
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **47.0 KB** | **13.0 KB** |
-| With Lit – the first component on a page | 67.1 KB | 19.4 KB |
+| **Added to a page that already has Lit** | **47.0 KB** | **12.9 KB** |
+| With Lit – the first component on a page | 67.1 KB | 19.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -561,11 +561,11 @@ move buttons are named “Move B up” and “Move B down”, `aria-disabled` at
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.1 ms** | the gallery demo's data, 38 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of reasons replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.3 ms | reasons: first render, 38 nodes; update 0.2 ms |
-| 1,000 items | 2.4 ms | reasons: first render, 38 nodes; update 0.4 ms |
+| First render | **0.9 ms** | the gallery demo's data, 38 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of reasons replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.9 ms | reasons: first render, 38 nodes; update 0.1 ms |
+| 1,000 items | 0.8 ms | reasons: first render, 38 nodes; update 0.1 ms |
 
 What it renders doesn't grow with reasons (tested to 1,000 items).
 

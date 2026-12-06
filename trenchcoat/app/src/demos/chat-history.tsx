@@ -81,6 +81,16 @@ const MESSAGES: Record<string, string[]> = {
   "Postmortem: login outage": ["Token cache expired every pod at once – add jitter to the TTL"],
 };
 
+/* The agent-sessions variant: coding sessions across a research institute's repositories, grouped by project or status */
+const SESSIONS = (now: number): ChatConversation[] => [
+  { id: "s1", title: "Booking calendar for instrument pages", status: "waiting", project: "sample-tracker", branch: "feature/booking-calendar", updatedAt: now - 2 * 60_000, detail: "Wants to run the migrations", unread: true },
+  { id: "s2", title: "Fix CSV export of sample batches", status: "running", project: "sample-tracker", branch: "fix/sample-export", updatedAt: now - 60_000, detail: "Running tests" },
+  { id: "s3", title: "Freezer map layout", status: "idle", project: "sample-tracker", branch: "feature/freezer-map", updatedAt: now - 3 * HOUR },
+  { id: "s4", title: "Weekly usage report", status: "done", project: "facility-reports", branch: "main", updatedAt: now - 26 * HOUR, pinned: true },
+  { id: "s5", title: "Upgrade the charting library", status: "failed", project: "facility-reports", branch: "chore/upgrade-charts", updatedAt: now - 50 * HOUR, detail: "Build failed" },
+  { id: "s6", title: "Explain the scheduling model", status: "done", updatedAt: now - 6 * DAY, detail: "Answered" },
+];
+
 const sample = (now: number): ChatConversation[] =>
   SAMPLE.map(([title, hours, folder, pinned], i) => ({
     id: `c${i}`,
@@ -110,8 +120,38 @@ export default function Demo({ ui }: { ui: typeof UI }) {
   // "Now" is read once – the groups are relative to it
   const [now] = useState(() => Date.now());
   const [big, setBig] = useState(false);
+  const [sessions, setSessions] = useState<"project" | "status" | null>(null);
   const [note, setNote] = useState("Search “SSO” to find chats by their messages, filter by a tag, or right-click a chat to tag, rename or load it as context.");
   const start = useMemo(() => (big ? many(now) : sample(now)), [big, now]);
+  const sessionList = useMemo(() => SESSIONS(now), [now]);
+
+  if (sessions)
+    return (
+      <div style={{ width: "100%", maxWidth: 340, display: "grid", gap: 10 }}>
+        <ChatHistory
+          key="sessions"
+          title="Sessions"
+          groupBy={sessions}
+          archivable
+          defaultConversations={sessionList}
+          defaultValue="s2"
+          now={now}
+          onArchive={(_, c) => setNote(`Archived “${c.title}”`)}
+          onChange={(id) => setNote(`Opened ${id}`)}
+          onNewChat={() => setNote("New session")}
+        />
+        <div style={caption}>
+          {note} ·{" "}
+          <button type="button" style={textButton} onClick={() => setSessions(sessions === "project" ? "status" : "project")}>
+            Group by {sessions === "project" ? "status" : "project"}
+          </button>{" "}
+          ·{" "}
+          <button type="button" style={textButton} onClick={() => setSessions(null)}>
+            Back to chats
+          </button>
+        </div>
+      </div>
+    );
 
   return (
     <div style={{ width: "100%", maxWidth: 340, display: "grid", gap: 10 }}>
@@ -141,6 +181,10 @@ export default function Demo({ ui }: { ui: typeof UI }) {
         {note} ·{" "}
         <button type="button" style={textButton} onClick={() => setBig((b) => !b)}>
           {big ? "Back to the sample" : "Load 10,000 chats"}
+        </button>{" "}
+        ·{" "}
+        <button type="button" style={textButton} onClick={() => setSessions("project")}>
+          Agent sessions
         </button>
       </div>
     </div>

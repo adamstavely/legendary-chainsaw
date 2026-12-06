@@ -1,7 +1,7 @@
 ---
 pattern: grid
 status: stable
-related: filter-menu, kpi-chart, trigger-builder, segmented-control
+related: facet-sidebar, kpi-chart, trigger-builder, segmented-control
 ---
 
 ## Overview
@@ -20,7 +20,7 @@ changes until Apply, so people can explore freely; with `name` the range submits
 
 ## When not to use
 
-- Filtering a list by several facets, of which the date is only one – use `filter-menu`.
+- Filtering a list by several facets, of which the date is only one – use `facet-sidebar`.
 - Scheduling something to run at set times – use `trigger-builder`.
 - Switching between a few fixed periods (Day, Week, Month) – use `segmented-control`.
 

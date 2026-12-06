@@ -1,7 +1,7 @@
 ---
 pattern: tabs
 status: new
-related: person-links, profile-menu, project-card, stories
+related: person-links, profile-menu, work-item, digest
 ---
 
 ## Overview
@@ -21,8 +21,8 @@ scroll sideways.
 ## When not to use
 
 - The signed-in user's own menu in an app bar – use `profile-menu`.
-- A project's summary in a grid of cards – use `project-card`.
-- What changed for a person since you last looked – use `stories`.
+- A project's summary in a grid of cards – use `work-item`.
+- What changed for a person since you last looked – use `digest`.
 - The people linked to this one – put `person-links` under the header.
 
 ## Anatomy

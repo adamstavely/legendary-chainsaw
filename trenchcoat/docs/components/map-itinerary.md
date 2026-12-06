@@ -45,7 +45,7 @@ tiles wait behind **Show map tiles**, which says which site they load from.
 ### When not to use
 
 - Trips already taken, audited leg by leg – use [Travel Itinerary](travel-itinerary.md).
-- Places on record with no order or days – use [Place List](place-list.md).
+- Places on record with no order or days – use [Record List](record-list.md).
 - One location with its coordinates – use [Geo Location](geo-location.md).
 
 ## Anatomy
@@ -501,13 +501,13 @@ fit.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | the gallery demo's data, 128 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of days replaced |
-| First on the page | 7.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.1 ms | days: first render, 937 nodes; update 2.6 ms |
-| 1,000 items | 65 ms | days: first render, 8,437 nodes; update 25 ms |
+| First render | **1.3 ms** | the gallery demo's data, 128 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of days replaced |
+| First on the page | 7.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 6.2 ms | days: first render, 937 nodes; update 2.7 ms |
+| 1,000 items | 55 ms | days: first render, 8,437 nodes; update 28 ms |
 
-1,000 items of days: 65 ms. It renders every item, so a first render passes 50 ms (a long task) at about 770 items – page or filter longer lists.
+1,000 items of days: 55 ms. It renders every item, so a first render passes 50 ms (a long task) at about 910 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -546,6 +546,6 @@ fit.
 ## Related
 
 - [Travel Itinerary](travel-itinerary.md) – Trips as legs for a travel or expense audit – route codes, mode and carrier, the document used, confidence as a meter and %, source and grade, flags such as No record or Cash ticket in words, and connecting legs grouped into journeys
-- [Place List](place-list.md) – The places on record – type with an icon, Confirmed / Unverified / Vacated in words, address, coordinates and when each applies, with a place picked for a map
+- [Record List](record-list.md) – The records on file for a person or a company – accounts, assets, documents, contact points, places or a watchlist – with identifiers masked until shown one at a time, statuses in words, groups, stats, filters and selection
 - [Geo Location](geo-location.md) – Coordinates made useful – decimal or degrees-minutes-seconds, Copy, Open in Google Maps, Apple Maps, OpenStreetMap, Bing or your own tools, and an embedded map that loads nothing until Show map
 - [Schedule Card](schedule-card.md) – A recurring agent task at a glance – the schedule in words, a live countdown to the next run, the last runs as marks in words with when and how long, and Run now, Pause / Resume and Edit

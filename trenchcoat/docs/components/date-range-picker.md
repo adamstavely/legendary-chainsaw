@@ -41,7 +41,7 @@ changes until Apply, so people can explore freely; with `name` the range submits
 
 ### When not to use
 
-- Filtering a list by several facets, of which the date is only one – use [Filter Menu](filter-menu.md).
+- Filtering a list by several facets, of which the date is only one – use [Facet Sidebar](facet-sidebar.md).
 - Scheduling something to run at set times – use [Trigger Builder](trigger-builder.md).
 - Switching between a few fixed periods (Day, Week, Month) – use [Segmented Control](segmented-control.md).
 
@@ -591,7 +591,7 @@ show (“September 2026 – October 2026”) and the pick: “Start Oct 1, 2026 
 
 ## Related
 
-- [Filter Menu](filter-menu.md) – Grouped filters with removable chips, collapsible checkbox groups, Clear all and full keyboard control
+- [Facet Sidebar](facet-sidebar.md) – Filters beside search results, with counts – checkbox, radio, range and date facets that fold, the filters in use as removable chips with Clear all, Show more and a search box in long facets
 - [KPI Chart](kpi-chart.md) – Metric card with a multi-line chart and a tooltip that follows the pointer
 - [Trigger Builder](trigger-builder.md) – “Run when X happens, or every Monday at 9” – an event or a schedule, conditions, a plain-language summary and the next run times
 - [Segmented Control](segmented-control.md) – Switch between two to six options – a raised pill or underline that glides, stretches a little and can be dragged across, with icons, counts and badges

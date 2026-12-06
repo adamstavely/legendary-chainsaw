@@ -43,7 +43,7 @@ the drawing for the same numbers as a plain table.
 
 ### When not to use
 
-- A total split into parts that add up – use [Breakdown Chart](breakdown-chart.md) or [Coverage Ring](coverage-ring.md).
+- A total split into parts that add up – use [Breakdown Chart](breakdown-chart.md) or [Gauge](gauge.md).
 - Many rows by many columns – use [Heatmap](heatmap.md).
 - Scores people need to compare exactly – use [Eval Scorecard](eval-scorecard.md) or a bar chart.
 
@@ -522,7 +522,7 @@ caption, the axes as row headers and the series as column headers.
 ## Related
 
 - [Breakdown Chart](breakdown-chart.md) – Stacked bar chart with measure, slice and segment pickers, a hover breakdown and a linked table
-- [Coverage Ring](coverage-ring.md) – One share at a glance – a large ring with the percentage and a caption, a title and a line, and a bar from healthiest to needs attention that reads out each segment
+- [Gauge](gauge.md) – One value against its range as a 270° dial, a half dial or a bar – the value in big type with the band it's in, bands and ticks round it, a target line and the change since last time; optionally a slider you drag or move with the keys
 - [Heatmap](heatmap.md) – A matrix of rows by columns shaded by value – sequential or diverging, binned or continuous – with a legend, the highest and lowest cells, a tooltip per cell, an optional crosshair, selection and a table view
 - [Eval Scorecard](eval-scorecard.md) – Test cases run against prompt or model versions – pass and fail per case, the score across versions, and a failing case opened beside its expected answer
 

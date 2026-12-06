@@ -5,10 +5,8 @@
 import { html } from "lit";
 import axe from "axe-core";
 import { afterEach, describe, expect, test } from "vitest";
-import "../../src/elements/area-chart";
 import "../../src/elements/bar-chart";
 import "../../src/elements/line-chart";
-import type { TcAreaChart } from "../../src/elements/area-chart";
 import type { TcBarChart } from "../../src/elements/bar-chart";
 import type { TcLineChart } from "../../src/elements/line-chart";
 import { drawn, key, plot } from "./chart-kit";
@@ -44,9 +42,9 @@ describe("compare: this period against the last", () => {
 
   test("an area chart takes it too; renamed words show; without `compare` nothing changes", async () => {
     const wrap = await fixture<HTMLElement>(
-      html`<div style="width: 640px"><tc-area-chart still heading="Tokens" .data=${SPEND} .compare=${"prev"} compare-label="Previous week" current-label="This week"></tc-area-chart><tc-area-chart still heading="Plain" .data=${SPEND}></tc-area-chart></div>`,
+      html`<div style="width: 640px"><tc-line-chart fill="area" still heading="Tokens" .data=${SPEND} .compare=${"prev"} compare-label="Previous week" current-label="This week"></tc-line-chart><tc-line-chart fill="area" still heading="Plain" .data=${SPEND}></tc-line-chart></div>`,
     );
-    const [withCmp, plain] = [...wrap.querySelectorAll<TcAreaChart>("tc-area-chart")];
+    const [withCmp, plain] = [...wrap.querySelectorAll<TcLineChart>("tc-line-chart")];
     await drawn(withCmp!);
     await drawn(plain!);
     expect(withCmp!.querySelector(".tc-xy__compare")).not.toBeNull();

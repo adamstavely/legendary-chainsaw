@@ -467,11 +467,11 @@ Every field has a visible label; the tools are switches (`role="switch"`) with t
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 84 DOM nodes – to layout, median of 7 |
+| First render | **1.4 ms** | the gallery demo's data, 84 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of examples replaced |
-| First on the page | 8.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.1 ms | examples: first render, 181 nodes; update 0.1 ms |
-| 1,000 items | 7.9 ms | examples: first render, 1,081 nodes; update 0.7 ms |
+| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.0 ms | examples: first render, 181 nodes; update 0.1 ms |
+| 1,000 items | 7.9 ms | examples: first render, 1,081 nodes; update 0.6 ms |
 
 1,000 items of examples: 7.9 ms, 1,081 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

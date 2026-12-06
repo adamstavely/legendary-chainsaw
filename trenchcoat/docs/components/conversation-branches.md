@@ -471,8 +471,8 @@ ready” and “Couldn't write a reply”.
 | --- | --- | --- |
 | First render | **1.8 ms** | the gallery demo's data, 139 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of messages replaced |
-| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.7 ms | messages: first render, 23 nodes; update 0.1 ms |
+| First on the page | 7.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.5 ms | messages: first render, 23 nodes; update 0.1 ms |
 | 1,000 items | 0.8 ms | messages: first render, 23 nodes; update 0.1 ms |
 
 1,000 items of messages: 0.8 ms, 23 nodes. It renders every item – past a few thousand, page through them or use a windowed list.

@@ -455,13 +455,13 @@ moves to the line that replaced the card.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 90 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of items replaced |
+| First render | **1.0 ms** | the gallery demo's data, 90 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of items replaced |
 | First on the page | 7.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.4 ms | items: first render, 970 nodes; update 0.5 ms |
-| 1,000 items | 26 ms | items: first render, 9,370 nodes; update 4.7 ms |
+| 100 items | 3.5 ms | items: first render, 970 nodes; update 0.5 ms |
+| 1,000 items | 28 ms | items: first render, 9,370 nodes; update 5.7 ms |
 
-1,000 items of items: 26 ms, 9,370 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of items: 28 ms, 9,370 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

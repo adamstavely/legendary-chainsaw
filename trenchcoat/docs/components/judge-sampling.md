@@ -524,13 +524,13 @@ warning is text, not only colour.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 88 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of segments replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.9 ms | segments: first render, 670 nodes; update 4.2 ms |
-| 1,000 items | 76 ms | segments: first render, 6,070 nodes; update 41 ms |
+| First render | **2.5 ms** | the gallery demo's data, 88 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of segments replaced |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 20 ms | segments: first render, 670 nodes; update 7.5 ms |
+| 1,000 items | 82 ms | segments: first render, 6,070 nodes; update 40 ms |
 
-1,000 items of segments: 76 ms. It renders every item, so a first render passes 50 ms (a long task) at about 660 items – page or filter longer lists.
+1,000 items of segments: 82 ms. It renders every item, so a first render passes 50 ms (a long task) at about 610 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

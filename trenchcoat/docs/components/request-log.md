@@ -41,7 +41,6 @@ masked, and Copy as cURL, whose auth header is redacted too.
 
 ### When not to use
 
-- A web page's own network requests – use [Network Log](network-log.md).
 - Agent runs rather than single model calls – use [Run Log](run-log.md).
 - Where the time went inside one run – use [Trace Waterfall](trace-waterfall.md).
 - One response to read – use [JSON Viewer](json-viewer.md).
@@ -533,7 +532,6 @@ What it renders doesn't grow with redact (tested to 1,000 items).
 
 ## Related
 
-- [Network Log](network-log.md) – The requests a web page made: status, method, name, size, time and a waterfall, with type chips and a detail of headers and response.
 - [Run Log](run-log.md) – Every agent run on one line – status as a mark and a word, agent, trigger, when, duration, steps, tokens, cost and user; status, agent and trigger chips, search and a time range, failed runs that open to their error, and in live mode new runs held behind "Show 3 new runs" instead of shifting the list
 - [Trace Waterfall](trace-waterfall.md) – Where the time and money of an agent run go – every LLM call, tool call and sub-agent as a bar on a live timeline, with tokens and cost per step, the slowest call marked and branches that fold into their parent
 - [JSON Viewer](json-viewer.md) – A JSON document laid out for review – Document, Tree and Raw views, search across them, flags with notes on fields, Copy and Download – inline or as a dialog

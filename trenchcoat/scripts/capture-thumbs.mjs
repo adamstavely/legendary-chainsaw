@@ -2,7 +2,7 @@
 // app/src/thumbs/<library>/<slug>.<theme>.webp (Clean: <slug>.clean.<theme>.webp). The gallery imports them through
 // import.meta.glob, so the standalone single-file build inlines them – keep the total small (about 2 MB).
 //   npm run capture:thumbs                    every entry (a few minutes); drops thumbnails of entries that have gone
-//   npm run capture:thumbs -- <id>…           only those (button, blocks/kpi-board, illustrations/voice-orb …)
+//   npm run capture:thumbs -- <id>…           only those (button, blocks/oversight-home, illustrations/voice-orb …)
 //   npm run capture:thumbs -- --missing       only entries without both themes
 //   npm run capture:thumbs -- --clean         also the Clean look of entries that have one (mind the size budget)
 // Each demo mounts alone on app/thumb.html under a fake clock with reduced motion, runs 3 simulated seconds so its

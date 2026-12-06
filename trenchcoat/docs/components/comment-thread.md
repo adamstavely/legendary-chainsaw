@@ -492,12 +492,12 @@ discount… Edited 3 cells in Pricing”), and a failure as
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **1.2 ms** | the gallery demo's data, 59 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of messages replaced |
-| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.5 ms | messages: first render, 1,281 nodes; update 2.0 ms |
-| 1,000 items | 94 ms | messages: first render, 12,681 nodes; update 19 ms |
+| Typical update | **0.4 ms** | one item of messages replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 10 ms | messages: first render, 1,281 nodes; update 1.8 ms |
+| 1,000 items | 115 ms | messages: first render, 12,681 nodes; update 18 ms |
 
-1,000 items of messages: 94 ms. It renders every item, so a first render passes 50 ms (a long task) at about 530 items – page or filter longer lists.
+1,000 items of messages: 115 ms. It renders every item, so a first render passes 50 ms (a long task) at about 440 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

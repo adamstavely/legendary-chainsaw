@@ -6,6 +6,7 @@ import { changeRatio, signedPercent } from "./internal/chart/brush";
 import { AXIS_FONT, categoricalInk, emphasisInk, TcChartElement, type ChartFrame, type ChartModel } from "./internal/chart/element";
 import { makeTickFormatter } from "./internal/chart/format";
 import { roundRectPath } from "./internal/chart/geometry";
+import { referenceLabels, referenceLines, type ReferenceLine } from "./internal/chart/reference";
 import { resolveHighlight } from "./internal/chart/highlight";
 import { extent, fitDomain, scaleBand, scaleLinear } from "./internal/chart/scale";
 import { prepSeries, type SeriesModel } from "./internal/chart/series";
@@ -19,6 +20,10 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * takes the accent and the rest stay quiet (`highlight` picks others); several series take the chart inks in order,
  * named in a legend. Values sit at the bars' ends, thinned when they'd overlap. Bars grow in from the baseline when the
  * chart comes on screen and glide when the data changes.
+ *   · `mark="lollipop"` (ztd-charts' LollipopChart): a thin stem with a dot at its end instead of each bar – lighter
+ *     with many items; side by side only (`layout` is "grouped")
+ *   · `reference-lines`: dashed lines at a value with a label – a goal; with a `highlight` predicate
+ *     (`(r) => r.y >= goal`) the bars at or over it take the accent
  *   · `compare` (one series): last period's value – a dashed open box above the bar where it was higher, a dashed line
  *     across the bar where it was lower – and the change in the tooltip
  *   · `live`: the last bar is still filling – today's usage – so it breathes, its value reads "so far", and as the page
@@ -30,11 +35,16 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  *   <tc-bar-chart heading="Reviews closed" .data=${[{ x: "Mon", y: 12 }, { x: "Tue", y: 18 }]}></tc-bar-chart>
  */
 
+/** A lollipop: a stem and a dot – drawn in the Lucide style (ISC, lucide.dev) */
+const lollipopIcon = svg`<path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M7 8h7"></path><circle cx="16" cy="8" r="2"></circle><path d="M7 14h3"></path><circle cx="12" cy="14" r="2"></circle>`;
 /** A bar chart: Lucide (ISC, lucide.dev) */
 const barIcon = svg`<path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path>`;
 
 export type BarLayout = "grouped" | "stacked" | "percent";
 export type BarOrientation = "vertical" | "horizontal";
+/** Each value drawn as a rounded bar, or as a stem with a dot at its end */
+export type BarMark = "bar" | "lollipop";
+export type BarReferenceLine = ReferenceLine;
 
 type Seg = { key: string; k: number; s: number; cat: string; series: string; value: number; v0: number; v1: number; ink: string; hi: boolean; prev?: number; live?: boolean };
 
@@ -55,7 +65,11 @@ export class TcBarChart<T = Row> extends TcChartElement<Seg, T> {
   @property({ attribute: false }) accessor y: Accessor<T, number> | string[] | undefined = undefined;
   /** The series field, for a long table with one row per category and series */
   @property({ attribute: false }) accessor series: Accessor<T, string> | undefined = undefined;
-  /** Several series side by side ("grouped"), on top of each other ("stacked") or stacked to 100% ("percent") */
+  /** Each value as a rounded bar ("bar") or a stem with a dot at its end ("lollipop" – lighter with many items; grouped only) */
+  @property() accessor mark: BarMark = "bar";
+  /** Dashed lines at a value, with an optional label: a goal, a limit – [{ y: 400, label: "Goal 400" }] */
+  @property({ attribute: false }) accessor referenceLines: BarReferenceLine[] = [];
+  /** Several series side by side ("grouped"), on top of each other ("stacked") or stacked to 100% ("percent"); lollipops are always grouped */
   @property() accessor layout: BarLayout = "grouped";
   /** Upright bars ("vertical") or lying down ("horizontal") */
   @property() accessor orientation: BarOrientation = "vertical";
@@ -72,12 +86,16 @@ export class TcBarChart<T = Row> extends TcChartElement<Seg, T> {
   /** The words after a live value (default "so far") */
   @property({ attribute: "live-label" }) accessor liveLabel = "so far";
 
-  protected override readonly kind = "Bar chart";
+  protected override get kind() {
+    return this.pop ? "Lollipop chart" : "Bar chart";
+  }
+  protected override get icon() {
+    return this.pop ? lollipopIcon : barIcon;
+  }
   protected override sums = true;
-  protected override readonly icon = barIcon;
   protected override defaultDuration = 750;
   protected override stagger = 60;
-  protected override modelKeys = ["x", "y", "series", "layout", "orientation", "sort", "yDomain", "compare", "compareLabel", "live", "liveLabel"];
+  protected override modelKeys = ["x", "y", "series", "mark", "referenceLines", "layout", "orientation", "sort", "yDomain", "compare", "compareLabel", "live", "liveLabel"];
 
   private sm: SeriesModel<T> = { type: "band", keys: [], xnum: [], labels: [], series: [], values: [], rows: [] };
   private segs: Seg[] = [];
@@ -100,21 +118,29 @@ export class TcBarChart<T = Row> extends TcChartElement<Seg, T> {
   };
 
   protected override defaultHeight(w: number) {
+    if (this.pop && this.horizontal) return Math.max(150, Math.min(380, this.data.length * 28 + 30));
     return this.orientation === "horizontal" ? Math.max(180, Math.min(320, w * 0.5)) : Math.max(200, Math.min(290, w * 0.52));
   }
 
   private get horizontal() {
     return this.orientation === "horizontal";
   }
+  private get pop() {
+    return this.mark === "lollipop";
+  }
+  /** Lollipops stand side by side */
+  private get lay(): BarLayout {
+    return this.pop ? "grouped" : this.layout;
+  }
 
   private valueText(sg: Seg, f: ChartFrame) {
-    return this.layout === "percent" ? f.pct(sg.v1 - sg.v0) : f.fmt(sg.value);
+    return this.lay === "percent" ? f.pct(sg.v1 - sg.v0) : f.fmt(sg.value);
   }
 
   protected override buildModel(f: ChartFrame): ChartModel<Seg, T> {
     const { width: W, height: H } = f;
     const horizontal = this.horizontal;
-    const layout = this.layout;
+    const layout = this.lay;
     let model = prepSeries(this.data, this.x, this.y as never, this.series, { xType: "band", locale: f.locale });
     if (this.sort && model.series.length === 1) {
       const m = model;
@@ -149,15 +175,17 @@ export class TcBarChart<T = Row> extends TcChartElement<Seg, T> {
     this.segs = segs;
 
     const vals = segs.flatMap((s) => (s.prev !== undefined ? [s.v0, s.v1, s.prev] : [s.v0, s.v1]));
+    // A reference line outside the data still fits in the drawing
+    if (layout !== "percent") this.referenceLines.forEach((r) => vals.push(r.y));
     const [mn, mx] = extent(vals.length ? vals : [0, 1]);
     const dom: [number, number] = layout === "percent" ? [0, 100] : this.yDomain ?? fitDomain(mn, mx, horizontal ? Math.max(2, Math.round(W / 120)) : Math.max(2, Math.round(H / 70)));
     const tickFmt = layout === "percent" ? (v: number) => `${v}%` : makeTickFormatter(this.format, f.locale, Math.max(Math.abs(dom[0]), Math.abs(dom[1])));
     const showValues = !this.hideLabels && (single || layout !== "grouped" || nS <= 3);
     const catW = horizontal ? Math.min(W * 0.32, Math.max(...model.labels.map((l) => textWidth(l, AXIS_FONT, 600)), 24) + 10) : 0;
-    const valPad = horizontal && showValues && layout !== "percent" ? Math.max(...segs.map((s) => textWidth(this.valueText(s, f), AXIS_FONT, 700)), 0) + 10 : 0;
+    const valPad = horizontal && showValues && layout !== "percent" ? Math.max(...segs.map((s) => textWidth(this.valueText(s, f), AXIS_FONT, 700)), 0) + (this.pop ? 16 : 10) : 0;
     const ticks = scaleLinear(dom, [0, 1]).ticks(horizontal ? Math.max(2, Math.round(W / 130)) : Math.max(2, Math.round(H / 70)));
     const left = horizontal ? catW + 6 : yAxisWidth(ticks, tickFmt, f.locale);
-    const top = horizontal ? 4 : showValues ? 16 : 8;
+    const top = horizontal ? (this.referenceLines.some((r) => r.label) ? 18 : 4) : showValues ? (this.pop ? 22 : 16) : 8;
     const bottom = horizontal ? 18 : 22;
     // Upright negative values are written under the bar's end: room under the lowest one
     const negPad = !horizontal && showValues && mn < 0 && (single || layout === "grouped") ? 16 : 0;
@@ -250,13 +278,16 @@ export class TcBarChart<T = Row> extends TcChartElement<Seg, T> {
     const { width: W, height: H } = f;
     const { left, top, bottom, x0, x1, catW, r, ticks, tickFmt, band, v, shown, showValues } = this.geo;
     const horizontal = this.horizontal;
-    const layout = this.layout;
+    const layout = this.lay;
+    const pop = this.pop;
     const model = this.sm;
     const nS = model.series.length;
     const index = new Map(this.segs.map((sg, i) => [sg.key, i]));
     const m = this.motion;
+    const refs = layout === "percent" ? [] : this.referenceLines;
     return svg`
       ${horizontal ? gridX({ ticks, x: v, y0: top, y1: H - bottom, fmt: tickFmt, locale: f.locale }) : gridY({ ticks, y: v, x0: left, x1: W, fmt: tickFmt, locale: f.locale })}
+      ${horizontal ? referenceLines(refs, v, top - (refs.some((r) => r.label) ? 14 : 0), H - bottom, { horizontal, part: "ui-brc__ref" }) : referenceLines(refs, v, x0, x1, { part: "ui-brc__ref" })}
       ${m.items.map((it) => {
         const sg = it.data;
         const [pos, th, a, b] = it.v;
@@ -264,7 +295,11 @@ export class TcBarChart<T = Row> extends TcChartElement<Seg, T> {
         const neg = sg.v1 < sg.v0 || sg.value < 0;
         const topOfStack = layout === "grouped" || sg.s === nS - 1;
         const corners = horizontal ? (topOfStack ? (neg ? { tl: r, bl: r } : { tr: r, br: r }) : {}) : topOfStack ? (neg ? { bl: r, br: r } : { tl: r, tr: r }) : {};
-        const d = horizontal ? roundRectPath(Math.min(a, b), pos, Math.abs(b - a), th, corners) : roundRectPath(pos, Math.min(a, b), th, Math.abs(b - a), corners);
+        const d = pop ? "" : horizontal ? roundRectPath(Math.min(a, b), pos, Math.abs(b - a), th, corners) : roundRectPath(pos, Math.min(a, b), th, Math.abs(b - a), corners);
+        // A lollipop: a stem along the bar's middle, a dot at its end
+        const mid = pos + th / 2;
+        const rad = sg.hi ? 6.5 : 5.5;
+        const [dx, dy] = horizontal ? [b, mid] : [mid, b];
         const lo = m.fade(sg.k * this.stagger + 320, 260);
         // Last period: where it was higher, a dashed open box above the bar up to its value; where it was lower, a
         // dashed line across the bar at its value
@@ -291,8 +326,9 @@ export class TcBarChart<T = Row> extends TcChartElement<Seg, T> {
         if (showValues && (layout === "grouped" || nS === 1)) {
           const text = this.valueText(sg, f);
           const tw = textWidth(text, AXIS_FONT, 700);
-          if (horizontal) label = txt(Math.max(a, b, reach) + 6, pos + th / 2, text, { cls: "value", strong: sg.hi, opacity: lo });
-          else if (nS === 1 ? !shown || shown.has(i) : th >= tw * 0.8) label = txt(pos + th / 2, neg ? Math.max(a, b) + 8 : Math.min(a, b, reach) - 8, text, { cls: "value", anchor: "middle", strong: sg.hi, opacity: lo });
+          const gap = pop ? 14 : 8;
+          if (horizontal) label = txt(Math.max(a, b, reach) + gap - 2, pos + th / 2, text, { cls: "value", strong: sg.hi, opacity: lo });
+          else if (nS === 1 ? !shown || shown.has(i) : pop || th >= tw * 0.8) label = txt(pos + th / 2, neg ? Math.max(a, b) + gap : Math.min(a, b, reach) - gap, text, { cls: "value", anchor: "middle", strong: sg.hi, opacity: lo });
         }
         const focus = this.active === i && this.via === "keyboard";
         const h = this.hover(i);
@@ -303,9 +339,16 @@ export class TcBarChart<T = Row> extends TcChartElement<Seg, T> {
               : svg`<rect class="tc-chart__hit" x=${pos} y=${top} width=${th} height=${Math.max(0, H - bottom - top)}></rect>`
             : nothing}
           ${ghost}
-          <path class="ui-brc__bar" d=${d} style=${`fill: ${sg.ink}`} ?data-stacked=${layout !== "grouped" && nS > 1} ?data-live=${!!sg.live}></path>
+          ${pop
+            ? svg`<line class="ui-brc__stem" x1=${horizontal ? a : mid} x2=${dx} y1=${horizontal ? mid : a} y2=${dy} style=${`stroke: ${sg.ink}`}></line>
+                <circle class="ui-brc__dot" ?data-live=${!!sg.live} cx=${dx} cy=${dy} r=${rad} style=${`fill: ${nS === 1 && !sg.hi ? "var(--tc-plot-line-rest)" : sg.ink}`}></circle>`
+            : svg`<path class="ui-brc__bar" d=${d} style=${`fill: ${sg.ink}`} ?data-stacked=${layout !== "grouped" && nS > 1} ?data-live=${!!sg.live}></path>`}
           ${over}
-          ${focus ? svg`<path class="tc-chart__focus" d=${horizontal ? roundRectPath(Math.min(a, b) - 2, pos - 2, Math.abs(b - a) + 4, th + 4, 4) : roundRectPath(pos - 2, Math.min(a, b) - 2, th + 4, Math.abs(b - a) + 4, 4)}></path>` : nothing}
+          ${focus
+            ? pop
+              ? svg`<circle class="tc-chart__focus" cx=${dx} cy=${dy} r=${rad + 3}></circle>`
+              : svg`<path class="tc-chart__focus" d=${horizontal ? roundRectPath(Math.min(a, b) - 2, pos - 2, Math.abs(b - a) + 4, th + 4, 4) : roundRectPath(pos - 2, Math.min(a, b) - 2, th + 4, Math.abs(b - a) + 4, 4)}></path>`
+            : nothing}
           ${label}
         </g>`;
       })}
@@ -314,23 +357,28 @@ export class TcBarChart<T = Row> extends TcChartElement<Seg, T> {
             const strong = nS === 1 && this.hiSet.has(k);
             return txt(catW, band(key) + band.bandwidth / 2, truncate(model.labels[k], catW - 4, AXIS_FONT, strong ? 700 : 500), { anchor: "end", strong });
           })}</g>`
-        : axisXBand({ labels: model.labels, centers: model.keys.map((key) => band(key) + band.bandwidth / 2), y: H - bottom + 13, strong: nS === 1 ? this.hiSet : undefined })}`;
+        : axisXBand({ labels: model.labels, centers: model.keys.map((key) => band(key) + band.bandwidth / 2), y: H - bottom + 13, strong: nS === 1 ? this.hiSet : undefined })}
+      ${referenceLabels(refs, v, horizontal ? 0 : x1, { horizontal })}`;
   }
 
   static override css = /* css */ `
+[data-ui="brc"] { --tc-brc-stem: 2.2; }
 /* Stacked segments are parted by a line of the card's colour */
 .ui-brc__bar[data-stacked] { stroke: var(--tc-plot-bg); stroke-width: 1; }
 /* Last period: dashed, above the bar where it was higher, across it where it was lower */
 .ui-brc__prev { fill: none; stroke: var(--tc-plot-line-rest); stroke-width: 1.4; stroke-dasharray: 3 3; }
 .ui-brc__prev[data-inside] { stroke: var(--tc-plot-bg); stroke-width: 1.6; }
+/* A lollipop's dot is ringed in the card's colour, so it stands off its stem and the grid */
+.ui-brc__stem { stroke-width: var(--tc-brc-stem); }
+.ui-brc__dot { stroke: var(--tc-plot-bg); stroke-width: 2; }
 /* Today's bar is still filling: it breathes */
-.ui-brc__bar[data-live] { animation: tc-brc-live var(--tc-duration-shimmer) var(--tc-ease-standard) infinite; }
+.ui-brc__bar[data-live], .ui-brc__dot[data-live] { animation: tc-brc-live var(--tc-duration-shimmer) var(--tc-ease-standard) infinite; }
 @keyframes tc-brc-live { 50% { opacity: 0.62; } }
 @media (prefers-reduced-motion: reduce) {
-  .ui-brc__bar[data-live] { animation: none; opacity: 0.8; }
+  .ui-brc__bar[data-live], .ui-brc__dot[data-live] { animation: none; opacity: 0.8; }
 }
 @media (forced-colors: active) {
-  .ui-brc__bar { forced-color-adjust: none; }
+  .ui-brc__bar, .ui-brc__stem, .ui-brc__dot { forced-color-adjust: none; }
 }
 `;
 }

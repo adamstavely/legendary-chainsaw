@@ -325,8 +325,8 @@ something more specific.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.9 ms** | the gallery demo's data, 243 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | re-render with the same data |
+| First render | **2.7 ms** | the gallery demo's data, 243 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | re-render with the same data |
 | First on the page | 12 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 3 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*

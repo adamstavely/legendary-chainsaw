@@ -426,11 +426,11 @@ The assembled command is read with “Inserts:” before it.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.2 ms** | the gallery demo's data, 15 DOM nodes – to layout, median of 7 |
+| First render | **0.3 ms** | the gallery demo's data, 15 DOM nodes – to layout, median of 7 |
 | Typical update | **0.0 ms** | one item of triggers replaced |
-| First on the page | 2.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.2 ms | triggers: first render, 15 nodes; update 0.0 ms |
-| 1,000 items | 0.1 ms | triggers: first render, 15 nodes; update 0.0 ms |
+| First on the page | 2.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.2 ms | triggers: first render, 15 nodes; update 0.1 ms |
+| 1,000 items | 0.3 ms | triggers: first render, 15 nodes; update 0.0 ms |
 
 What it renders doesn't grow with triggers (tested to 1,000 items).
 

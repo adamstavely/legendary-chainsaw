@@ -450,13 +450,13 @@ The strip is a named group with one tab stop, and each segment's name says the s
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.5 ms** | the gallery demo's data, 55 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of steps replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 10 ms | steps: first render, 679 nodes; update 1.4 ms |
-| 1,000 items | 50 ms | steps: first render, 6,529 nodes; update 8.2 ms |
+| First render | **0.8 ms** | the gallery demo's data, 55 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of steps replaced |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.0 ms | steps: first render, 679 nodes; update 0.6 ms |
+| 1,000 items | 27 ms | steps: first render, 6,529 nodes; update 4.7 ms |
 
-1,000 items of steps: 50 ms, 6,529 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of steps: 27 ms, 6,529 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

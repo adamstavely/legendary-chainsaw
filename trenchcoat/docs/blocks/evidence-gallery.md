@@ -460,9 +460,9 @@ announce themselves as they do on their own; each tile's badge says its attestat
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | default properties, 92 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | re-render with the same data |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| First render | **2.1 ms** | default properties, 92 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | re-render with the same data |
+| First on the page | 28 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -495,11 +495,11 @@ Mark ready, Update branch or Resolve, `role="status"` says what's under way, unl
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of mergeMethods replaced |
-| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.8 ms | mergeMethods: first render, 165 nodes; update 0.5 ms |
-| 1,000 items | 18 ms | mergeMethods: first render, 1,065 nodes; update 10 ms |
+| First render | **1.2 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of mergeMethods replaced |
+| First on the page | 8.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.1 ms | mergeMethods: first render, 165 nodes; update 0.5 ms |
+| 1,000 items | 18 ms | mergeMethods: first render, 1,065 nodes; update 11 ms |
 
 1,000 items of mergeMethods: 18 ms, 1,065 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

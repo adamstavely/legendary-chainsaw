@@ -812,8 +812,8 @@ embargo forward a week. Next: Run the station ID migration.”
 | `internal/decision-bar` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **109.6 KB** | **30.1 KB** |
-| With Lit – the first component on a page | 131.5 KB | 37.7 KB |
+| **Added to a page that already has Lit** | **109.6 KB** | **30.0 KB** |
+| With Lit – the first component on a page | 131.5 KB | 37.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -821,11 +821,11 @@ embargo forward a week. Next: Run the station ID migration.”
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 60 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of details replaced |
-| First on the page | 29 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.6 ms | details: first render, 351 nodes; update 0.3 ms |
-| 1,000 items | 13 ms | details: first render, 3,051 nodes; update 1.2 ms |
+| First render | **1.2 ms** | the gallery demo's data, 60 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of details replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.9 ms | details: first render, 351 nodes; update 0.4 ms |
+| 1,000 items | 13 ms | details: first render, 3,051 nodes; update 1.5 ms |
 
 1,000 items of details: 13 ms, 3,051 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

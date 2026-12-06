@@ -297,9 +297,6 @@
         "denied": {
           "type": "string"
         },
-        "note": {
-          "type": "string"
-        },
         "waiting": {
           "type": "string"
         },
@@ -340,6 +337,9 @@
           "type": "string"
         },
         "asked": {
+          "type": "string"
+        },
+        "note": {
           "type": "string"
         }
       },
@@ -435,10 +435,10 @@
     "extrasLabels": {
       "type": "object",
       "properties": {
-        "items": {
+        "running": {
           "type": "string"
         },
-        "running": {
+        "items": {
           "type": "string"
         },
         "reversible": {

@@ -456,13 +456,13 @@ are confirmed in a polite status message.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.3 ms** | the gallery demo's data, 87 DOM nodes – to layout, median of 7 |
-| Typical update | **1.5 ms** | one item of alerts replaced |
+| First render | **1.6 ms** | the gallery demo's data, 87 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of alerts replaced |
 | First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 37 ms | alerts: first render, 1,736 nodes; update 15 ms |
-| 1,000 items | 225 ms | alerts: first render, 17,036 nodes; update 123 ms |
+| 100 items | 20 ms | alerts: first render, 1,736 nodes; update 11 ms |
+| 1,000 items | 213 ms | alerts: first render, 17,036 nodes; update 124 ms |
 
-1,000 items of alerts: 225 ms. It renders every item, so a first render passes 50 ms (a long task) at about 220 items – page or filter longer lists.
+1,000 items of alerts: 213 ms. It renders every item, so a first render passes 50 ms (a long task) at about 230 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -496,6 +496,6 @@ are confirmed in a polite status message.
 ## Related
 
 - [Spend Limits](spend-limits.md) – Spend caps per member, team or API key – the workspace default on top, each row's spent of its cap in words and a meter, over-limit rows first, the cap edited in place, Block / Warn / Notify at the cap, Remove and Add limit
-- [Spend Breakdown](spend-breakdown.md) – AI spend split by model, feature, user or team for a period – a ranked list with each slice's cost, share and change on the period before in words, a stacked bar per day, or a table, with picking a slice to filter and the total in the header
+- [Breakdown Chart](breakdown-chart.md) – Stacked bar chart with measure, slice and segment pickers, a hover breakdown and a linked table
 - [Budget Guard](budget-guard.md) – Spend and token limits for a live run – progress against the cap, a warning as it nears it, a hard stop at it, and raising the cap right from the warning
 - [Quality Alerts](quality-alerts.md) – Alert rules that read as sentences – "Alert #ops-quality when Correctness drops below 3.5 over 24 hours on at least 50 chats", each slot a labelled field, with an on/off switch, when it last fired, how often it would have fired in the last 30 days, and problems in words

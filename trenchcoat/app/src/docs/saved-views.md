@@ -1,7 +1,7 @@
 ---
 pattern: tabs
 status: new
-related: filter-menu, data-table, session-tabs, bulk-action-bar, assignee-picker
+related: facet-sidebar, data-table, session-tabs, bulk-action-bar, assignee-picker
 ---
 
 ## Overview
@@ -18,13 +18,13 @@ When the tabs don't fit, they scroll sideways with soft edges, the open one kept
 
 - A list or table people filter the same few ways every day, and want to come back to.
 - Views that a team shares – a queue everyone works from.
-- Pairing with `filter-menu` for the filters themselves, and `data-table` for the rows.
+- Pairing with `facet-sidebar` for the filters themselves, and `data-table` for the rows.
 
 ## When not to use
 
 - Fixed sections that aren't saved filters – use `segmented-control`.
 - Open documents or chats – use `session-tabs`.
-- One-off filtering that nobody saves – use `filter-menu` on its own.
+- One-off filtering that nobody saves – use `facet-sidebar` on its own.
 
 ## Anatomy
 

@@ -30,11 +30,19 @@
      "readonly": false
     },
     {
+     "name": "layout",
+     "attribute": "layout",
+     "type": "FunnelLayout",
+     "default": "\"funnel\"",
+     "description": "Centred bars joined by necks (\"funnel\"), or a list of left-aligned pills sized to their share of the first step (\"list\")",
+     "readonly": false
+    },
+    {
      "name": "rateBase",
      "attribute": "rate-base",
-     "type": "FunnelRateBase",
-     "default": "\"previous\"",
-     "description": "What each rate is measured against: \"previous\" (the step before) or \"first\"",
+     "type": "FunnelRateBase | undefined",
+     "default": "undefined",
+     "description": "What each rate is measured against: \"previous\" (the step before) or \"first\"; by default the step before, or the first in a list",
      "readonly": false
     },
     {
@@ -270,6 +278,7 @@
    "ui": "fnl",
    "cssProperties": [],
    "tokens": [
+    "--tc-plot-grid",
     "--tc-plot-rest"
    ]
   }
@@ -350,6 +359,10 @@
     {
      "name": "hideRates",
      "attribute": "hide-rates"
+    },
+    {
+     "name": "layout",
+     "attribute": "layout"
     },
     {
      "name": "rateBase",
@@ -795,7 +808,7 @@
   "windowed": false
  },
  "size": {
-  "min": 70361,
-  "gzip": 24025
+  "min": 72245,
+  "gzip": 24559
  }
 }

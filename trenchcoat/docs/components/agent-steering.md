@@ -490,13 +490,13 @@ says what happened to each note: “Queued for the next step: …”, “Interru
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.3 ms** | the gallery demo's data, 91 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of steps replaced |
-| First on the page | 27 ms | default properties; includes adding its CSS to the document |
-| 100 items | 12 ms | steps: first render, 927 nodes; update 1.3 ms |
-| 1,000 items | 74 ms | steps: first render, 8,847 nodes; update 11 ms |
+| First render | **1.3 ms** | the gallery demo's data, 91 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of steps replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.9 ms | steps: first render, 927 nodes; update 0.6 ms |
+| 1,000 items | 50 ms | steps: first render, 8,847 nodes; update 18 ms |
 
-1,000 items of steps: 74 ms. It renders every item, so a first render passes 50 ms (a long task) at about 680 items – page or filter longer lists.
+1,000 items of steps: 50 ms, 8,847 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

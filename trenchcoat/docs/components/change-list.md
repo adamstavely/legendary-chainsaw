@@ -444,11 +444,11 @@ and the checks in words. More is named for its row, says it opens a menu and whe
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 157 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of items replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.5 ms | items: first render, 157 nodes; update 0.3 ms |
-| 1,000 items | 1.4 ms | items: first render, 157 nodes; update 0.1 ms |
+| First render | **3.6 ms** | the gallery demo's data, 157 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of items replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.5 ms | items: first render, 157 nodes; update 0.5 ms |
+| 1,000 items | 3.3 ms | items: first render, 157 nodes; update 0.7 ms |
 
 What it renders doesn't grow with items (tested to 1,000 items).
 

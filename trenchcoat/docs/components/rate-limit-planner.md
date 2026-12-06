@@ -476,11 +476,11 @@ polite status message with the new peak.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.3 ms** | the gallery demo's data, 90 DOM nodes – to layout, median of 7 |
+| First render | **2.2 ms** | the gallery demo's data, 90 DOM nodes – to layout, median of 7 |
 | Typical update | **1.4 ms** | one item of runs replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
 | 100 items | 16 ms | runs: first render, 736 nodes; update 11 ms |
-| 1,000 items | 185 ms | runs: first render, 6,856 nodes; update 147 ms |
+| 1,000 items | 185 ms | runs: first render, 6,856 nodes; update 136 ms |
 
 1,000 items of runs: 185 ms. It renders every item, so a first render passes 50 ms (a long task) at about 270 items – page or filter longer lists.
 

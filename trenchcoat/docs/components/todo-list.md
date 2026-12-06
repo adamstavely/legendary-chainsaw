@@ -44,7 +44,7 @@ list in your own store by handling it, or let the element keep it.
 ### When not to use
 
 - A fixed series of setup steps the product sets – use [Progress Tracker](progress-tracker.md) or
-  [Setup Guide](setup-guide.md).
+  [Progress Tracker](progress-tracker.md).
 - Work moving through stages with owners and dates – use a task board.
 - One yes/no choice – use [Checkbox](checkbox.md).
 
@@ -488,7 +488,6 @@ No slots: everything it shows comes from its properties.
 
 - [Progress Tracker](progress-tracker.md) – Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
 - [Checkbox](checkbox.md) – A form-associated boolean choice
-- [Setup Guide](setup-guide.md) – Onboarding panel with a progress bar and collapsible task groups that strike through when done
 - [Search History](search-history.md) – Recent and saved searches – tabs with counts, a filter, searches grouped by day with scope chips, result counts and times, and Run again, a save star and Remove with Undo on each
 
 ## Changelog

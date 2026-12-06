@@ -1,0 +1,334 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "@adamstavely/trenchcoat/generative/schemas/tc-anomaly-card.json",
+  "title": "tc-anomaly-card",
+  "description": "One value that left its expected range – the deviation in words, a chart with the expected band, the likely cause,\nevidence and where it clusters, and the remedies, Investigate and Mark as expected with Undo.",
+  "type": "object",
+  "properties": {
+    "heading": {
+      "type": "string",
+      "description": "The heading"
+    },
+    "description": {
+      "type": "string",
+      "description": "One line under the heading – the workspace, \"1,284 chats scored\""
+    },
+    "metric": {
+      "type": "string",
+      "description": "What's measured, starting the line under the headline – \"Spend\", \"Correctness\""
+    },
+    "series": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/AnomalyPoint"
+      },
+      "description": "The values round the anomaly, oldest first"
+    },
+    "at": {
+      "type": "number",
+      "description": "The anomaly's point, epoch ms; by default the one furthest from what was expected"
+    },
+    "unit": {
+      "type": "string",
+      "description": "Written after each value – \" ms\""
+    },
+    "causes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/AnomalyCause"
+      },
+      "description": "What drove it, the likeliest first"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/AnomalyEvidence"
+      },
+      "description": "Runs, requests or failing chats that point to the cause"
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/AnomalySegment"
+      },
+      "description": "Where it clusters – topics, regions – with their share"
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/AnomalyAction"
+      },
+      "description": "The remedies, the main one first – \"Roll back to v13\", \"Set a limit\""
+    },
+    "status": {
+      "type": "string",
+      "description": "\"open\", \"expected\" or an action's status. Changed by the card unless a tc-status-change listener calls preventDefault()"
+    },
+    "statusLabels": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "The words for each status, merged over defaultAnomalyStatusLabels"
+    },
+    "labels": {
+      "type": "object",
+      "properties": {
+        "over": {
+          "type": "string"
+        },
+        "under": {
+          "type": "string"
+        },
+        "above": {
+          "type": "string"
+        },
+        "below": {
+          "type": "string"
+        },
+        "chart": {
+          "type": "string"
+        },
+        "expected": {
+          "type": "string"
+        },
+        "table": {
+          "type": "string"
+        },
+        "likely": {
+          "type": "string"
+        },
+        "causes": {
+          "type": "string"
+        },
+        "share": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "segments": {
+          "type": "string"
+        },
+        "segmentShare": {
+          "type": "string"
+        },
+        "investigate": {
+          "type": "string"
+        },
+        "dismiss": {
+          "type": "string"
+        },
+        "dismissed": {
+          "type": "string"
+        },
+        "undo": {
+          "type": "string"
+        },
+        "cancel": {
+          "type": "string"
+        },
+        "reopened": {
+          "type": "string"
+        },
+        "empty": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "The card's words, merged over defaultAnomalyLabels"
+    },
+    "locale": {
+      "type": "string",
+      "description": "The language for numbers and dates, e.g. \"en-GB\"; by default the browser's"
+    },
+    "timeZone": {
+      "type": "string",
+      "description": "The time zone dates are read in"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "AnomalyPoint": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "type": "number",
+          "description": "When, epoch ms"
+        },
+        "value": {
+          "type": "number",
+          "description": "The value measured"
+        },
+        "expected": {
+          "type": "number",
+          "description": "What was expected; drawn as a dashed line"
+        },
+        "low": {
+          "type": "number",
+          "description": "The low end of the normal range; with `high`, drawn as a band"
+        },
+        "high": {
+          "type": "number",
+          "description": "The high end of the normal range"
+        }
+      },
+      "required": [
+        "at",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "AnomalyCause": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string",
+          "description": "What it is – \"Invoice matcher\", \"Prompt v13 → v14\""
+        },
+        "kind": {
+          "type": "string",
+          "description": "What kind of thing, in words – \"Agent\", \"Prompt\""
+        },
+        "share": {
+          "type": "number",
+          "description": "Its share of the deviation, 0 to 1"
+        },
+        "confidence": {
+          "$ref": "#/definitions/AnomalyConfidence",
+          "description": "How sure the link is – said in words"
+        },
+        "at": {
+          "type": "number",
+          "description": "When it went live, epoch ms"
+        },
+        "note": {
+          "type": "string",
+          "description": "One line on why"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "AnomalyConfidence": {
+      "type": "string",
+      "enum": [
+        "high",
+        "low",
+        "medium"
+      ]
+    },
+    "AnomalyEvidence": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string",
+          "description": "A run or request, or a quote from a failing chat"
+        },
+        "detail": {
+          "type": "string",
+          "description": "One line under it"
+        },
+        "value": {
+          "type": "number",
+          "description": "Its value, formatted like the series – what the run cost"
+        },
+        "at": {
+          "type": "number",
+          "description": "When, epoch ms"
+        },
+        "quote": {
+          "type": "boolean",
+          "description": "The label is a quote"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "AnomalySegment": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "share": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "share"
+      ],
+      "additionalProperties": false
+    },
+    "AnomalyAction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string",
+          "description": "The button – \"Roll back to v13\", \"Set a limit\""
+        },
+        "confirm": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "go": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Ask first: the question, what it does (a line each) and the confirm button's words"
+        },
+        "status": {
+          "type": "string",
+          "description": "The status the card moves to when it's done – \"rolled-back\""
+        },
+        "done": {
+          "type": "string",
+          "description": "The folded card's line once done – \"Live chats are back on v13.\""
+        },
+        "tone": {
+          "type": "string",
+          "const": "danger",
+          "description": "\"danger\" draws the confirm button red"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

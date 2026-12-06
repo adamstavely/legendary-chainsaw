@@ -507,11 +507,11 @@ churn-report.md”, and a status region says “Downloading churn-report.md”. 
 | --- | --- | --- |
 | First render | **1.4 ms** | the gallery demo's data, 99 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of artifacts replaced |
-| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.6 ms | artifacts: first render, 963 nodes; update 0.5 ms |
-| 1,000 items | 38 ms | artifacts: first render, 9,063 nodes; update 3.8 ms |
+| First on the page | 8.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.5 ms | artifacts: first render, 963 nodes; update 0.4 ms |
+| 1,000 items | 40 ms | artifacts: first render, 9,063 nodes; update 4.5 ms |
 
-1,000 items of artifacts: 38 ms, 9,063 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of artifacts: 40 ms, 9,063 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

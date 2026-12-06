@@ -582,8 +582,8 @@ radiogroup named “Scope”, starting with “All scopes”. A scope change is 
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **92.2 KB** | **21.4 KB** |
-| With Lit – the first component on a page | 114.0 KB | 28.5 KB |
+| **Added to a page that already has Lit** | **92.2 KB** | **21.3 KB** |
+| With Lit – the first component on a page | 114.0 KB | 28.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -591,13 +591,13 @@ radiogroup named “Scope”, starting with “All scopes”. A scope change is 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.9 ms** | the gallery demo's data, 345 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of memories replaced |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
-| 100 items | 12 ms | memories: first render, 2,163 nodes; update 1.6 ms |
-| 1,000 items | 105 ms | memories: first render, 20,343 nodes; update 14 ms |
+| First render | **3.2 ms** | the gallery demo's data, 345 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of memories replaced |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
+| 100 items | 13 ms | memories: first render, 2,163 nodes; update 1.8 ms |
+| 1,000 items | 114 ms | memories: first render, 20,343 nodes; update 15 ms |
 
-1,000 items of memories: 105 ms. It renders every item, so a first render passes 50 ms (a long task) at about 480 items – page or filter longer lists.
+1,000 items of memories: 114 ms. It renders every item, so a first render passes 50 ms (a long task) at about 440 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

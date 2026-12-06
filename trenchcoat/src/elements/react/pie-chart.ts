@@ -4,6 +4,7 @@ import type { ChartEvent } from "../internal/chart/types";
 import { h, useControlled } from "./internal";
 import { RawPieChart } from "./raw/pie-chart";
 
+export type { DonutCenter } from "../pie-chart";
 
 type RawProps = React.ComponentProps<typeof RawPieChart>;
 type Owned = "heading" | "view" | "onTcViewChange" | "onTcMarkHover" | "onTcMarkClick" | "children";

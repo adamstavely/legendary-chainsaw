@@ -463,13 +463,13 @@ Missing and Saved are headings over lists. Status is a word as well as a mark; t
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | the gallery demo's data, 92 DOM nodes – to layout, median of 7 |
+| First render | **1.1 ms** | the gallery demo's data, 92 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of secrets replaced |
-| First on the page | 7.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.1 ms | secrets: first render, 1,441 nodes; update 2.7 ms |
-| 1,000 items | 88 ms | secrets: first render, 14,221 nodes; update 26 ms |
+| First on the page | 7.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.4 ms | secrets: first render, 1,441 nodes; update 2.8 ms |
+| 1,000 items | 97 ms | secrets: first render, 14,221 nodes; update 26 ms |
 
-1,000 items of secrets: 88 ms. It renders every item, so a first render passes 50 ms (a long task) at about 570 items – page or filter longer lists.
+1,000 items of secrets: 97 ms. It renders every item, so a first render passes 50 ms (a long task) at about 520 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

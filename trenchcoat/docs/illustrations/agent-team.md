@@ -328,13 +328,13 @@ typing and the agents themselves are hidden, so the name is read once and the an
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 74 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of members replaced |
-| First on the page | 7.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 17 ms | members: first render, 1,846 nodes; update 0.8 ms |
-| 1,000 items | 130 ms | members: first render, 18,346 nodes; update 6.2 ms |
+| First render | **1.2 ms** | the gallery demo's data, 74 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of members replaced |
+| First on the page | 7.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 13 ms | members: first render, 1,846 nodes; update 0.8 ms |
+| 1,000 items | 155 ms | members: first render, 18,346 nodes; update 6.0 ms |
 
-1,000 items of members: 130 ms. It renders every item, so a first render passes 50 ms (a long task) at about 380 items – page or filter longer lists.
+1,000 items of members: 155 ms. It renders every item, so a first render passes 50 ms (a long task) at about 320 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

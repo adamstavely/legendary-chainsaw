@@ -468,11 +468,11 @@ button named by its label. More has `aria-haspopup="menu"` and `aria-expanded`; 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 44 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of actions replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.8 ms | actions: first render, 44 nodes; update 0.2 ms |
-| 1,000 items | 2.0 ms | actions: first render, 44 nodes; update 0.2 ms |
+| First render | **0.3 ms** | the gallery demo's data, 44 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of actions replaced |
+| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.4 ms | actions: first render, 44 nodes; update 0.0 ms |
+| 1,000 items | 0.3 ms | actions: first render, 44 nodes; update 0.1 ms |
 
 What it renders doesn't grow with actions (tested to 1,000 items).
 

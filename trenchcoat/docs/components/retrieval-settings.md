@@ -537,11 +537,11 @@ than the chunk.”, “Context can't take more chunks than retrieval returns.”
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | the gallery demo's data, 95 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of filterFields replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.2 ms | filterFields: first render, 95 nodes; update 0.1 ms |
-| 1,000 items | 1.2 ms | filterFields: first render, 95 nodes; update 0.1 ms |
+| First render | **3.2 ms** | the gallery demo's data, 95 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of filterFields replaced |
+| First on the page | 22 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.4 ms | filterFields: first render, 95 nodes; update 0.3 ms |
+| 1,000 items | 2.2 ms | filterFields: first render, 95 nodes; update 0.4 ms |
 
 What it renders doesn't grow with filterFields (tested to 1,000 items).
 

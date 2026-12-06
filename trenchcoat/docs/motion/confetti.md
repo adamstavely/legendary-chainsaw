@@ -318,10 +318,10 @@ The canvas is hidden from assistive technology. Set `announce` to say what happe
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **0.2 ms** | the gallery demo's data, 1 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | one item of colors replaced |
-| First on the page | 1.5 ms | default properties; includes adding its CSS to the document |
+| Typical update | **0.0 ms** | one item of colors replaced |
+| First on the page | 1.4 ms | default properties; includes adding its CSS to the document |
 | 100 items | 0.2 ms | colors: first render, 1 nodes; update 0.0 ms |
-| 1,000 items | 0.3 ms | colors: first render, 1 nodes; update 0.0 ms |
+| 1,000 items | 0.1 ms | colors: first render, 1 nodes; update 0.1 ms |
 
 What it renders doesn't grow with colors (tested to 1,000 items).
 

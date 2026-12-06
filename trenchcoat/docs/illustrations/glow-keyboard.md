@@ -315,8 +315,8 @@ are hidden. Reduced motion keeps the scene still and skips the self-typing; typi
 | First render | **2.6 ms** | the gallery demo's data, 117 DOM nodes – to layout, median of 7 |
 | Typical update | **0.6 ms** | one item of prompts replaced |
 | First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.3 ms | prompts: first render, 117 nodes; update 0.3 ms |
-| 1,000 items | 2.5 ms | prompts: first render, 117 nodes; update 0.4 ms |
+| 100 items | 2.6 ms | prompts: first render, 117 nodes; update 0.3 ms |
+| 1,000 items | 2.4 ms | prompts: first render, 117 nodes; update 0.3 ms |
 
 What it renders doesn't grow with prompts (tested to 1,000 items).
 

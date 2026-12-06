@@ -8,7 +8,6 @@ import "../../src/elements";
 const NEEDS_THE_PAGE: Record<string, string> = {
   "header-brand": "reads a <template> defined elsewhere on the page",
   "image-generation": "drives the app's own generation job",
-  stories: "uses the app's own story data",
   "structured-output": "reads the app's model stream",
   "terms-dialog": "opens a modal dialog, which would block the canvas",
 };

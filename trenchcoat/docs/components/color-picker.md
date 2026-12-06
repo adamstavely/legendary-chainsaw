@@ -542,8 +542,8 @@ the new half an image with the colour's hex. Copy announces what it copied.
 | First render | **1.3 ms** | the gallery demo's data, 63 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of swatches replaced |
 | First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.3 ms | swatches: first render, 63 nodes; update 0.1 ms |
-| 1,000 items | 1.4 ms | swatches: first render, 63 nodes; update 0.3 ms |
+| 100 items | 1.3 ms | swatches: first render, 63 nodes; update 0.2 ms |
+| 1,000 items | 1.4 ms | swatches: first render, 63 nodes; update 0.2 ms |
 
 What it renders doesn't grow with swatches (tested to 1,000 items).
 

@@ -510,13 +510,13 @@ the path as their description – or the other way round with Paths on. The curr
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.7 ms** | the gallery demo's data, 96 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of groups replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 21 ms | groups: first render, 1,848 nodes; update 2.7 ms |
-| 1,000 items | 103 ms | groups: first render, 18,273 nodes; update 11 ms |
+| First render | **2.1 ms** | the gallery demo's data, 96 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of groups replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 13 ms | groups: first render, 1,848 nodes; update 2.1 ms |
+| 1,000 items | 93 ms | groups: first render, 18,273 nodes; update 11 ms |
 
-1,000 items of groups: 103 ms. It renders every item, so a first render passes 50 ms (a long task) at about 480 items – page or filter longer lists.
+1,000 items of groups: 93 ms. It renders every item, so a first render passes 50 ms (a long task) at about 540 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

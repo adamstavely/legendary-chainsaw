@@ -571,13 +571,13 @@ item reads its key, value and type, with “?” after an optional key.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.3 ms** | the gallery demo's data, 264 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of value replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 14 ms | value: first render, 3,350 nodes; update 2.4 ms |
-| 1,000 items | 162 ms | value: first render, 33,471 nodes; update 22 ms |
+| First render | **3.9 ms** | the gallery demo's data, 264 DOM nodes – to layout, median of 7 |
+| Typical update | **1.0 ms** | one item of value replaced |
+| First on the page | 24 ms | default properties; includes adding its CSS to the document |
+| 100 items | 27 ms | value: first render, 3,350 nodes; update 3.6 ms |
+| 1,000 items | 161 ms | value: first render, 33,471 nodes; update 20 ms |
 
-1,000 items of value: 162 ms. It renders every item, so a first render passes 50 ms (a long task) at about 310 items – page or filter longer lists.
+1,000 items of value: 161 ms. It renders every item, so a first render passes 50 ms (a long task) at about 310 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

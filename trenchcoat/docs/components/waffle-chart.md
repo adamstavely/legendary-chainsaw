@@ -44,7 +44,7 @@ changes the cells change ink and the share glides. Ported from ztd-charts (MIT).
 ### When not to use
 
 - Many small shares, or shares that don't make a whole – use [Bar Chart](bar-chart.md).
-- Shares of a whole with a total to show in the middle – use [Donut Chart](donut-chart.md).
+- Shares of a whole with a total to show in the middle – use [Pie Chart](pie-chart.md).
 - How full one thing is, inline – use [Meter Row](meter-row.md).
 
 ## Anatomy
@@ -562,7 +562,6 @@ No slots: everything it shows comes from its properties.
 ## Related
 
 - [Pie Chart](pie-chart.md) – A few shares of a whole as slices, each in its own ink or one emphasised, the shares written beside them and the pointed-at slice lifting out
-- [Donut Chart](donut-chart.md) – Shares of a whole round a hole holding the total, with a legend of every slice and its share beside or under it, slices that sweep round and a total that counts up
 - [Funnel Chart](funnel-chart.md) – How many are left at each step of a process as centred bars narrowing down the page, joined by curved necks, each step's rate against the one before or the first, the biggest drop emphasised, and a table view
 - [Marimekko Chart](marimekko-chart.md) – Two shares in one picture – columns as wide as their share of the whole, each stacked to 100% by series – one series emphasised and named in a legend, blocks that rise and glide when the data changes, and a table view
 - [Meter Row](meter-row.md) – How full something is on one line – a label, a percentage and a tiny bar, with a mark and a word when it's getting full; can open the details or sit compact beside a value.

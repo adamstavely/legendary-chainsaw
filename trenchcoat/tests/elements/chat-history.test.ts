@@ -807,3 +807,139 @@ describe("tc-chat-history: content search and tags", () => {
       expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
     });
 });
+
+/* Agent sessions – what Session List did: status, unread, branch and detail, grouping by project or status, Archive */
+describe("tc-chat-history – agent sessions", () => {
+  const M = 60_000;
+  const SESSIONS: ChatConversation[] = [
+    { id: "a", title: "Booking calendar", status: "waiting", project: "sample-tracker", branch: "feature/booking-calendar", updatedAt: NOW - 2 * M, unread: true },
+    { id: "b", title: "Fix CSV export", status: "running", project: "sample-tracker", branch: "fix/sample-export", updatedAt: NOW - 1 * M, detail: "Running tests" },
+    { id: "c", title: "Weekly report", status: "done", project: "facility-reports", updatedAt: NOW - 26 * 60 * M, pinned: true },
+    { id: "d", title: "Chart upgrade", status: "failed", project: "facility-reports", updatedAt: NOW - 50 * 60 * M },
+    { id: "e", title: "Explain scheduling", status: "idle", updatedAt: new Date(NOW - 3 * 24 * 60 * M).toISOString(), detail: "Answered" },
+  ];
+  const labels = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-chh__head-row")].map((h) => h.querySelector(".ui-chh__group-label")!.textContent);
+  const ids = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-chh__item")].map((r) => r.dataset.key!.slice(2));
+  const make = (look: "standard" | "clean" = "standard", by = "project") =>
+    fixture<TcChatHistory>(html`<tc-chat-history look=${look} group-by=${by} archivable .conversations=${SESSIONS} .now=${NOW}></tc-chat-history>`);
+
+  for (const look of ["standard", "clean"] as const)
+    test(`${look}: group-by="project" – Pinned, then projects A–Z, then Other; newest first`, async () => {
+      const el = await make(look);
+      expect(el.groupBy).toBe("project");
+      expect(labels(el)).toEqual(["Pinned", "facility-reports", "sample-tracker", "Other"]);
+      expect(ids(el)).toEqual(["c", "d", "b", "a", "e"]);
+      expect(el.querySelectorAll('[role="treeitem"][tabindex="0"]')).toHaveLength(1);
+    });
+
+  test('group-by="status" and "folder"; "date" is the default', async () => {
+    const el = await make("standard", "status");
+    expect(labels(el)).toEqual(["Pinned", "Needs you", "Running", "Failed", "Idle"]);
+    el.groupBy = "folder";
+    el.folders = [{ id: "f", label: "Lab" }];
+    el.conversations = SESSIONS.map((s) => (s.id === "d" ? { ...s, folder: "f" } : s));
+    await settle();
+    expect(labels(el)).toEqual(["Pinned", "Lab", "No folder"]);
+    const plain = await fixture<TcChatHistory>(html`<tc-chat-history .conversations=${SESSIONS} .now=${NOW}></tc-chat-history>`);
+    expect(plain.groupBy).toBe("date");
+    expect(labels(plain)[1]).toBe("Today");
+  });
+
+  test("each row: a status mark, an unread dot, and the branch, detail and time on a second line – all said in words", async () => {
+    const el = await make();
+    expect(el.hasAttribute("data-rich")).toBe(true);
+    const a = row(el, "c:a");
+    expect(a.querySelector(".ui-chh__status")!.getAttribute("data-status")).toBe("waiting");
+    expect(a.querySelector(".ui-chh__status")!.getAttribute("aria-hidden")).toBe("true");
+    expect(a.querySelector(".ui-chh__unread")).not.toBeNull();
+    expect(a.getAttribute("aria-label")).toBe("Booking calendar, feature/booking-calendar, 2m ago, Needs you, unread");
+    expect(row(el, "c:b").querySelector(".ui-chh__branch")!.textContent).toBe("fix/sample-export");
+    expect(row(el, "c:b").querySelector(".ui-chh__detail")!.textContent).toBe("Running tests · 1m ago");
+    expect(row(el, "c:e").querySelector(".ui-chh__detail")!.textContent).toBe("Answered · 3d ago");
+    // Every row as tall, so windowing can still place them
+    const h = row(el, "c:a").offsetHeight;
+    expect([...el.querySelectorAll<HTMLElement>(".ui-chh__row")].every((r) => r.offsetHeight === h)).toBe(true);
+    el.conversations = SESSIONS.map(({ branch: _b, detail: _d, ...s }) => s);
+    await settle();
+    expect(el.hasAttribute("data-rich")).toBe(false);
+    expect(row(el, "c:a").querySelector(".ui-chh__meta")).toBeNull();
+    expect(row(el, "c:a").getAttribute("aria-label")).toBe("Booking calendar, Needs you, unread");
+  });
+
+  test("search also matches a session's project, branch and detail", async () => {
+    const el = await make();
+    const input = el.querySelector<HTMLInputElement>(".ui-chh__input")!;
+    for (const [q, want] of [["sample-export", ["b"]], ["facility", ["c", "d"]], ["running tests", ["b"]]] as const) {
+      input.value = q;
+      input.dispatchEvent(new Event("input"));
+      await settle();
+      expect(ids(el)).toEqual(want);
+    }
+  });
+
+  test("Archive: in the menu and on hover only with `archivable`; cancelable tc-archive, then the chat leaves and focus moves on", async () => {
+    const el = await make();
+    const seen: string[] = [];
+    el.addEventListener("tc-archive", (e) => seen.push((e as CustomEvent<ChatDeleteDetail>).detail.conversation.title));
+    expect(row(el, "c:d").querySelector('.ui-chh__acts [title="Archive"]')).not.toBeNull();
+    row(el, "c:d").focus();
+    key(row(el, "c:d"), "ContextMenu");
+    await settle();
+    const items = () => [...el.querySelectorAll<HTMLElement>(".ui-chh__menu-item")];
+    expect(items().map((i) => i.textContent!.replace(/\s+/g, "").trim())).toEqual(["RenameF2", "Pin", "Archive", "Delete⌫"]);
+    items()[2].click();
+    await settle();
+    expect(seen).toEqual(["Chart upgrade"]);
+    expect(row(el, "c:d")).toBeNull();
+    expect(status(el)).toBe("Archived “Chart upgrade”");
+    expect(focused()).toBe("c:b");
+    // Prevented: the chat stays
+    el.addEventListener("tc-archive", (e) => e.preventDefault(), { once: true });
+    row(el, "c:b").querySelector<HTMLButtonElement>('[title="Archive"]')!.click();
+    await settle();
+    expect(row(el, "c:b")).not.toBeNull();
+    el.archivable = false;
+    await settle();
+    expect(row(el, "c:b").querySelector('[title="Archive"]')).toBeNull();
+  });
+
+  test("times follow the locale, and a date from another year says the year", async () => {
+    const el = await fixture<TcChatHistory>(
+      html`<tc-chat-history locale="de" group-by="status" .now=${NOW} .conversations=${[
+        { id: "x", title: "X", status: "idle", updatedAt: NOW - 1000, detail: "d" },
+        { id: "y", title: "Y", status: "idle", updatedAt: NOW - 400 * 24 * 60 * M, detail: "d" },
+      ]}></tc-chat-history>`,
+    );
+    expect(row(el, "c:x").querySelector(".ui-chh__detail")!.textContent).toContain(new Intl.RelativeTimeFormat("de", { numeric: "auto", style: "narrow" }).format(0, "second"));
+    expect(row(el, "c:y").querySelector(".ui-chh__detail")!.textContent).toContain(String(new Date(NOW - 400 * 24 * 60 * M).getFullYear()));
+  });
+
+  test("React: onArchive gets the chat, and returning false keeps it", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    const root = createRoot(host);
+    const seen: string[] = [];
+    await act(async () =>
+      root.render(React.createElement(ChatHistory, { defaultConversations: SESSIONS, now: NOW, groupBy: "status", archivable: true, onArchive: (id) => (seen.push(id), id === "a" ? false : undefined) })),
+    );
+    await settle();
+    const el = host.querySelector<TcChatHistory>("tc-chat-history")!;
+    await act(async () => row(el, "c:a").querySelector<HTMLButtonElement>('[title="Archive"]')!.click());
+    await act(async () => row(el, "c:b").querySelector<HTMLButtonElement>('[title="Archive"]')!.click());
+    await settle();
+    expect(seen).toEqual(["a", "b"]);
+    expect(row(el, "c:a")).not.toBeNull();
+    expect(row(el, "c:b")).toBeNull();
+    await act(async () => root.unmount());
+  });
+
+  for (const theme of ["light", "dark"])
+    test(`axe (${theme}): sessions with status, unread and second lines, in both looks`, async () => {
+      const wrap = await fixture(html`<div data-tc-theme=${theme} style="background: ${theme === "dark" ? "#0e0e10" : "#fff"}; padding: 8px">
+        <tc-chat-history group-by="project" archivable .conversations=${SESSIONS} .now=${NOW} value="b"></tc-chat-history>
+        <tc-chat-history look="clean" group-by="status" heading="Sessions" archivable .conversations=${SESSIONS} .now=${NOW} value="a"></tc-chat-history>
+      </div>`);
+      await finish(wrap);
+      const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    });
+});

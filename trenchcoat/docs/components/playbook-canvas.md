@@ -564,7 +564,7 @@ dry run's result, “Dry run: 4 of 6 steps run · 1 skipped · pauses at Lead si
 | [gate-config](gate-config.md) · Element it renders | 21.5 KB | – |
 | [switch](switch.md) · Element it renders | 2.8 KB | – |
 | **Added to a page that already has Lit** | **131.7 KB** | **31.9 KB** |
-| With Lit – the first component on a page | 154.2 KB | 39.3 KB |
+| With Lit – the first component on a page | 154.3 KB | 39.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -572,13 +572,13 @@ dry run's result, “Dry run: 4 of 6 steps run · 1 skipped · pauses at Lead si
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.9 ms** | the gallery demo's data, 428 DOM nodes – to layout, median of 7 |
+| First render | **4.8 ms** | the gallery demo's data, 428 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of stepTypes replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.3 ms | stepTypes: first render, 480 nodes; update 0.2 ms |
-| 1,000 items | 11 ms | stepTypes: first render, 995 nodes; update 3.2 ms |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.0 ms | stepTypes: first render, 480 nodes; update 0.4 ms |
+| 1,000 items | 13 ms | stepTypes: first render, 995 nodes; update 3.6 ms |
 
-1,000 items of stepTypes: 11 ms, 995 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of stepTypes: 13 ms, 995 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

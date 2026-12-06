@@ -489,13 +489,13 @@ the limit” or “at the limit”; an unlimited one is an image named like “P
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 149 DOM nodes – to layout, median of 7 |
+| First render | **1.6 ms** | the gallery demo's data, 149 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of daily replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.5 ms | daily: first render, 289 nodes; update 0.3 ms |
-| 1,000 items | 14 ms | daily: first render, 2,089 nodes; update 1.5 ms |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.4 ms | daily: first render, 289 nodes; update 0.4 ms |
+| 1,000 items | 15 ms | daily: first render, 2,089 nodes; update 1.5 ms |
 
-1,000 items of daily: 14 ms, 2,089 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of daily: 15 ms, 2,089 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 7 React commits (clean), 7 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

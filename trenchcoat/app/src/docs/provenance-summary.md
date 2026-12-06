@@ -1,7 +1,7 @@
 ---
 pattern: grid
 status: new
-related: compact-breakdown, breakdown-chart, lineage-graph, claim-answer
+related: segmented-bar, breakdown-chart, lineage-graph, claim-answer
 ---
 
 ## Overview
@@ -21,7 +21,7 @@ app supplies the amounts; the kinds' names are properties.
 
 ## When not to use
 
-- One total split into parts, with no sections – use `compact-breakdown`.
+- One total split into parts, with no sections – use `segmented-bar`.
 - Comparing amounts across many categories and series – use `breakdown-chart`.
 - Following one output back through every step to its sources – use `lineage-graph`.
 - Marking up the claims of one answer – use `claim-answer`.
@@ -79,7 +79,7 @@ a list named “In total”.
 
 - Don't present it as a quality score – a sourced section can still be wrong, and original writing can be right.
 - Don't round small amounts away; a section with 2% from sources should still say so.
-- Don't use it for fewer than two sections – `total-only` or `compact-breakdown` says the same with less.
+- Don't use it for fewer than two sections – `total-only` or `segmented-bar` says the same with less.
 
 ## Example
 

@@ -9,7 +9,7 @@
 Shares of one whole as a single bar cut into parts, with a list of names, values and shares – largest first in the accent, the rest in quiet shades or chart inks, tall or thin, parts that grow and glide
 
 - **Element:** `<tc-segmented-bar>`
-- **Size:** 23.3 KB gzip · 68.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.3 KB gzip · 71.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -33,6 +33,11 @@ step down through quiet shades, so the bar reads at a glance; `highlight` picks 
 `color-mode="categorical"` gives each part its own chart ink. `variant="thin"` draws a slim bar for a card or a row,
 and `list={false}` leaves the list out.
 
+`total` puts the sum in the header as a big headline with its label under it ("Total revenue"); pointing at a part
+(or moving to it with the arrows) rolls the figure to that part's value and names it, and leaving rolls it back.
+`delta` adds a pill with the change on the period before, in percent – green going up, red going down. A period
+switch belongs to the page: put a [Segmented Control](segmented-control.md) above the bar and swap `data` and `delta`.
+
 Parts grow in from the left when the chart scrolls into view and glide to their new sizes when the data changes.
 Not to be confused with [Segmented Control](segmented-control.md), a set of buttons. Ported from ztd-charts (MIT).
 
@@ -40,10 +45,11 @@ Not to be confused with [Segmented Control](segmented-control.md), a set of butt
 
 - Showing how one total splits into a few parts, in a strip that fits a card.
 - When the shares need their names and values beside them, in one place.
+- A compact "total and what it's made of" card: `variant="thin"` with `total` and `delta`.
 
 ### When not to use
 
-- A few shares where a round shape reads better – use [Donut Chart](donut-chart.md).
+- A few shares where a round shape reads better – use [Pie Chart](pie-chart.md).
 - Comparing parts across several totals – use [Bar Chart](bar-chart.md) with `layout="percent"`.
 - How full something is against its limit – use [Capacity Bars](capacity-bars.md).
 
@@ -54,8 +60,9 @@ Not to be confused with [Segmented Control](segmented-control.md), a set of butt
 1. **Header** `.tc-head` – the icon, heading and description, and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Part** `.ui-sgb__part` – one item's share of the bar; the emphasised one in the accent
 3. **Swatch** `.ui-sgb__swatch` – the part's ink in the list
-4. **Value** `.tc-chart__value` – the part's value in the list, with its name and share beside it
-5. **Tooltip** `.tc-chart__tip` – the part's value and share
+4. **Headline** `.ui-sgb__total` – with `total`: the big figure `.ui-sgb__figure`, its label `.ui-sgb__total-label`
+5. **Value** `.tc-chart__value` – the part's value in the list, with its name and share beside it
+6. **Tooltip** `.tc-chart__tip` – the part's value and share
 
 ## Looks
 
@@ -98,6 +105,10 @@ const data = [
 
 export function GpuHours() {
   return <SegmentedBar title="GPU hours by lab" description="This month" unit=" h" data={data} onMarkClick={(e) => console.log(e.label)} />;
+}
+
+export function Revenue() {
+  return <SegmentedBar title="Revenue" variant="thin" total="Total revenue" delta={12.4} format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }} data={data} />;
 }
 ```
 
@@ -178,6 +189,8 @@ export class SegmentedBarExample {
 | `sort` | `sort` | `boolean` | `true` | Orders the parts from the largest; sort="false" keeps the data's order |
 | `list` | `list` | `boolean` | `true` | The list of names, values and shares under the bar; list="false" leaves it out |
 | `colorMode` | `color-mode` | `SegmentedBarColorMode` | `"emphasis"` | "emphasis" paints the highlighted parts and steps the rest through quiet shades; "categorical" gives each its own ink |
+| `total` | `total` | `string \| undefined` | `undefined` | Shows the sum as a big headline in the header, with this label under it (e.g. "Total"); hovering a part rolls it to that part's value |
+| `delta` | `delta` | `number \| undefined` | `undefined` | The change on the period before in percent, e.g. 12.4 or -3 – a pill beside the headline (needs `total`) |
 | `heading` | `heading` | `string` | `""` | The heading, and the chart's name |
 | `description` | `description` | `string \| undefined` | `undefined` | One line under the heading |
 | `altText` | `alt-text` | `string` | `""` | Your own words for what the chart shows – the point it makes ("Genomics processed nearly twice as many samples as Imaging"). Screen readers hear it with the chart, before the summary made from the data; Download as SVG keeps it |
@@ -218,9 +231,9 @@ export class SegmentedBarExample {
 | `toCsv()` | `void` | The table's numbers as CSV text – what Download CSV saves |
 | `toSvg()` | `void` | The drawing as SVG text, styles inlined, with the heading, total and legend above it – what Download SVG saves. Empty until the chart has drawn |
 
-#### Design tokens it reads (1)
+#### Design tokens it reads (22)
 
-`--tc-plot-grid`
+`--tc-font-size-2xl`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-semibold`, `--tc-line-height-tight`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h-lg`, `--tc-pill-radius`, `--tc-plot-grid`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-strong`, `--tc-tracking-tight`
 
 ## Frameworks
 
@@ -247,7 +260,7 @@ export class SegmentedBarExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-segmented-bar :format="…">` | `<tc-segmented-bar [format]="…">` | `<tc-segmented-bar {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-segmented-bar :labels="…">` | `<tc-segmented-bar [labels]="…">` | `<tc-segmented-bar {labels}>` |
 
-*Also attributes: `variant`, `sort`, `list`, `color-mode`, `heading`, `description`, `alt-text`, `unit` and 12 more – see the API table.*
+*Also attributes: `variant`, `sort`, `list`, `color-mode`, `total`, `delta`, `heading`, `description` and 14 more – see the API table.*
 
 ### Events
 
@@ -407,6 +420,8 @@ No slots: everything it shows comes from its properties.
 - The plot is a group named by the heading, described in words (the total and each part's share).
 - A table of every value is always there for screen readers; View table in the ⋮ menu shows it to everyone.
 - Moving with the arrows announces the part ("Genomics: 4,200 h (40%), 1 of 5").
+- With `total`, the headline is read once as words ("Total revenue: $142,000, up 12.4% on the period before"); the
+  rolling figure itself is hidden, so it isn't read mid-roll.
 - The drawing itself is hidden; nothing is said by colour alone – the list names every part.
 - `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
   samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
@@ -445,7 +460,7 @@ No slots: everything it shows comes from its properties.
 | Array.prototype.at() | 92 | 90 | 15.4 | 15.4 | internal/chart/element | – |
 | Object.hasOwn() | 93 | 92 | 15.4 | 15.4 | internal/chart/accessor | – |
 | inset | 87 | 66 | 14.1 | 14.1 | internal/popover | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, internal/chart/element, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, internal/chart/element, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/chart/element, internal/popover | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/chart/element | – |
 
@@ -462,13 +477,13 @@ No slots: everything it shows comes from its properties.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 7.0 KB | 3.4 KB |
+| **This component alone** | 9.8 KB | 4.4 KB |
 | Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
 | `internal/chart/element` · Shared Trenchcoat code | 27.3 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
@@ -483,6 +498,7 @@ No slots: everything it shows comes from its properties.
 | `internal/chart/accessor` · Shared Trenchcoat code | 1.0 KB | – |
 | `internal/csv` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/chart/geometry` · Shared Trenchcoat code | 0.6 KB | – |
+| `internal/rolling-number` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/chart/highlight` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
@@ -490,8 +506,9 @@ No slots: everything it shows comes from its properties.
 | `internal/chart/parse` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **68.5 KB** | **23.5 KB** |
-| With Lit – the first component on a page | 88.1 KB | 29.7 KB |
+| `src/internal/ease.ts` · Dependency | 0.0 KB | – |
+| **Added to a page that already has Lit** | **71.9 KB** | **24.4 KB** |
+| With Lit – the first component on a page | 91.5 KB | 30.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -499,20 +516,20 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | the gallery demo's data, 48 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of data replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.0 ms | data: first render, 215 nodes; update 0.9 ms |
-| 1,000 items | 8.5 ms | data: first render, 215 nodes; update 3.5 ms |
+| First render | **0.6 ms** | the gallery demo's data, 48 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of data replaced |
+| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.7 ms | data: first render, 215 nodes; update 0.3 ms |
+| 1,000 items | 3.5 ms | data: first render, 215 nodes; update 1.1 ms |
 
-1,000 items of data: 8.5 ms, 215 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of data: 3.5 ms, 215 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
 - At rest with the demo's data: **58 frames/s** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
-- Animation frames: `requestAnimationFrame` (internal/chart/motion – subscribeTick), `requestAnimationFrame` (internal/chart/motion – loop), `requestAnimationFrame, cancelled` (internal/popover – PopoverController).
+- Animation frames: `requestAnimationFrame` (internal/chart/motion – subscribeTick), `requestAnimationFrame` (internal/chart/motion – loop), `requestAnimationFrame, cancelled` (internal/popover – PopoverController), `requestAnimationFrame, cancelled` (internal/rolling-number – RollingNumber).
 - Timers: `setTimeout` (internal/popover – PopoverController), `setTimeout` (internal/csv – saveText).
 - Stops or pauses off screen and under reduced motion.
 - Observers: `ResizeObserver` (internal/chart/element – TcChartElement), `IntersectionObserver` (internal/chart/element – TcChartElement), `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `ResizeObserver` (internal/popover – PopoverController).
@@ -525,6 +542,7 @@ No slots: everything it shows comes from its properties.
 
 - Keep it to about six parts; smaller ones become slivers.
 - Give `unit` (" h", " TB") rather than baking it into the values.
+- Keep the `total` label short – "Total", "Total revenue"; it gives way to a part's name on hover.
 - Values below zero count as nothing; a part worth nothing stays in the list but not in the bar.
 
 ## Do and don't
@@ -542,7 +560,6 @@ No slots: everything it shows comes from its properties.
 ## Related
 
 - [Pie Chart](pie-chart.md) – A few shares of a whole as slices, each in its own ink or one emphasised, the shares written beside them and the pointed-at slice lifting out
-- [Donut Chart](donut-chart.md) – Shares of a whole round a hole holding the total, with a legend of every slice and its share beside or under it, slices that sweep round and a total that counts up
 - [Bar Chart](bar-chart.md) – Values by category as bars – grouped, stacked or stacked to 100%, upright or lying down – the highest one emphasised, values at the bars' ends, bars that grow in and glide when the data changes, and a table view
 - [Capacity Bars](capacity-bars.md) – How loaded each person is – their allocation split by what they work on, against their capacity on one shared scale, each piece named with its amount, anyone over capacity marked and counted
 

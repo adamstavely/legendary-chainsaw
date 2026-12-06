@@ -454,12 +454,12 @@ The ticks and the hover bubble repeat that, so they're hidden.
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **0.6 ms** | the gallery demo's data, 73 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of items replaced |
-| First on the page | 4.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.1 ms | items: first render, 601 nodes; update 0.3 ms |
-| 1,000 items | 19 ms | items: first render, 6,001 nodes; update 3.0 ms |
+| Typical update | **0.3 ms** | one item of items replaced |
+| First on the page | 3.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.4 ms | items: first render, 601 nodes; update 0.4 ms |
+| 1,000 items | 18 ms | items: first render, 6,001 nodes; update 4.3 ms |
 
-1,000 items of items: 19 ms, 6,001 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of items: 18 ms, 6,001 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -123,7 +123,7 @@ describe("trenchcoat CLI", () => {
     const out = JSON.parse(run("list", "share", "--json").stdout);
     assert.ok(out.some((e) => e.slug === "share-panel"));
     const blocks = JSON.parse(run("list", "--type", "block", "--json").stdout);
-    assert.ok(blocks.length >= 20 && blocks.every((e) => e.type === "block"));
+    assert.ok(blocks.length >= 15 && blocks.every((e) => e.type === "block"));
   });
 
   test("info accepts a slug, name or tag, and shows usage per framework", () => {
@@ -140,22 +140,22 @@ describe("trenchcoat CLI", () => {
   });
 
   test("add copies a block with what it needs, and refuses to overwrite", () => {
-    const first = run("add", "metrics-dashboard", "--dir", "ui");
+    const first = run("add", "oversight-home", "--dir", "ui");
     assert.equal(first.status, 0, first.stderr);
-    assert.ok(existsSync(join(dir, "ui/metrics-dashboard.tsx")));
+    assert.ok(existsSync(join(dir, "ui/oversight-home.tsx")));
     assert.match(first.stdout, /import "@adamstavely\/trenchcoat\/tokens.css"/);
     assert.match(first.stdout, /alias/);
-    writeFileSync(join(dir, "ui/metrics-dashboard.tsx"), "mine");
-    const again = run("add", "metrics-dashboard", "--dir", "ui");
+    writeFileSync(join(dir, "ui/oversight-home.tsx"), "mine");
+    const again = run("add", "oversight-home", "--dir", "ui");
     assert.equal(again.status, 1);
     assert.match(again.stderr, /nothing copied/);
-    assert.equal(readFileSync(join(dir, "ui/metrics-dashboard.tsx"), "utf8"), "mine");
-    assert.equal(run("add", "metrics-dashboard", "--dir", "ui", "--overwrite").status, 0);
-    assert.notEqual(readFileSync(join(dir, "ui/metrics-dashboard.tsx"), "utf8"), "mine");
+    assert.equal(readFileSync(join(dir, "ui/oversight-home.tsx"), "utf8"), "mine");
+    assert.equal(run("add", "oversight-home", "--dir", "ui", "--overwrite").status, 0);
+    assert.notEqual(readFileSync(join(dir, "ui/oversight-home.tsx"), "utf8"), "mine");
   });
 
   test("add stays inside the project, and dry run writes nothing", () => {
-    const out = run("add", "metrics-dashboard", "--dir", "../escape");
+    const out = run("add", "oversight-home", "--dir", "../escape");
     assert.equal(out.status, 1);
     assert.match(out.stderr, /inside this project/);
     const dry = run("add", "file-details", "--dir", "dry", "--dry-run");

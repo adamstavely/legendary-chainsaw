@@ -521,11 +521,11 @@ The dialog is named by its heading and described by `description`. Format, Rows 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.2 ms** | the gallery demo's data, 2 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | one item of columns replaced |
-| First on the page | 1.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.1 ms | columns: first render, 2 nodes; update 0.1 ms |
-| 1,000 items | 0.1 ms | columns: first render, 2 nodes; update 0.0 ms |
+| First render | **0.5 ms** | the gallery demo's data, 2 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of columns replaced |
+| First on the page | 6.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.2 ms | columns: first render, 2 nodes; update 0.1 ms |
+| 1,000 items | 0.2 ms | columns: first render, 2 nodes; update 0.0 ms |
 
 What it renders doesn't grow with columns (tested to 1,000 items).
 

@@ -46,7 +46,7 @@ the chart scrolls into view and glide when the data changes. Ported from ztd-cha
 
 - Many moments in between – use [Line Chart](line-chart.md).
 - The size of each gap matters more than rank – use [Dumbbell Chart](dumbbell-chart.md).
-- One value per item – use [Lollipop Chart](lollipop-chart.md) or [Bar Chart](bar-chart.md).
+- One value per item – use [Bar Chart](bar-chart.md).
 
 ## Anatomy
 
@@ -558,7 +558,6 @@ No slots: everything it shows comes from its properties.
 
 - [Dumbbell Chart](dumbbell-chart.md) – Two values per item, before and after or target and actual, as a hollow and a solid dot joined by a bar, ordered by the second, the biggest move emphasised, bars that stretch in, and a table view
 - [Line Chart](line-chart.md) – Values over time as lines – one emphasised against quiet others or each in its own ink – with names at their ends, reference lines and the nearest point read across every series
-- [Lollipop Chart](lollipop-chart.md) – One value per item as a thin stem and dot, ordered from the largest, lying down or upright, the largest emphasised, values past the dots, missing ones written "–", stems that grow in and glide when the data changes, and a table view
 - [Bar Chart](bar-chart.md) – Values by category as bars – grouped, stacked or stacked to 100%, upright or lying down – the highest one emphasised, values at the bars' ends, bars that grow in and glide when the data changes, and a table view
 
 ## Changelog

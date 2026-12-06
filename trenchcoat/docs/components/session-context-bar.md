@@ -386,13 +386,13 @@ this session”. Changes are announced politely: “Posture: Elevated.”, sever
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 66 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of terms replaced |
-| First on the page | 7.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.1 ms | terms: first render, 1,238 nodes; update 1.5 ms |
-| 1,000 items | 84 ms | terms: first render, 12,590 nodes; update 16 ms |
+| First render | **1.1 ms** | the gallery demo's data, 66 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of terms replaced |
+| First on the page | 7.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.6 ms | terms: first render, 1,238 nodes; update 1.5 ms |
+| 1,000 items | 81 ms | terms: first render, 12,590 nodes; update 15 ms |
 
-1,000 items of terms: 84 ms. It renders every item, so a first render passes 50 ms (a long task) at about 600 items – page or filter longer lists.
+1,000 items of terms: 81 ms. It renders every item, so a first render passes 50 ms (a long task) at about 620 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -48,7 +48,7 @@ changes, nodes and bands glide to their new sizes. Ported from ztd-charts (MIT).
 ### When not to use
 
 - Tracing who paid whom, with entity kinds, flags and a list of transfers – use [Money Flow](money-flow.md).
-- A chain of linked items from questions to outcomes, one card per item – use [Traceability Spine](traceability-spine.md).
+- A chain of linked items from questions to outcomes, one card per item – use [Lineage Graph](lineage-graph.md).
 - Exchanges both ways between the same groups – use [Chord Chart](chord-chart.md).
 - One split of a total with no steps – use [Bar Chart](bar-chart.md).
 
@@ -555,7 +555,7 @@ No slots: everything it shows comes from its properties.
 - [Chord Chart](chord-chart.md) – What a handful of groups exchange with each other – an arc per group sized by what it sends and receives, a ribbon per pair showing both directions, the largest group and its ribbons in the accent, and a table view
 - [Bar Chart](bar-chart.md) – Values by category as bars – grouped, stacked or stacked to 100%, upright or lying down – the highest one emphasised, values at the bars' ends, bars that grow in and glide when the data changes, and a table view
 - [Money Flow](money-flow.md) – How money moved between entities – people, companies, shells and banks in columns, transfers as bands sized by amount with flag chips, an entity's or a transfer's flows lit with a readout in words, a list of every transfer and a table view
-- [Traceability Spine](traceability-spine.md) – The chain from open questions to outcomes – a column per stage from questions and gaps to work, papers and who cites them, linked cards joined by lines, and a card's whole path traced on click with the rest dimmed
+- [Lineage Graph](lineage-graph.md) – Where an output came from – run, turns, queries and tools, source chunks, claims and artifacts in columns, every node's record a click away
 
 ## Changelog
 

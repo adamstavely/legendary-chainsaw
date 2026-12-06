@@ -1,27 +1,41 @@
 ---
 pattern: radio
 status: new
-related: agent-tree, decision-inbox, agent-inbox, mission-timeline, agent-lanes
+related: agent-tree, agent-lanes, decision-inbox, agent-inbox
 ---
 
 ## Overview
 
 The home of an agent product: every agent at a glance. On top, “Since you looked” – a small chart of the period
-stacked by done, failed and needs you, with the totals in a line of words. In the middle, who runs under whom, in the
-library's Agent Tree. On the side, what needs you, in the library's Decision Inbox. One filter at the top – All,
-Running, Waiting, Failed – applies to all three: the tree keeps the agents with that status and the agents above
-them, and the events and decisions keep the ones whose `agentId` it kept. Narrow, it stacks with what needs you first.
+stacked by done, failed and needs you, with the totals in a line of words. In the middle, the agents – who runs under
+whom, in the library's Agent Tree, or every agent on its own lane of a live timeline, in the library's Agent Lanes. On
+the side, what needs you, in the library's Decision Inbox. One filter at the top – All, Running, Waiting, Failed –
+applies to all three, and the events and decisions keep the ones whose `agentId` it kept. Narrow, it stacks with what
+needs you first.
+
+## Views
+
+- **`view="tree"`** (default) – the Agent Tree from `root`, the orchestrator with its sub-agents as `children`. The
+  filter keeps the agents with that status and the agents above them. Set `selectable` (`onSelectAgent`) for card
+  clicks and `resolver` (`onResolve`) for answers from the tree's windows.
+- **`view="lanes"`** – the Agent Lanes from `agents` (one lane each) and `tasks`. An agent's status is read from its
+  tasks: running while any task runs, else waiting while any waits, else failed when its latest task failed, else
+  done. The filter keeps the lanes of the agents with that status. `span` sets the window (30 minutes by default),
+  `rate` speeds the clock for demos, `onApprove` / `onReject` answer a waiting task, and `openable` (`onOpenTask`)
+  shows Open in a task's details, which fires `tc-open`.
 
 ## When to use
 
 - The landing page of a product where agents run under an orchestrator.
 - Catching up after time away: what finished, what failed and what waits on you, in one place.
 - Answering the decisions agents are waiting on beside the tree they come from.
+- With `view="lanes"`: several agents working side by side and handing work to each other – who is busy now, who
+  waits on whom, and where a hand-off went.
 
 ## When not to use
 
-- When each agent was busy over time matters more than who started whom – use `mission-timeline`.
-- One run's tree on its own, without the period or the decisions – use `agent-tree`.
+- One run's tree on its own, without the period or the decisions – use `agent-tree`; the lanes on their own – use
+  `agent-lanes`.
 - Only the decisions – use `decision-inbox`.
 - Only what happened while you were away – use `agent-inbox` with `view="recap"`.
 
@@ -30,13 +44,13 @@ them, and the events and decisions keep the ones whose `agentId` it kept. Narrow
 1. **Intro** `[data-ui="mctl"] > header` – the heading and the status filter
 2. **Since you looked** `[data-ui="mctl"] > section` – the title, the line in words, the chart and its legend
 3. **Chart** `[data-ui="mctl"] > section > svg` – the period in bins, stacked by done, failed and needs you
-4. **Agents** `tc-agent-tree` – who runs under whom, filtered
+4. **Agents** `tc-agent-tree` (tree view) or `tc-agent-lanes` (lanes view) – the agents, filtered
 5. **Needs you** `[data-ui="mctl"] > div > aside` – the Decision Inbox, filtered
 
 ## Looks
 
 The block is a page section, not a card. “Since you looked” sits on the gray tray in Standard and on a white card in
-Clean; the tree and the inbox carry the look the rest of the way. Clean sets the heading in a lighter weight.
+Clean; the tree or the lanes and the inbox carry the look the rest of the way. Clean sets the heading in a lighter weight.
 
 ## Keyboard
 
@@ -47,7 +61,7 @@ Clean; the tree and the inbox carry the look the rest of the way. Clean sets the
 | Enter / Space | Picks a status, folds a branch, opens “needs you” or “failed” in the tree, or gives an answer |
 | Escape | In the tree's window: closes it and returns focus to the button that opened it |
 
-The tree and the inbox keep their own keys.
+The tree, the lanes and the inbox keep their own keys.
 
 ## Screen readers
 
@@ -72,6 +86,7 @@ The tree and the inbox announce their own changes.
   React).
 - Return a promise from `decide` (`onDecide`) and `resolver` (`onResolve`) so answers wait and a failure is shown.
 - Set `selectable` (`onSelectAgent` in React) when a card opens the agent's log, and listen for `tc-select`.
+- In the lanes view, set `handoffTo` on a task to draw where its work went next.
 
 ## Don't
 
@@ -114,6 +129,30 @@ The tree and the inbox announce their own changes.
   ];
   mission.addEventListener("tc-filter-change", (e) => console.log(e.detail.filter));
   mission.addEventListener("tc-decide", (e) => console.log(e.detail));
+</script>
+```
+
+The same block on one clock – `view="lanes"`:
+
+```html
+<tc-mission-control id="lanes" view="lanes"></tc-mission-control>
+
+<script type="module">
+  import "@adamstavely/trenchcoat/mission-control";
+
+  const T = Date.UTC(2026, 10, 14, 6, 0);
+  const MIN = 60_000;
+  const lanes = document.querySelector("#lanes");
+  lanes.now = T;
+  lanes.agents = [
+    { id: "planner", name: "Planner" },
+    { id: "scheduler", name: "Scheduler" },
+  ];
+  lanes.tasks = [
+    { id: "p1", agentId: "planner", title: "List changed stops", status: "done", start: T - 20 * MIN, end: T - 12 * MIN, handoffTo: "s1" },
+    { id: "s1", agentId: "scheduler", title: "Route 31 last run", status: "waiting", start: T - 10 * MIN, ask: "Publish 23:10?" },
+  ];
+  lanes.addEventListener("tc-open", (e) => console.log(e.detail.task.id));
 </script>
 ```
 

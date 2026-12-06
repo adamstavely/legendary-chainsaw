@@ -533,11 +533,11 @@ when results arrive the status region says how many (“5 results”), or the em
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 214 DOM nodes – to layout, median of 7 |
+| First render | **1.8 ms** | the gallery demo's data, 214 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of groups replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.3 ms | groups: first render, 1,384 nodes; update 1.1 ms |
-| 1,000 items | 6.8 ms | groups: first render, 1,384 nodes; update 1.2 ms |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.1 ms | groups: first render, 1,384 nodes; update 1.2 ms |
+| 1,000 items | 6.8 ms | groups: first render, 1,384 nodes; update 1.1 ms |
 
 1,000 items of groups: 6.8 ms, 1,384 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
