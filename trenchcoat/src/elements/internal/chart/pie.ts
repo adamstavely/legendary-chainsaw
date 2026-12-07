@@ -139,7 +139,7 @@ export abstract class PieBase<T = Row> extends TcChartElement<Item<T>, T> {
     marks.push({ key: "__sweep", to: [TAU], from: [0], data: null });
     if (center !== null) marks.push({ key: "__center", to: [center], from: [0], data: null });
 
-    const events = this.slices.map((s) => ({ datum: s.datum, index: s.i, key: s.label, label: s.label, value: s.value, formatted: `${f.pct(s.pct)} · ${f.fv(s.value)}` }));
+    const events = this.slices.map((s) => ({ datum: s.datum, index: s.i, key: s.label, label: s.label, value: s.value, columns: [{ name: this.words.value, value: s.value, text: f.fv(s.value), total: true }, { name: this.words.share, value: s.pct, text: f.pct(s.pct) }], formatted: `${f.pct(s.pct)} · ${f.fv(s.value)}` }));
     const top = [...this.slices].sort((a, b) => b.value - a.value).slice(0, 4);
     const summary = `${this.slices.length} items, total ${f.fv(total)}. ${top.map((s) => `${s.label} ${f.pct(s.pct)}`).join(", ")}`;
     return { marks, events, summary };

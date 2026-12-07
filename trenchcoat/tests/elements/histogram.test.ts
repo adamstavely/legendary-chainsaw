@@ -142,7 +142,7 @@ describe("tc-histogram", () => {
     expect(el.heading).toBe("Turnaround");
     expect(el.markers).toBe("mean");
     expect(el.view).toBe("table");
-    expect([...el.querySelectorAll(".tc-chart__scroll thead th")].map((t) => t.textContent)).toEqual(["Range", "Count"]);
+    expect([...el.querySelectorAll(".tc-chart__scroll thead th")].map((t) => t.textContent)).toEqual(["Range", "Count", "Share"]);
     await chartMenu(el, ".tc-chart__toggle");
     await settle();
     expect(el.view).toBe("table");

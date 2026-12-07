@@ -7,6 +7,7 @@
  * Each cell carries its raw value, for the CSV, and its text as the chart writes it, for the table view.
  */
 import type { CsvCell } from "../csv";
+import type { ChartEventColumn } from "./types";
 
 export type ChartTableCell = {
   /** The value as it goes into the CSV: a number stays raw (no grouping, units or rounding) */
@@ -36,7 +37,7 @@ const cellOf = (v: number | null | undefined, text: (v: number) => string): Char
   isNum(v) ? { raw: v, text: text(v) } : { raw: null, text: DASH, none: true };
 
 /** A mark as the long table reads it */
-export type TableEvent = { label: string; series?: string; value: number | null; formatted?: string };
+export type TableEvent = { label: string; series?: string; value: number | null; formatted?: string; columns?: readonly ChartEventColumn[] };
 
 /**
  * One row per x, one column per series: `values[s][k]` is series s at row k (NaN or null where it has none).
@@ -73,6 +74,8 @@ export function longTable(
   opts: { header: string; seriesHeader: string; valueHeader: string; text: (v: number) => string; total?: { raw: number | null; text: string } | null; limit?: number },
 ): ChartTable {
   const series = events.some((e) => e.series);
+  const shape = events.find((e) => e.columns?.length)?.columns;
+  if (shape) return columnsTable(events, shape, series, opts);
   const rows = events.slice(0, opts.limit ?? events.length).map((e) => ({
     head: e.label,
     cells: [
@@ -82,6 +85,30 @@ export function longTable(
   }));
   const total = opts.total ? [...(series ? [{ raw: "", text: "" }] : []), { raw: opts.total.raw, text: opts.total.text }] : null;
   return { columns: [opts.header, ...(series ? [opts.seriesHeader] : []), opts.valueHeader], textColumns: series ? [0, 1] : [0], rows, count: events.length, total };
+}
+
+/** The long table with each item's `columns` – a column per value it carries, named after the first item's */
+function columnsTable(
+  events: readonly TableEvent[],
+  shape: readonly ChartEventColumn[],
+  series: boolean,
+  opts: { header: string; seriesHeader: string; text: (v: number) => string; total?: { raw: number | null; text: string } | null; limit?: number },
+): ChartTable {
+  const names = shape.map((c) => c.name);
+  const words = shape.map((c) => typeof c.value === "string");
+  const cell = (c: ChartEventColumn | undefined): ChartTableCell =>
+    c === undefined || c.value === null ? { raw: null, text: c?.text ?? DASH, none: true } : typeof c.value === "string" ? { raw: c.value, text: c.text ?? c.value } : isNum(c.value) ? { raw: c.value, text: c.text ?? opts.text(c.value) } : { raw: null, text: DASH, none: true };
+  const rows = events.slice(0, opts.limit ?? events.length).map((e) => ({
+    head: e.label,
+    cells: [...(series ? [{ raw: e.series ?? "", text: e.series ?? "" }] : []), ...names.map((n) => cell(e.columns?.find((c) => c.name === n)))],
+  }));
+  let at = shape.findIndex((c) => c.total);
+  if (at < 0) at = words.indexOf(false);
+  const blank = { raw: "", text: "" };
+  const total = opts.total && at >= 0 ? [...(series ? [blank] : []), ...names.map((_, i) => (i === at ? { raw: opts.total!.raw, text: opts.total!.text } : blank))] : null;
+  const off = series ? 2 : 1;
+  const textColumns = [0, ...(series ? [1] : []), ...words.flatMap((w, i) => (w ? [i + off] : []))];
+  return { columns: [opts.header, ...(series ? [opts.seriesHeader] : []), ...names], textColumns, rows, count: events.length, total };
 }
 
 /**
@@ -132,6 +159,20 @@ export function pointTable<D>(
   const columns = [opts.header, ...(groups ? [opts.groupHeader!] : []), opts.xHeader, opts.yHeader, ...(sized ? [opts.sizeHeader!] : [])];
   const total = opts.total ? [...columns.slice(2).map(() => blank), { raw: opts.total.raw, text: opts.total.text }] : null;
   return { columns, textColumns: groups ? [0, 1] : [0], rows, count: items.length, total };
+}
+
+/**
+ * A Note column after the others – each row's annotations, by its heading – when any row has one. The Total row's
+ * note is empty. Changes `table` in place
+ */
+export function addNotes(table: ChartTable, notes: ReadonlyMap<string, readonly string[]>, name = "Note"): ChartTable {
+  const of = (head: string) => notes.get(head)?.join(", ") ?? "";
+  if (![...notes.values()].some((n) => n.length)) return table;
+  table.columns = [...table.columns, name];
+  table.textColumns = [...table.textColumns, table.columns.length - 1];
+  for (const r of table.rows) r.cells = [...r.cells, { raw: of(r.head), text: of(r.head) }];
+  if (table.total) table.total = [...table.total, { raw: "", text: "" }];
+  return table;
 }
 
 /** The table as CSV rows: headings, every row, the Total row last (named `totalLabel`), values raw */

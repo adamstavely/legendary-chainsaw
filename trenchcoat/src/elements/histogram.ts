@@ -217,6 +217,10 @@ export class TcHistogram<T = Row> extends TcChartElement<Bin, T> {
       key: `h:${bn.k}`,
       label: bn.range,
       value: this.cumulative ? bn.cum : bn.count,
+      columns: [
+        { name: this.words.value, value: this.cumulative ? bn.cum : bn.count, text: this.count(this.cumulative ? bn.cum : bn.count, f), total: true },
+        { name: this.words.share, value: this.cumulative ? (n ? (bn.cum / n) * 100 : 0) : bn.share, text: f.pct(this.cumulative ? (n ? (bn.cum / n) * 100 : 0) : bn.share) },
+      ],
       formatted: this.cumulative ? `${this.count(bn.cum, f)} (${f.pct(n ? (bn.cum / n) * 100 : 0)})` : `${this.count(bn.count, f)} (${f.pct(bn.share)})`,
     }));
     const best = bins.length ? bins.reduce((a, c) => (c.count > a.count ? c : a)) : null;

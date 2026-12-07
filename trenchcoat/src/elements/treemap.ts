@@ -132,6 +132,7 @@ export class TcTreemap<T = Row> extends TcChartElement<Cell<T>, T> {
       label: cl.node.label,
       series: cl.node.parent && cl.node.parent.depth > 0 ? cl.node.parent.label : undefined,
       value: cl.node.value,
+      columns: [{ name: this.words.value, value: cl.node.value, text: f.fv(cl.node.value), total: true }, { name: this.words.share, value: cl.pct, text: f.pct(cl.pct) }],
       formatted: `${f.fv(cl.node.value)} · ${f.pct(cl.pct)}`,
     }));
     const top = [...cells].sort((a, b) => b.node.value - a.node.value).slice(0, 3);

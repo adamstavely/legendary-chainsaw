@@ -149,6 +149,11 @@ export class TcParetoChart<T = Row> extends TcChartElement<ParetoBar | null, T> 
       key: b.label,
       label: b.label,
       value: b.value,
+      columns: [
+        { name: this.words.value, value: b.value, text: f.fv(b.value), total: true },
+        { name: w.share, value: b.share, text: f.pct(b.share) },
+        { name: w.cumulative, value: b.cum, text: f.pct(b.cum) },
+      ],
       formatted: `${f.fv(b.value)} · ${w.share.toLowerCase()} ${f.pct(b.share)} · ${w.cumulative.toLowerCase()} ${f.pct(b.cum)}`,
     }));
     const lastHi = [...bars].reverse().find((b) => b.hi);

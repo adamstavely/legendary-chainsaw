@@ -388,8 +388,11 @@ describe("tc-line-chart annotations", () => {
     await chartMenu(el, ".tc-chart__toggle");
     await settle();
     const rows = [...el.querySelectorAll(".tc-chart__table tbody tr")].map((r) => [...r.children].map((c) => c.textContent!.trim()).join(" "));
-    expect(rows[7]).toMatch(/3\/9 57 · Launch/);
-    expect(rows[13]).toMatch(/3\/15 71 · Forecast/);
+    // The notes in a Note column of their own, so the value cell stays a number – in the CSV too
+    expect([...el.querySelectorAll(".tc-chart__table thead th")].map((c) => c.textContent!.trim()).at(-1)).toBe("Note");
+    expect(rows[7]).toBe("3/9 57 Launch");
+    expect(rows[13]).toBe("3/15 71 Forecast");
+    expect(el.toCsv().split("\r\n")[0].split(",").at(-1)).toBe("Note");
   });
 
   test("shade-weekends shades Saturday and Sunday on a daily axis; a trend line and its legend", async () => {

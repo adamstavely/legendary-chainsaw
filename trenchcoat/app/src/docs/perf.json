@@ -2924,8 +2924,8 @@
    }
   },
   "anomaly-card": {
-   "measuredAt": "2026-12-06",
-   "hash": "8fe19cc956532ad7",
+   "measuredAt": "2026-12-07",
+   "hash": "719b9fcc88c95bc4",
    "bundle": {
     "own": {
      "min": 24662,
@@ -2945,7 +2945,7 @@
      {
       "name": "internal/chart/xy",
       "kind": "internal",
-      "min": 25621
+      "min": 25505
      },
      {
       "name": "internal/popover",
@@ -2983,6 +2983,11 @@
       "min": 3181
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2783
+     },
+     {
       "name": "internal/chart/series",
       "kind": "internal",
       "min": 2538
@@ -3011,11 +3016,6 @@
       "name": "internal/chart/text",
       "kind": "internal",
       "min": 1619
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -3109,21 +3109,21 @@
      }
     ],
     "withoutLit": {
-     "min": 148483,
-     "gzip": 49196
+     "min": 149539,
+     "gzip": 49529
     },
     "withLit": {
-     "min": 164499,
-     "gzip": 54590
+     "min": 165555,
+     "gzip": 54927
     }
    },
    "render": {
     "tag": "tc-anomaly-card",
     "source": "demo",
     "runs": 7,
-    "cold": 18.7,
-    "first": 4.4,
-    "update": 3,
+    "cold": 22.5,
+    "first": 4.3,
+    "update": 2.4,
     "updateKind": "one item of series replaced",
     "nodes": 178,
     "scale": {
@@ -3132,14 +3132,14 @@
      "points": [
       {
        "items": 100,
-       "first": 5.2,
-       "update": 2.6,
+       "first": 4.6,
+       "update": 2.4,
        "nodes": 178
       },
       {
        "items": 1000,
-       "first": 4.7,
-       "update": 2.8,
+       "first": 4.2,
+       "update": 2.6,
        "nodes": 178
       }
      ]
@@ -5013,8 +5013,8 @@
    }
   },
   "bar-chart": {
-   "measuredAt": "2026-12-06",
-   "hash": "e1f17a45258b6e15",
+   "measuredAt": "2026-12-07",
+   "hash": "35931b26146ab5c2",
    "bundle": {
     "own": {
      "min": 16849,
@@ -5062,6 +5062,11 @@
       "min": 3162
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/format",
       "kind": "internal",
       "min": 2197
@@ -5085,11 +5090,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1703
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -5173,21 +5173,21 @@
      }
     ],
     "withoutLit": {
-     "min": 102517,
-     "gzip": 35700
+     "min": 103373,
+     "gzip": 36008
     },
     "withLit": {
-     "min": 118813,
-     "gzip": 41151
+     "min": 119669,
+     "gzip": 41442
     }
    },
    "render": {
     "tag": "tc-bar-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 12,
-    "first": 1.9,
-    "update": 0.6,
+    "cold": 18.1,
+    "first": 1,
+    "update": 0.4,
     "updateKind": "one item of data replaced",
     "nodes": 56,
     "scale": {
@@ -5196,14 +5196,14 @@
      "points": [
       {
        "items": 100,
-       "first": 1.4,
-       "update": 0.3,
+       "first": 2.6,
+       "update": 0.2,
        "nodes": 56
       },
       {
        "items": 1000,
-       "first": 1.6,
-       "update": 0.5,
+       "first": 1,
+       "update": 0.2,
        "nodes": 56
       }
      ]
@@ -5235,8 +5235,8 @@
    }
   },
   "beeswarm-chart": {
-   "measuredAt": "2026-12-06",
-   "hash": "010be791c1dd866d",
+   "measuredAt": "2026-12-07",
+   "hash": "0f9b9ea1452f1cd6",
    "bundle": {
     "own": {
      "min": 10027,
@@ -5279,6 +5279,11 @@
       "min": 3162
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
@@ -5287,11 +5292,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1691
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -5385,21 +5385,21 @@
      }
     ],
     "withoutLit": {
-     "min": 82695,
-     "gzip": 28694
+     "min": 83551,
+     "gzip": 29005
     },
     "withLit": {
-     "min": 99117,
-     "gzip": 34201
+     "min": 99973,
+     "gzip": 34501
     }
    },
    "render": {
     "tag": "tc-beeswarm-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 16.5,
-    "first": 2.3,
-    "update": 0.9,
+    "cold": 19.8,
+    "first": 2.1,
+    "update": 0.8,
     "updateKind": "one item of data replaced",
     "nodes": 276,
     "scale": {
@@ -5408,14 +5408,14 @@
      "points": [
       {
        "items": 100,
-       "first": 2.8,
-       "update": 0.5,
+       "first": 2,
+       "update": 0.3,
        "nodes": 276
       },
       {
        "items": 1000,
-       "first": 4.1,
-       "update": 1.6,
+       "first": 3.6,
+       "update": 1.4,
        "nodes": 276
       }
      ]
@@ -5899,12 +5899,12 @@
    }
   },
   "box-plot": {
-   "measuredAt": "2026-12-06",
-   "hash": "f6ebe5b66687e924",
+   "measuredAt": "2026-12-07",
+   "hash": "534d54bb3f4c4712",
    "bundle": {
     "own": {
-     "min": 12656,
-     "gzip": 5283
+     "min": 13094,
+     "gzip": 5414
     },
     "shared": [
      {
@@ -5920,7 +5920,7 @@
      {
       "name": "internal/popover",
       "kind": "internal",
-      "min": 9425
+      "min": 9434
      },
      {
       "name": "internal/chart/motion",
@@ -5943,6 +5943,11 @@
       "min": 3162
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
@@ -5951,11 +5956,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1692
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -6034,23 +6034,23 @@
      }
     ],
     "withoutLit": {
-     "min": 86143,
-     "gzip": 29546
+     "min": 87441,
+     "gzip": 29986
     },
     "withLit": {
-     "min": 102586,
-     "gzip": 35088
+     "min": 103885,
+     "gzip": 35522
     }
    },
    "render": {
     "tag": "tc-box-plot",
     "source": "demo",
     "runs": 7,
-    "cold": 16.7,
-    "first": 2.3,
-    "update": 0.7,
+    "cold": 17,
+    "first": 1.3,
+    "update": 0.5,
     "updateKind": "one item of data replaced",
-    "nodes": 51,
+    "nodes": 87,
     "scale": {
      "property": "data",
      "demoItems": 140,
@@ -6059,13 +6059,13 @@
        "items": 100,
        "first": 0.8,
        "update": 0.1,
-       "nodes": 48
+       "nodes": 78
       },
       {
        "items": 1000,
-       "first": 1,
+       "first": 1.1,
        "update": 0.3,
-       "nodes": 51
+       "nodes": 87
       }
      ]
     },
@@ -6528,8 +6528,8 @@
    }
   },
   "bubble-chart": {
-   "measuredAt": "2026-12-06",
-   "hash": "9461fa8adb68b384",
+   "measuredAt": "2026-12-07",
+   "hash": "fa33dda152bde349",
    "bundle": {
     "own": {
      "min": 20075,
@@ -6574,7 +6574,7 @@
      {
       "name": "internal/chart/table",
       "kind": "internal",
-      "min": 2109
+      "min": 2965
      },
      {
       "name": "internal/chart/motion-controller",
@@ -6678,21 +6678,21 @@
      }
     ],
     "withoutLit": {
-     "min": 94825,
-     "gzip": 32850
+     "min": 95681,
+     "gzip": 33161
     },
     "withLit": {
-     "min": 111224,
-     "gzip": 38365
+     "min": 112080,
+     "gzip": 38642
     }
    },
    "render": {
     "tag": "tc-bubble-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 16.8,
-    "first": 1.4,
-    "update": 0.6,
+    "cold": 17.4,
+    "first": 1.3,
+    "update": 0.5,
     "updateKind": "one item of data replaced",
     "nodes": 73,
     "scale": {
@@ -6701,14 +6701,14 @@
      "points": [
       {
        "items": 100,
-       "first": 5.3,
+       "first": 5.5,
        "update": 1.1,
        "nodes": 335
       },
       {
        "items": 1000,
-       "first": 6.2,
-       "update": 2.2,
+       "first": 6.8,
+       "update": 2.1,
        "nodes": 335
       }
      ]
@@ -7127,12 +7127,12 @@
    }
   },
   "bullet-chart": {
-   "measuredAt": "2026-12-06",
-   "hash": "c7397b5784de077a",
+   "measuredAt": "2026-12-07",
+   "hash": "613711c39730cd40",
    "bundle": {
     "own": {
-     "min": 9043,
-     "gzip": 4023
+     "min": 9516,
+     "gzip": 4117
     },
     "shared": [
      {
@@ -7171,6 +7171,11 @@
       "min": 3162
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
@@ -7179,11 +7184,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1691
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -7257,38 +7257,38 @@
      }
     ],
     "withoutLit": {
-     "min": 79944,
-     "gzip": 27013
+     "min": 81275,
+     "gzip": 27403
     },
     "withLit": {
-     "min": 96398,
-     "gzip": 32457
+     "min": 97729,
+     "gzip": 32855
     }
    },
    "render": {
     "tag": "tc-bullet-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 18.9,
-    "first": 1,
+    "cold": 18.8,
+    "first": 0.9,
     "update": 0.3,
     "updateKind": "one item of data replaced",
-    "nodes": 42,
+    "nodes": 52,
     "scale": {
      "property": "data",
      "demoItems": 4,
      "points": [
       {
        "items": 100,
-       "first": 4,
+       "first": 3.6,
        "update": 1,
-       "nodes": 212
+       "nodes": 334
       },
       {
        "items": 1000,
-       "first": 10.2,
-       "update": 3.9,
-       "nodes": 212
+       "first": 10,
+       "update": 4.5,
+       "nodes": 334
       }
      ]
     },
@@ -7310,8 +7310,8 @@
    }
   },
   "bump-chart": {
-   "measuredAt": "2026-12-06",
-   "hash": "8bb6c895eb38d960",
+   "measuredAt": "2026-12-07",
+   "hash": "0298b489432aaf11",
    "bundle": {
     "own": {
      "min": 8627,
@@ -7354,6 +7354,11 @@
       "min": 3165
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/format",
       "kind": "internal",
       "min": 2100
@@ -7372,11 +7377,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1691
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -7450,21 +7450,21 @@
      }
     ],
     "withoutLit": {
-     "min": 82387,
-     "gzip": 28419
+     "min": 83243,
+     "gzip": 28733
     },
     "withLit": {
-     "min": 98844,
-     "gzip": 33925
+     "min": 99700,
+     "gzip": 34221
     }
    },
    "render": {
     "tag": "tc-bump-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 19.9,
-    "first": 1.9,
-    "update": 0.7,
+    "cold": 9.1,
+    "first": 0.9,
+    "update": 0.4,
     "updateKind": "one item of data replaced",
     "nodes": 82,
     "scale": {
@@ -7473,14 +7473,14 @@
      "points": [
       {
        "items": 100,
-       "first": 2.6,
-       "update": 0.4,
+       "first": 1.1,
+       "update": 0,
        "nodes": 82
       },
       {
        "items": 1000,
-       "first": 3,
-       "update": 0.9,
+       "first": 1,
+       "update": 0.2,
        "nodes": 82
       }
      ]
@@ -7593,12 +7593,12 @@
    }
   },
   "calendar-heatmap": {
-   "measuredAt": "2026-12-06",
-   "hash": "b55a789317be0fa2",
+   "measuredAt": "2026-12-07",
+   "hash": "fff054f56ca264c4",
    "bundle": {
     "own": {
-     "min": 17456,
-     "gzip": 7376
+     "min": 17553,
+     "gzip": 7427
     },
     "shared": [
      {
@@ -7614,7 +7614,7 @@
      {
       "name": "internal/chart/calendar-month",
       "kind": "internal",
-      "min": 9716
+      "min": 10181
      },
      {
       "name": "internal/popover",
@@ -7642,6 +7642,11 @@
       "min": 3167
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/format",
       "kind": "internal",
       "min": 2315
@@ -7655,11 +7660,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1691
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -7748,21 +7748,21 @@
      }
     ],
     "withoutLit": {
-     "min": 98263,
-     "gzip": 33449
+     "min": 99664,
+     "gzip": 33988
     },
     "withLit": {
-     "min": 115012,
-     "gzip": 39063
+     "min": 116413,
+     "gzip": 39587
     }
    },
    "render": {
     "tag": "tc-calendar-heatmap",
     "source": "demo",
     "runs": 7,
-    "cold": 20.4,
-    "first": 2.3,
-    "update": 1.9,
+    "cold": 22.4,
+    "first": 2.5,
+    "update": 2,
     "updateKind": "one item of data replaced",
     "nodes": 238,
     "scale": {
@@ -7771,14 +7771,14 @@
      "points": [
       {
        "items": 100,
-       "first": 2.1,
-       "update": 0.4,
+       "first": 1.9,
+       "update": 0.6,
        "nodes": 238
       },
       {
        "items": 1000,
-       "first": 3,
-       "update": 1.2,
+       "first": 2.7,
+       "update": 1.1,
        "nodes": 238
       }
      ]
@@ -7810,12 +7810,12 @@
    }
   },
   "candlestick-chart": {
-   "measuredAt": "2026-12-06",
-   "hash": "9631df58523649b4",
+   "measuredAt": "2026-12-07",
+   "hash": "1b04685673e14504",
    "bundle": {
     "own": {
-     "min": 19223,
-     "gzip": 7866
+     "min": 19984,
+     "gzip": 8184
     },
     "shared": [
      {
@@ -7864,6 +7864,11 @@
       "min": 3162
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2783
+     },
+     {
       "name": "internal/chart/format",
       "kind": "internal",
       "min": 2409
@@ -7882,11 +7887,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1703
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -7955,38 +7955,38 @@
      }
     ],
     "withoutLit": {
-     "min": 104830,
-     "gzip": 35914
+     "min": 106693,
+     "gzip": 36613
     },
     "withLit": {
-     "min": 121118,
-     "gzip": 41353
+     "min": 122983,
+     "gzip": 42037
     }
    },
    "render": {
     "tag": "tc-candlestick-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 23.7,
-    "first": 2.3,
+    "cold": 14.8,
+    "first": 2.7,
     "update": 0.9,
     "updateKind": "one item of data replaced",
-    "nodes": 132,
+    "nodes": 349,
     "scale": {
      "property": "data",
      "demoItems": 30,
      "points": [
       {
        "items": 100,
-       "first": 3.3,
-       "update": 1.1,
-       "nodes": 224
+       "first": 5.3,
+       "update": 1.4,
+       "nodes": 651
       },
       {
        "items": 1000,
-       "first": 6.5,
-       "update": 3.6,
-       "nodes": 224
+       "first": 7.4,
+       "update": 3.5,
+       "nodes": 651
       }
      ]
     },
@@ -8842,8 +8842,8 @@
    }
   },
   "chart": {
-   "measuredAt": "2026-12-06",
-   "hash": "50c278729654e455",
+   "measuredAt": "2026-12-07",
+   "hash": "48201988bd08458c",
    "bundle": {
     "own": {
      "min": 4820,
@@ -8863,7 +8863,7 @@
      {
       "name": "internal/chart/xy",
       "kind": "internal",
-      "min": 26010
+      "min": 25898
      },
      {
       "name": "internal/chart/spec",
@@ -8873,7 +8873,7 @@
      {
       "name": "internal/chart/calendar-month",
       "kind": "internal",
-      "min": 9766
+      "min": 10231
      },
      {
       "name": "internal/popover",
@@ -8888,7 +8888,7 @@
      {
       "name": "internal/chart/annotations",
       "kind": "internal",
-      "min": 8106
+      "min": 8108
      },
      {
       "name": "internal/heatmap-layouts",
@@ -8898,7 +8898,7 @@
      {
       "name": "internal/chart/pie",
       "kind": "internal",
-      "min": 6488
+      "min": 6616
      },
      {
       "name": "internal/chart/motion",
@@ -8918,7 +8918,7 @@
      {
       "name": "internal/chart/force",
       "kind": "internal",
-      "min": 4325
+      "min": 4357
      },
      {
       "name": "internal/symbol-map-css",
@@ -8943,7 +8943,7 @@
      {
       "name": "internal/geo",
       "kind": "internal",
-      "min": 3365
+      "min": 3367
      },
      {
       "name": "internal/chart/geometry",
@@ -8954,6 +8954,11 @@
       "name": "internal/map-kit",
       "kind": "internal",
       "min": 3301
+     },
+     {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 3300
      },
      {
       "name": "internal/chart/scale",
@@ -8968,7 +8973,7 @@
      {
       "name": "internal/chart/sankey",
       "kind": "internal",
-      "min": 3081
+      "min": 3049
      },
      {
       "name": "internal/chart/series",
@@ -8999,11 +9004,6 @@
       "name": "internal/chart/hierarchy",
       "kind": "internal",
       "min": 2154
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 2128
      },
      {
       "name": "internal/chart/axis",
@@ -9143,12 +9143,12 @@
      {
       "name": "bubble-chart",
       "kind": "element",
-      "min": 17357
+      "min": 17355
      },
      {
       "name": "candlestick-chart",
       "kind": "element",
-      "min": 16120
+      "min": 16815
      },
      {
       "name": "sparkline",
@@ -9158,7 +9158,7 @@
      {
       "name": "calendar-heatmap",
       "kind": "element",
-      "min": 14545
+      "min": 14639
      },
      {
       "name": "radar-chart",
@@ -9168,12 +9168,12 @@
      {
       "name": "bar-chart",
       "kind": "element",
-      "min": 13726
+      "min": 13742
      },
      {
       "name": "cohort-chart",
       "kind": "element",
-      "min": 13609
+      "min": 13606
      },
      {
       "name": "symbol-map",
@@ -9183,17 +9183,22 @@
      {
       "name": "network-graph",
       "kind": "element",
-      "min": 13115
+      "min": 13356
      },
      {
       "name": "horizon-chart",
       "kind": "element",
-      "min": 13021
+      "min": 12996
      },
      {
       "name": "flow-map",
       "kind": "element",
-      "min": 11003
+      "min": 11216
+     },
+     {
+      "name": "radial-bar-chart",
+      "kind": "element",
+      "min": 11002
      },
      {
       "name": "combo-chart",
@@ -9201,9 +9206,9 @@
       "min": 10968
      },
      {
-      "name": "radial-bar-chart",
+      "name": "box-plot",
       "kind": "element",
-      "min": 10766
+      "min": 10501
      },
      {
       "name": "choropleth-map",
@@ -9211,14 +9216,9 @@
       "min": 10097
      },
      {
-      "name": "box-plot",
-      "kind": "element",
-      "min": 10063
-     },
-     {
       "name": "venn-diagram",
       "kind": "element",
-      "min": 9558
+      "min": 9763
      },
      {
       "name": "tile-grid-map",
@@ -9228,82 +9228,87 @@
      {
       "name": "hexbin-chart",
       "kind": "element",
-      "min": 8405
-     },
-     {
-      "name": "parallel-chart",
-      "kind": "element",
-      "min": 7893
+      "min": 8609
      },
      {
       "name": "histogram",
       "kind": "element",
-      "min": 7795
+      "min": 8051
+     },
+     {
+      "name": "parallel-chart",
+      "kind": "element",
+      "min": 8032
      },
      {
       "name": "segmented-bar",
       "kind": "element",
-      "min": 7578
+      "min": 7707
      },
      {
       "name": "waffle-chart",
       "kind": "element",
-      "min": 7405
+      "min": 7563
      },
      {
       "name": "beeswarm-chart",
       "kind": "element",
-      "min": 7301
-     },
-     {
-      "name": "sunburst-chart",
-      "kind": "element",
-      "min": 6934
+      "min": 7299
      },
      {
       "name": "funnel-chart",
       "kind": "element",
-      "min": 6909
-     },
-     {
-      "name": "waterfall-chart",
-      "kind": "element",
-      "min": 6875
-     },
-     {
-      "name": "sankey-chart",
-      "kind": "element",
-      "min": 6711
-     },
-     {
-      "name": "dumbbell-chart",
-      "kind": "element",
-      "min": 6615
+      "min": 7195
      },
      {
       "name": "bullet-chart",
       "kind": "element",
-      "min": 6610
+      "min": 7082
+     },
+     {
+      "name": "sunburst-chart",
+      "kind": "element",
+      "min": 7074
+     },
+     {
+      "name": "waterfall-chart",
+      "kind": "element",
+      "min": 7018
+     },
+     {
+      "name": "sankey-chart",
+      "kind": "element",
+      "min": 7012
+     },
+     {
+      "name": "dumbbell-chart",
+      "kind": "element",
+      "min": 6786
      },
      {
       "name": "rose-chart",
       "kind": "element",
-      "min": 6486
+      "min": 6628
      },
      {
       "name": "slope-chart",
       "kind": "element",
-      "min": 6388
-     },
-     {
-      "name": "ridgeline-chart",
-      "kind": "element",
-      "min": 6220
+      "min": 6586
      },
      {
       "name": "chord-chart",
       "kind": "element",
-      "min": 6193
+      "min": 6467
+     },
+     {
+      "name": "ridgeline-chart",
+      "kind": "element",
+      "min": 6315
+     },
+     {
+      "name": "pareto-chart",
+      "kind": "element",
+      "min": 6198
      },
      {
       "name": "bump-chart",
@@ -9311,19 +9316,14 @@
       "min": 6119
      },
      {
-      "name": "pareto-chart",
-      "kind": "element",
-      "min": 6023
-     },
-     {
       "name": "treemap",
       "kind": "element",
-      "min": 5419
+      "min": 5559
      },
      {
       "name": "marimekko-chart",
       "kind": "element",
-      "min": 4671
+      "min": 4668
      },
      {
       "name": "line-chart",
@@ -9347,21 +9347,21 @@
      }
     ],
     "withoutLit": {
-     "min": 630769,
-     "gzip": 203786
+     "min": 637920,
+     "gzip": 205860
     },
     "withLit": {
-     "min": 645115,
-     "gzip": 208431
+     "min": 652298,
+     "gzip": 210331
     }
    },
    "render": {
     "tag": "tc-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 3.3,
-    "first": 0.4,
-    "update": 0.9,
+    "cold": 1.5,
+    "first": 0.2,
+    "update": 0.4,
     "updateKind": "re-render with the same data",
     "nodes": 0,
     "scale": null,
@@ -10157,12 +10157,12 @@
    }
   },
   "chord-chart": {
-   "measuredAt": "2026-12-06",
-   "hash": "f006850c709421b7",
+   "measuredAt": "2026-12-07",
+   "hash": "33332b52303aca6d",
    "bundle": {
     "own": {
-     "min": 8721,
-     "gzip": 4026
+     "min": 8995,
+     "gzip": 4083
     },
     "shared": [
      {
@@ -10201,6 +10201,11 @@
       "min": 3162
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
@@ -10209,11 +10214,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1691
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -10292,38 +10292,38 @@
      }
     ],
     "withoutLit": {
-     "min": 79623,
-     "gzip": 26969
+     "min": 80751,
+     "gzip": 27352
     },
     "withLit": {
-     "min": 96077,
-     "gzip": 32409
+     "min": 97207,
+     "gzip": 32791
     }
    },
    "render": {
     "tag": "tc-chord-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 10.4,
-    "first": 0.9,
-    "update": 0.3,
+    "cold": 15.5,
+    "first": 1.3,
+    "update": 0.4,
     "updateKind": "one item of data replaced",
-    "nodes": 72,
+    "nodes": 87,
     "scale": {
      "property": "data",
      "demoItems": 18,
      "points": [
       {
        "items": 100,
-       "first": 1,
+       "first": 0.9,
        "update": 0.2,
-       "nodes": 72
+       "nodes": 87
       },
       {
        "items": 1000,
-       "first": 1,
-       "update": 0.1,
-       "nodes": 72
+       "first": 0.8,
+       "update": 0.4,
+       "nodes": 87
       }
      ]
     },
@@ -10354,8 +10354,8 @@
    }
   },
   "choropleth-map": {
-   "measuredAt": "2026-12-06",
-   "hash": "ca943a1ce2d5cbfa",
+   "measuredAt": "2026-12-07",
+   "hash": "3cc084e39492d018",
    "bundle": {
     "own": {
      "min": 12599,
@@ -10403,6 +10403,11 @@
       "min": 3167
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
@@ -10416,11 +10421,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1691
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -10489,21 +10489,21 @@
      }
     ],
     "withoutLit": {
-     "min": 86546,
-     "gzip": 29409
+     "min": 87404,
+     "gzip": 29707
     },
     "withLit": {
-     "min": 102972,
-     "gzip": 34848
+     "min": 103828,
+     "gzip": 35140
     }
    },
    "render": {
     "tag": "tc-choropleth-map",
     "source": "demo",
     "runs": 7,
-    "cold": 11.5,
-    "first": 1.6,
-    "update": 0.7,
+    "cold": 19.6,
+    "first": 1.2,
+    "update": 0.5,
     "updateKind": "one item of data replaced",
     "nodes": 79,
     "scale": {
@@ -10512,14 +10512,14 @@
      "points": [
       {
        "items": 100,
-       "first": 2,
-       "update": 0.5,
+       "first": 1.4,
+       "update": 0.4,
        "nodes": 79
       },
       {
        "items": 1000,
-       "first": 1.7,
-       "update": 0.4,
+       "first": 1.3,
+       "update": 0.5,
        "nodes": 79
       }
      ]
@@ -11132,8 +11132,8 @@
    }
   },
   "cohort-chart": {
-   "measuredAt": "2026-12-06",
-   "hash": "677558ae017d74b8",
+   "measuredAt": "2026-12-07",
+   "hash": "54715723b90bf243",
    "bundle": {
     "own": {
      "min": 16145,
@@ -11176,6 +11176,11 @@
       "min": 3164
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/format",
       "kind": "internal",
       "min": 2315
@@ -11189,11 +11194,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1692
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -11257,21 +11257,21 @@
      }
     ],
     "withoutLit": {
-     "min": 86703,
-     "gzip": 29178
+     "min": 87559,
+     "gzip": 29470
     },
     "withLit": {
-     "min": 103493,
-     "gzip": 34722
+     "min": 104349,
+     "gzip": 34993
     }
    },
    "render": {
     "tag": "tc-cohort-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 20.1,
-    "first": 2.7,
-    "update": 1.7,
+    "cold": 19.2,
+    "first": 3.1,
+    "update": 1.9,
     "updateKind": "one item of data replaced",
     "nodes": 439,
     "scale": {
@@ -11281,13 +11281,13 @@
       {
        "items": 100,
        "first": 2.4,
-       "update": 0.6,
+       "update": 0.5,
        "nodes": 439
       },
       {
        "items": 1000,
-       "first": 2.4,
-       "update": 0.6,
+       "first": 2.7,
+       "update": 0.5,
        "nodes": 439
       }
      ]
@@ -11793,8 +11793,8 @@
    }
   },
   "combo-chart": {
-   "measuredAt": "2026-12-06",
-   "hash": "05f9800ed0370b1d",
+   "measuredAt": "2026-12-07",
+   "hash": "1c6b485fdf753b8c",
    "bundle": {
     "own": {
      "min": 13541,
@@ -11837,6 +11837,11 @@
       "min": 3165
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/format",
       "kind": "internal",
       "min": 2197
@@ -11860,11 +11865,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1703
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -11933,21 +11933,21 @@
      }
     ],
     "withoutLit": {
-     "min": 90076,
-     "gzip": 31552
+     "min": 90932,
+     "gzip": 31855
     },
     "withLit": {
-     "min": 106514,
-     "gzip": 37079
+     "min": 107370,
+     "gzip": 37365
     }
    },
    "render": {
     "tag": "tc-combo-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 18.9,
-    "first": 2.2,
-    "update": 0.9,
+    "cold": 19.3,
+    "first": 2.9,
+    "update": 1,
     "updateKind": "one item of data replaced",
     "nodes": 104,
     "scale": {
@@ -11956,14 +11956,14 @@
      "points": [
       {
        "items": 100,
-       "first": 2.7,
-       "update": 0.9,
+       "first": 3.2,
+       "update": 0.8,
        "nodes": 104
       },
       {
        "items": 1000,
-       "first": 4.8,
-       "update": 2.1,
+       "first": 4.2,
+       "update": 1.7,
        "nodes": 104
       }
      ]
@@ -15918,12 +15918,12 @@
    }
   },
   "dumbbell-chart": {
-   "measuredAt": "2026-12-06",
-   "hash": "105e63579b57160d",
+   "measuredAt": "2026-12-07",
+   "hash": "5e980e4017d2c5f1",
    "bundle": {
     "own": {
-     "min": 9033,
-     "gzip": 4088
+     "min": 9204,
+     "gzip": 4142
     },
     "shared": [
      {
@@ -15962,6 +15962,11 @@
       "min": 3165
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
@@ -15970,11 +15975,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1691
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -16043,38 +16043,38 @@
      }
     ],
     "withoutLit": {
-     "min": 79784,
-     "gzip": 27164
+     "min": 80811,
+     "gzip": 27516
     },
     "withLit": {
-     "min": 96223,
-     "gzip": 32643
+     "min": 97250,
+     "gzip": 32970
     }
    },
    "render": {
     "tag": "tc-dumbbell-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 18.4,
-    "first": 1.1,
-    "update": 0.4,
+    "cold": 9.7,
+    "first": 0.8,
+    "update": 0.3,
     "updateKind": "one item of data replaced",
-    "nodes": 64,
+    "nodes": 80,
     "scale": {
      "property": "data",
      "demoItems": 7,
      "points": [
       {
        "items": 100,
-       "first": 3.2,
-       "update": 0.8,
-       "nodes": 225
+       "first": 2.6,
+       "update": 0.5,
+       "nodes": 347
       },
       {
        "items": 1000,
-       "first": 8.4,
-       "update": 3.4,
-       "nodes": 225
+       "first": 5.7,
+       "update": 2.4,
+       "nodes": 347
       }
      ]
     },
@@ -19388,12 +19388,12 @@
    }
   },
   "flow-map": {
-   "measuredAt": "2026-12-06",
-   "hash": "89cf25bffd312f5a",
+   "measuredAt": "2026-12-07",
+   "hash": "7b7f5ad8642f9c07",
    "bundle": {
     "own": {
-     "min": 13530,
-     "gzip": 5644
+     "min": 13743,
+     "gzip": 5707
     },
     "shared": [
      {
@@ -19437,6 +19437,11 @@
       "min": 2578
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/flow-map-css",
       "kind": "internal",
       "min": 2290
@@ -19450,11 +19455,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1691
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -19528,38 +19528,38 @@
      }
     ],
     "withoutLit": {
-     "min": 87295,
-     "gzip": 29317
+     "min": 88364,
+     "gzip": 29681
     },
     "withLit": {
-     "min": 103694,
-     "gzip": 34749
+     "min": 104763,
+     "gzip": 35099
     }
    },
    "render": {
     "tag": "tc-flow-map",
     "source": "demo",
     "runs": 7,
-    "cold": 19.1,
-    "first": 1.7,
-    "update": 0.6,
+    "cold": 16.8,
+    "first": 1,
+    "update": 0.5,
     "updateKind": "one item of data replaced",
-    "nodes": 75,
+    "nodes": 86,
     "scale": {
      "property": "data",
      "demoItems": 9,
      "points": [
       {
        "items": 100,
-       "first": 1.8,
-       "update": 0.4,
-       "nodes": 75
+       "first": 1,
+       "update": 0.3,
+       "nodes": 86
       },
       {
        "items": 1000,
-       "first": 2.2,
-       "update": 0.8,
-       "nodes": 75
+       "first": 1.3,
+       "update": 0.3,
+       "nodes": 86
       }
      ]
     },
@@ -19862,12 +19862,12 @@
    }
   },
   "funnel-chart": {
-   "measuredAt": "2026-12-06",
-   "hash": "0484d482cf08377d",
+   "measuredAt": "2026-12-07",
+   "hash": "0ec24bec04105988",
    "bundle": {
     "own": {
-     "min": 9297,
-     "gzip": 4137
+     "min": 9583,
+     "gzip": 4224
     },
     "shared": [
      {
@@ -19906,6 +19906,11 @@
       "min": 3165
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
@@ -19914,11 +19919,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1692
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -19987,38 +19987,38 @@
      }
     ],
     "withoutLit": {
-     "min": 79252,
-     "gzip": 26678
+     "min": 80394,
+     "gzip": 27091
     },
     "withLit": {
-     "min": 95712,
-     "gzip": 32147
+     "min": 96854,
+     "gzip": 32536
     }
    },
    "render": {
     "tag": "tc-funnel-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 18.7,
-    "first": 0.9,
-    "update": 0.4,
+    "cold": 10.9,
+    "first": 2.2,
+    "update": 0.6,
     "updateKind": "one item of data replaced",
-    "nodes": 46,
+    "nodes": 60,
     "scale": {
      "property": "data",
      "demoItems": 6,
      "points": [
       {
        "items": 100,
-       "first": 1.7,
-       "update": 0.4,
-       "nodes": 210
+       "first": 4.3,
+       "update": 1,
+       "nodes": 332
       },
       {
        "items": 1000,
-       "first": 5.3,
-       "update": 2.3,
-       "nodes": 210
+       "first": 11.1,
+       "update": 5,
+       "nodes": 332
       }
      ]
     },
@@ -20361,8 +20361,8 @@
    }
   },
   "generated-ui": {
-   "measuredAt": "2026-12-06",
-   "hash": "0b944dc99f6c73ed",
+   "measuredAt": "2026-12-07",
+   "hash": "b3ee6749414277cf",
    "bundle": {
     "own": {
      "min": 32937,
@@ -20382,7 +20382,7 @@
      {
       "name": "internal/chart/xy",
       "kind": "internal",
-      "min": 26333
+      "min": 26217
      },
      {
       "name": "internal/approval-parts",
@@ -20480,6 +20480,11 @@
       "min": 10666
      },
      {
+      "name": "internal/chart/calendar-month",
+      "kind": "internal",
+      "min": 10267
+     },
+     {
       "name": "internal/progress-css",
       "kind": "internal",
       "min": 10247
@@ -20488,11 +20493,6 @@
       "name": "internal/trace-flame",
       "kind": "internal",
       "min": 10186
-     },
-     {
-      "name": "internal/chart/calendar-month",
-      "kind": "internal",
-      "min": 9801
      },
      {
       "name": "internal/text-details/coordinate",
@@ -20580,14 +20580,14 @@
       "min": 6983
      },
      {
+      "name": "internal/chart/pie",
+      "kind": "internal",
+      "min": 6722
+     },
+     {
       "name": "internal/text-details/shared",
       "kind": "internal",
       "min": 6691
-     },
-     {
-      "name": "internal/chart/pie",
-      "kind": "internal",
-      "min": 6592
      },
      {
       "name": "internal/markdown-parse",
@@ -20685,6 +20685,11 @@
       "min": 3313
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 3305
+     },
+     {
       "name": "internal/chart/geometry",
       "kind": "internal",
       "min": 3303
@@ -20778,11 +20783,6 @@
       "name": "internal/chart/hierarchy",
       "kind": "internal",
       "min": 2163
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 2131
      },
      {
       "name": "internal/chat-clock",
@@ -21602,7 +21602,7 @@
      {
       "name": "breakdown-chart",
       "kind": "element",
-      "min": 24455
+      "min": 24459
      },
      {
       "name": "run-estimate",
@@ -22185,6 +22185,11 @@
       "min": 17263
      },
      {
+      "name": "candlestick-chart",
+      "kind": "element",
+      "min": 17131
+     },
+     {
       "name": "run-receipt",
       "kind": "element",
       "min": 17100
@@ -22218,11 +22223,6 @@
       "name": "agent-summary",
       "kind": "element",
       "min": 16535
-     },
-     {
-      "name": "candlestick-chart",
-      "kind": "element",
-      "min": 16429
      },
      {
       "name": "diff-viewer",
@@ -22370,14 +22370,14 @@
       "min": 14883
      },
      {
+      "name": "calendar-heatmap",
+      "kind": "element",
+      "min": 14868
+     },
+     {
       "name": "sparkline",
       "kind": "element",
       "min": 14843
-     },
-     {
-      "name": "calendar-heatmap",
-      "kind": "element",
-      "min": 14786
      },
      {
       "name": "schedule-card",
@@ -22480,6 +22480,11 @@
       "min": 13720
      },
      {
+      "name": "network-graph",
+      "kind": "element",
+      "min": 13666
+     },
+     {
       "name": "side-nav",
       "kind": "element",
       "min": 13661
@@ -22513,11 +22518,6 @@
       "name": "away-summary",
       "kind": "element",
       "min": 13470
-     },
-     {
-      "name": "network-graph",
-      "kind": "element",
-      "min": 13428
      },
      {
       "name": "rate-limit-status",
@@ -22665,6 +22665,11 @@
       "min": 11439
      },
      {
+      "name": "flow-map",
+      "kind": "element",
+      "min": 11313
+     },
+     {
       "name": "sensitivity-label-picker",
       "kind": "element",
       "min": 11215
@@ -22675,14 +22680,14 @@
       "min": 11209
      },
      {
-      "name": "flow-map",
-      "kind": "element",
-      "min": 11100
-     },
-     {
       "name": "radial-bar-chart",
       "kind": "element",
-      "min": 10827
+      "min": 11063
+     },
+     {
+      "name": "box-plot",
+      "kind": "element",
+      "min": 10675
      },
      {
       "name": "citation-badge",
@@ -22720,14 +22725,14 @@
       "min": 10244
      },
      {
-      "name": "box-plot",
-      "kind": "element",
-      "min": 10209
-     },
-     {
       "name": "choropleth-map",
       "kind": "element",
       "min": 10206
+     },
+     {
+      "name": "venn-diagram",
+      "kind": "element",
+      "min": 10072
      },
      {
       "name": "ghost-completion",
@@ -22743,11 +22748,6 @@
       "name": "check-status",
       "kind": "element",
       "min": 9980
-     },
-     {
-      "name": "venn-diagram",
-      "kind": "element",
-      "min": 9873
      },
      {
       "name": "uncertainty-mix",
@@ -22790,14 +22790,14 @@
       "min": 8905
      },
      {
+      "name": "hexbin-chart",
+      "kind": "element",
+      "min": 8767
+     },
+     {
       "name": "icon-rail",
       "kind": "element",
       "min": 8715
-     },
-     {
-      "name": "hexbin-chart",
-      "kind": "element",
-      "min": 8561
      },
      {
       "name": "accessibility-principles",
@@ -22820,9 +22820,19 @@
       "min": 8362
      },
      {
+      "name": "histogram",
+      "kind": "element",
+      "min": 8306
+     },
+     {
       "name": "chat-minimap",
       "kind": "element",
       "min": 8265
+     },
+     {
+      "name": "parallel-chart",
+      "kind": "element",
+      "min": 8194
      },
      {
       "name": "enrichment-orbit",
@@ -22835,16 +22845,6 @@
       "min": 8172
      },
      {
-      "name": "histogram",
-      "kind": "element",
-      "min": 8048
-     },
-     {
-      "name": "parallel-chart",
-      "kind": "element",
-      "min": 8043
-     },
-     {
       "name": "reaction-bar",
       "kind": "element",
       "min": 7874
@@ -22855,19 +22855,19 @@
       "min": 7819
      },
      {
+      "name": "segmented-bar",
+      "kind": "element",
+      "min": 7781
+     },
+     {
       "name": "empty-calendar",
       "kind": "element",
       "min": 7719
      },
      {
-      "name": "segmented-bar",
-      "kind": "element",
-      "min": 7652
-     },
-     {
       "name": "waffle-chart",
       "kind": "element",
-      "min": 7517
+      "min": 7679
      },
      {
       "name": "tab-overload",
@@ -22890,19 +22890,29 @@
       "min": 7323
      },
      {
-      "name": "sunburst-chart",
-      "kind": "element",
-      "min": 7007
-     },
-     {
       "name": "funnel-chart",
       "kind": "element",
-      "min": 6986
+      "min": 7277
+     },
+     {
+      "name": "sunburst-chart",
+      "kind": "element",
+      "min": 7147
+     },
+     {
+      "name": "bullet-chart",
+      "kind": "element",
+      "min": 7141
      },
      {
       "name": "waterfall-chart",
       "kind": "element",
-      "min": 6958
+      "min": 7101
+     },
+     {
+      "name": "sankey-chart",
+      "kind": "element",
+      "min": 7079
      },
      {
       "name": "confetti",
@@ -22915,9 +22925,14 @@
       "min": 6856
      },
      {
-      "name": "sankey-chart",
+      "name": "dumbbell-chart",
       "kind": "element",
-      "min": 6776
+      "min": 6850
+     },
+     {
+      "name": "rose-chart",
+      "kind": "element",
+      "min": 6814
      },
      {
       "name": "sliding-indicator",
@@ -22925,19 +22940,14 @@
       "min": 6680
      },
      {
-      "name": "dumbbell-chart",
+      "name": "slope-chart",
       "kind": "element",
-      "min": 6679
+      "min": 6652
      },
      {
-      "name": "bullet-chart",
+      "name": "chord-chart",
       "kind": "element",
-      "min": 6669
-     },
-     {
-      "name": "rose-chart",
-      "kind": "element",
-      "min": 6661
+      "min": 6523
      },
      {
       "name": "soup-cans",
@@ -22945,14 +22955,9 @@
       "min": 6479
      },
      {
-      "name": "slope-chart",
-      "kind": "element",
-      "min": 6454
-     },
-     {
       "name": "ridgeline-chart",
       "kind": "element",
-      "min": 6351
+      "min": 6453
      },
      {
       "name": "session-panel",
@@ -22960,14 +22965,14 @@
       "min": 6347
      },
      {
+      "name": "pareto-chart",
+      "kind": "element",
+      "min": 6284
+     },
+     {
       "name": "slider-field",
       "kind": "element",
       "min": 6279
-     },
-     {
-      "name": "chord-chart",
-      "kind": "element",
-      "min": 6249
      },
      {
       "name": "bump-chart",
@@ -22978,11 +22983,6 @@
       "name": "stack-spread",
       "kind": "element",
       "min": 6117
-     },
-     {
-      "name": "pareto-chart",
-      "kind": "element",
-      "min": 6109
      },
      {
       "name": "meter-row",
@@ -23010,6 +23010,11 @@
       "min": 5702
      },
      {
+      "name": "treemap",
+      "kind": "element",
+      "min": 5621
+     },
+     {
       "name": "page-slide",
       "kind": "element",
       "min": 5570
@@ -23018,11 +23023,6 @@
       "name": "panel-card",
       "kind": "element",
       "min": 5538
-     },
-     {
-      "name": "treemap",
-      "kind": "element",
-      "min": 5481
      },
      {
       "name": "evidence-gallery",
@@ -23422,7 +23422,7 @@
      {
       "name": "src/generative/schemas/tc-flow-builder.json",
       "kind": "other",
-      "min": 5586
+      "min": 5590
      },
      {
       "name": "src/generative/schemas/tc-case-review.json",
@@ -23532,7 +23532,7 @@
      {
       "name": "src/generative/schemas/tc-step-inspector.json",
       "kind": "other",
-      "min": 4631
+      "min": 4635
      },
      {
       "name": "src/generative/schemas/tc-handoff-brief.json",
@@ -23577,7 +23577,7 @@
      {
       "name": "src/generative/schemas/tc-step-picker.json",
       "kind": "other",
-      "min": 4456
+      "min": 4460
      },
      {
       "name": "src/generative/schemas/tc-data-region.json",
@@ -23620,6 +23620,11 @@
       "min": 4238
      },
      {
+      "name": "src/generative/schemas/tc-workflow-canvas.json",
+      "kind": "other",
+      "min": 4234
+     },
+     {
       "name": "src/generative/schemas/tc-conversation-annotation.json",
       "kind": "other",
       "min": 4233
@@ -23628,11 +23633,6 @@
       "name": "src/generative/schemas/tc-thinking-state.json",
       "kind": "other",
       "min": 4232
-     },
-     {
-      "name": "src/generative/schemas/tc-workflow-canvas.json",
-      "kind": "other",
-      "min": 4230
      },
      {
       "name": "src/generative/schemas/tc-request-log.json",
@@ -25371,21 +25371,21 @@
      }
     ],
     "withoutLit": {
-     "min": 10940418,
-     "gzip": 2883469
+     "min": 10947604,
+     "gzip": 2885158
     },
     "withLit": {
-     "min": 10856519,
-     "gzip": 2852556
+     "min": 10863797,
+     "gzip": 2854240
     }
    },
    "render": {
     "tag": "tc-generated-ui",
     "source": "demo",
     "runs": 7,
-    "cold": 6.8,
-    "first": 1.4,
-    "update": 0.2,
+    "cold": 7.4,
+    "first": 0.5,
+    "update": 0.1,
     "updateKind": "re-render with the same data",
     "nodes": 9,
     "scale": null,
@@ -27040,12 +27040,12 @@
    }
   },
   "hexbin-chart": {
-   "measuredAt": "2026-12-06",
-   "hash": "8d0aa68413687c10",
+   "measuredAt": "2026-12-07",
+   "hash": "1040a9029762e162",
    "bundle": {
     "own": {
-     "min": 10808,
-     "gzip": 4961
+     "min": 11007,
+     "gzip": 5009
     },
     "shared": [
      {
@@ -27084,6 +27084,11 @@
       "min": 3162
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
@@ -27092,11 +27097,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1692
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -27165,21 +27165,21 @@
      }
     ],
     "withoutLit": {
-     "min": 81621,
-     "gzip": 27963
+     "min": 82677,
+     "gzip": 28310
     },
     "withLit": {
-     "min": 98068,
-     "gzip": 33503
+     "min": 99124,
+     "gzip": 33826
     }
    },
    "render": {
     "tag": "tc-hexbin-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 17.3,
-    "first": 3.2,
-    "update": 2.5,
+    "cold": 18.7,
+    "first": 4.7,
+    "update": 3.8,
     "updateKind": "one item of data replaced",
     "nodes": 188,
     "scale": {
@@ -27188,14 +27188,14 @@
      "points": [
       {
        "items": 100,
-       "first": 1.3,
-       "update": 0.2,
+       "first": 1,
+       "update": 0.3,
        "nodes": 116
       },
       {
        "items": 1000,
-       "first": 1.4,
-       "update": 0.4,
+       "first": 1.2,
+       "update": 0.5,
        "nodes": 155
       }
      ]
@@ -27227,12 +27227,12 @@
    }
   },
   "histogram": {
-   "measuredAt": "2026-12-06",
-   "hash": "24c2aae4a77d5eff",
+   "measuredAt": "2026-12-07",
+   "hash": "28cc762955e3ea54",
    "bundle": {
     "own": {
-     "min": 10508,
-     "gzip": 4813
+     "min": 10758,
+     "gzip": 4863
     },
     "shared": [
      {
@@ -27271,6 +27271,11 @@
       "min": 3167
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
@@ -27284,11 +27289,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1692
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -27367,38 +27367,38 @@
      }
     ],
     "withoutLit": {
-     "min": 84810,
-     "gzip": 29438
+     "min": 85916,
+     "gzip": 29787
     },
     "withLit": {
-     "min": 101273,
-     "gzip": 35006
+     "min": 102379,
+     "gzip": 35344
     }
    },
    "render": {
     "tag": "tc-histogram",
     "source": "demo",
     "runs": 7,
-    "cold": 11.2,
-    "first": 1.4,
-    "update": 0.7,
+    "cold": 19.8,
+    "first": 2.2,
+    "update": 1.2,
     "updateKind": "one item of data replaced",
-    "nodes": 92,
+    "nodes": 112,
     "scale": {
      "property": "data",
      "demoItems": 300,
      "points": [
       {
        "items": 100,
-       "first": 1.3,
-       "update": 0.2,
-       "nodes": 86
+       "first": 1.2,
+       "update": 0.3,
+       "nodes": 104
       },
       {
        "items": 1000,
-       "first": 2,
-       "update": 1,
-       "nodes": 146
+       "first": 2.6,
+       "update": 1.4,
+       "nodes": 184
       }
      ]
     },
@@ -27429,8 +27429,8 @@
    }
   },
   "horizon-chart": {
-   "measuredAt": "2026-12-06",
-   "hash": "6badcbbdc42ff5b0",
+   "measuredAt": "2026-12-07",
+   "hash": "7f57f88d8426c112",
    "bundle": {
     "own": {
      "min": 15665,
@@ -27473,6 +27473,11 @@
       "min": 3165
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/format",
       "kind": "internal",
       "min": 2315
@@ -27496,11 +27501,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1693
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -27574,21 +27574,21 @@
      }
     ],
     "withoutLit": {
-     "min": 90943,
-     "gzip": 31205
+     "min": 91799,
+     "gzip": 31522
     },
     "withLit": {
-     "min": 107695,
-     "gzip": 36790
+     "min": 108551,
+     "gzip": 37091
     }
    },
    "render": {
     "tag": "tc-horizon-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 11.8,
-    "first": 21.3,
-    "update": 7.7,
+    "cold": 12.4,
+    "first": 21.7,
+    "update": 7.6,
     "updateKind": "one item of data replaced",
     "nodes": 4596,
     "scale": {
@@ -27597,21 +27597,21 @@
      "points": [
       {
        "items": 100,
-       "first": 2.2,
+       "first": 2.1,
        "update": 0.5,
        "nodes": 531
       },
       {
        "items": 1000,
-       "first": 5.8,
-       "update": 1.9,
+       "first": 6.2,
+       "update": 2,
        "nodes": 1572
       }
      ]
     },
     "idle": {
      "visible": {
-      "frames": 59,
+      "frames": 60,
       "timers": 0
      },
      "away": {
@@ -29832,8 +29832,8 @@
    }
   },
   "line-chart": {
-   "measuredAt": "2026-12-06",
-   "hash": "66c3cdd8f1be01a6",
+   "measuredAt": "2026-12-07",
+   "hash": "07e36ded29072e20",
    "bundle": {
     "own": {
      "min": 4401,
@@ -29853,7 +29853,7 @@
      {
       "name": "internal/chart/xy",
       "kind": "internal",
-      "min": 25602
+      "min": 25486
      },
      {
       "name": "internal/popover",
@@ -29891,6 +29891,11 @@
       "min": 3181
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2783
+     },
+     {
       "name": "internal/chart/series",
       "kind": "internal",
       "min": 2538
@@ -29919,11 +29924,6 @@
       "name": "internal/chart/text",
       "kind": "internal",
       "min": 1616
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -30002,21 +30002,21 @@
      }
     ],
     "withoutLit": {
-     "min": 125176,
-     "gzip": 43308
+     "min": 126232,
+     "gzip": 43639
     },
     "withLit": {
-     "min": 141363,
-     "gzip": 48748
+     "min": 142419,
+     "gzip": 49082
     }
    },
    "render": {
     "tag": "tc-line-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 20.6,
-    "first": 2,
-    "update": 0.8,
+    "cold": 15.5,
+    "first": 2.5,
+    "update": 1,
     "updateKind": "one item of data replaced",
     "nodes": 59,
     "scale": {
@@ -30025,14 +30025,14 @@
      "points": [
       {
        "items": 100,
-       "first": 2.3,
-       "update": 0.6,
+       "first": 1,
+       "update": 0.2,
        "nodes": 59
       },
       {
        "items": 1000,
-       "first": 4.5,
-       "update": 1.6,
+       "first": 1.3,
+       "update": 0.6,
        "nodes": 59
       }
      ]
@@ -30973,8 +30973,8 @@
    }
   },
   "marimekko-chart": {
-   "measuredAt": "2026-12-06",
-   "hash": "c8afc76a299ade18",
+   "measuredAt": "2026-12-07",
+   "hash": "3a3ba828381e2acd",
    "bundle": {
     "own": {
      "min": 7179,
@@ -31017,6 +31017,11 @@
       "min": 3162
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
@@ -31025,11 +31030,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1691
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -31103,21 +31103,21 @@
      }
     ],
     "withoutLit": {
-     "min": 78254,
-     "gzip": 26680
+     "min": 79110,
+     "gzip": 26990
     },
     "withLit": {
-     "min": 94695,
-     "gzip": 32125
+     "min": 95551,
+     "gzip": 32420
     }
    },
    "render": {
     "tag": "tc-marimekko-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 10.3,
-    "first": 0.9,
-    "update": 0.3,
+    "cold": 20.3,
+    "first": 1.9,
+    "update": 0.6,
     "updateKind": "one item of data replaced",
     "nodes": 74,
     "scale": {
@@ -31126,14 +31126,14 @@
      "points": [
       {
        "items": 100,
-       "first": 0.9,
-       "update": 0.2,
+       "first": 2,
+       "update": 0.4,
        "nodes": 74
       },
       {
        "items": 1000,
-       "first": 1,
-       "update": 0.3,
+       "first": 2.5,
+       "update": 0.8,
        "nodes": 74
       }
      ]
@@ -33183,12 +33183,12 @@
    }
   },
   "network-graph": {
-   "measuredAt": "2026-12-06",
-   "hash": "257d6824a0a1a800",
+   "measuredAt": "2026-12-07",
+   "hash": "c5070eaff9273e0f",
    "bundle": {
     "own": {
-     "min": 15686,
-     "gzip": 6847
+     "min": 15914,
+     "gzip": 6909
     },
     "shared": [
      {
@@ -33232,6 +33232,11 @@
       "min": 3164
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
@@ -33240,11 +33245,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1703
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -33318,38 +33318,38 @@
      }
     ],
     "withoutLit": {
-     "min": 89853,
-     "gzip": 31186
+     "min": 90939,
+     "gzip": 31566
     },
     "withLit": {
-     "min": 106262,
-     "gzip": 36637
+     "min": 107348,
+     "gzip": 37010
     }
    },
    "render": {
     "tag": "tc-network-graph",
     "source": "demo",
     "runs": 7,
-    "cold": 9,
-    "first": 6.9,
-    "update": 4.1,
+    "cold": 12.1,
+    "first": 7.3,
+    "update": 4.3,
     "updateKind": "one item of links replaced",
-    "nodes": 206,
+    "nodes": 247,
     "scale": {
      "property": "links",
      "demoItems": 88,
      "points": [
       {
        "items": 100,
-       "first": 7.1,
+       "first": 7.5,
        "update": 3.3,
-       "nodes": 206
+       "nodes": 247
       },
       {
        "items": 1000,
-       "first": 7.1,
-       "update": 3.5,
-       "nodes": 206
+       "first": 7,
+       "update": 3.4,
+       "nodes": 247
       }
      ]
     },
@@ -35128,12 +35128,12 @@
    }
   },
   "parallel-chart": {
-   "measuredAt": "2026-12-06",
-   "hash": "5eb2f94919331a57",
+   "measuredAt": "2026-12-07",
+   "hash": "36e9e28748352e4f",
    "bundle": {
     "own": {
-     "min": 10518,
-     "gzip": 4739
+     "min": 10657,
+     "gzip": 4770
     },
     "shared": [
      {
@@ -35172,6 +35172,11 @@
       "min": 3162
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
@@ -35180,11 +35185,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1691
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -35268,38 +35268,38 @@
      }
     ],
     "withoutLit": {
-     "min": 81649,
-     "gzip": 27826
+     "min": 82644,
+     "gzip": 28157
     },
     "withLit": {
-     "min": 98080,
-     "gzip": 33272
+     "min": 99075,
+     "gzip": 33580
     }
    },
    "render": {
     "tag": "tc-parallel-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 10,
-    "first": 0.8,
-    "update": 0.3,
+    "cold": 19.5,
+    "first": 1.1,
+    "update": 0.5,
     "updateKind": "one item of data replaced",
-    "nodes": 61,
+    "nodes": 94,
     "scale": {
      "property": "data",
      "demoItems": 10,
      "points": [
       {
        "items": 100,
-       "first": 2,
-       "update": 0.4,
-       "nodes": 213
+       "first": 2.8,
+       "update": 0.8,
+       "nodes": 396
       },
       {
        "items": 1000,
-       "first": 3.5,
-       "update": 1.7,
-       "nodes": 213
+       "first": 5.9,
+       "update": 3.4,
+       "nodes": 396
       }
      ]
     },
@@ -35330,12 +35330,12 @@
    }
   },
   "pareto-chart": {
-   "measuredAt": "2026-12-06",
-   "hash": "a417458a9ea45de9",
+   "measuredAt": "2026-12-07",
+   "hash": "9d72707d351b80fa",
    "bundle": {
     "own": {
-     "min": 8475,
-     "gzip": 4109
+     "min": 8650,
+     "gzip": 4156
     },
     "shared": [
      {
@@ -35374,6 +35374,11 @@
       "min": 3162
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
@@ -35387,11 +35392,6 @@
       "name": "internal/chart/geometry",
       "kind": "internal",
       "min": 1639
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -35460,38 +35460,38 @@
      }
     ],
     "withoutLit": {
-     "min": 81040,
-     "gzip": 28021
+     "min": 82071,
+     "gzip": 28377
     },
     "withLit": {
-     "min": 97489,
-     "gzip": 33529
+     "min": 98520,
+     "gzip": 33866
     }
    },
    "render": {
     "tag": "tc-pareto-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 9,
-    "first": 0.8,
-    "update": 0.3,
+    "cold": 17.4,
+    "first": 2.1,
+    "update": 0.7,
     "updateKind": "one item of data replaced",
-    "nodes": 60,
+    "nodes": 78,
     "scale": {
      "property": "data",
      "demoItems": 7,
      "points": [
       {
        "items": 100,
-       "first": 1.9,
-       "update": 0.4,
-       "nodes": 221
+       "first": 6.3,
+       "update": 1.5,
+       "nodes": 345
       },
       {
        "items": 1000,
-       "first": 4,
-       "update": 2,
-       "nodes": 221
+       "first": 11.5,
+       "update": 5.7,
+       "nodes": 345
       }
      ]
     },
@@ -35847,8 +35847,8 @@
    }
   },
   "pie-chart": {
-   "measuredAt": "2026-12-06",
-   "hash": "c4d42f4e1cca77fc",
+   "measuredAt": "2026-12-07",
+   "hash": "f85d2cc9f08bca16",
    "bundle": {
     "own": {
      "min": 3760,
@@ -35873,7 +35873,7 @@
      {
       "name": "internal/chart/pie",
       "kind": "internal",
-      "min": 6427
+      "min": 6557
      },
      {
       "name": "internal/chart/motion",
@@ -35896,6 +35896,11 @@
       "min": 3162
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
@@ -35909,11 +35914,6 @@
       "name": "internal/chart/text",
       "kind": "internal",
       "min": 1619
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -35977,44 +35977,44 @@
      }
     ],
     "withoutLit": {
-     "min": 81446,
-     "gzip": 27624
+     "min": 82432,
+     "gzip": 27995
     },
     "withLit": {
-     "min": 97832,
-     "gzip": 33085
+     "min": 98818,
+     "gzip": 33438
     }
    },
    "render": {
     "tag": "tc-pie-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 9.2,
-    "first": 0.8,
-    "update": 0.3,
+    "cold": 18.8,
+    "first": 2.4,
+    "update": 0.7,
     "updateKind": "one item of data replaced",
-    "nodes": 51,
+    "nodes": 58,
     "scale": {
      "property": "data",
      "demoItems": 5,
      "points": [
       {
        "items": 100,
-       "first": 1.8,
-       "update": 0.5,
-       "nodes": 218
+       "first": 7.8,
+       "update": 1.5,
+       "nodes": 280
       },
       {
        "items": 1000,
-       "first": 3.7,
-       "update": 1.9,
-       "nodes": 218
+       "first": 10.1,
+       "update": 5.4,
+       "nodes": 280
       }
      ]
     },
     "idle": {
      "visible": {
-      "frames": 52,
+      "frames": 53,
       "timers": 0
      },
      "away": {
@@ -38839,12 +38839,12 @@
    }
   },
   "radial-bar-chart": {
-   "measuredAt": "2026-12-06",
-   "hash": "08f97309afd662bc",
+   "measuredAt": "2026-12-07",
+   "hash": "3c572d5e9b885796",
    "bundle": {
     "own": {
-     "min": 13179,
-     "gzip": 5383
+     "min": 13415,
+     "gzip": 5445
     },
     "shared": [
      {
@@ -38883,6 +38883,11 @@
       "min": 3164
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
@@ -38891,11 +38896,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1691
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -38964,21 +38964,21 @@
      }
     ],
     "withoutLit": {
-     "min": 82924,
-     "gzip": 27499
+     "min": 84016,
+     "gzip": 27866
     },
     "withLit": {
-     "min": 99350,
-     "gzip": 32949
+     "min": 100442,
+     "gzip": 33308
     }
    },
    "render": {
     "tag": "tc-radial-bar-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 8.6,
-    "first": 0.6,
-    "update": 0.2,
+    "cold": 9.2,
+    "first": 1.5,
+    "update": 0.3,
     "updateKind": "one item of data replaced",
     "nodes": 45,
     "scale": {
@@ -38987,14 +38987,14 @@
      "points": [
       {
        "items": 100,
-       "first": 1.9,
-       "update": 0.4,
+       "first": 5.6,
+       "update": 1.1,
        "nodes": 212
       },
       {
        "items": 1000,
-       "first": 3.7,
-       "update": 1.4,
+       "first": 7.6,
+       "update": 2.1,
        "nodes": 212
       }
      ]
@@ -41354,12 +41354,12 @@
    }
   },
   "ridgeline-chart": {
-   "measuredAt": "2026-12-06",
-   "hash": "09accffb675c1277",
+   "measuredAt": "2026-12-07",
+   "hash": "1cae8c1465b48173",
    "bundle": {
     "own": {
-     "min": 8815,
-     "gzip": 4174
+     "min": 8914,
+     "gzip": 4205
     },
     "shared": [
      {
@@ -41398,6 +41398,11 @@
       "min": 3167
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
@@ -41406,11 +41411,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1691
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -41489,38 +41489,38 @@
      }
     ],
     "withoutLit": {
-     "min": 80601,
-     "gzip": 27759
+     "min": 81557,
+     "gzip": 28099
     },
     "withLit": {
-     "min": 97072,
-     "gzip": 33284
+     "min": 98028,
+     "gzip": 33618
     }
    },
    "render": {
     "tag": "tc-ridgeline-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 8.9,
-    "first": 1,
-    "update": 0.6,
+    "cold": 15.5,
+    "first": 2.4,
+    "update": 1.2,
     "updateKind": "one item of data replaced",
-    "nodes": 47,
+    "nodes": 54,
     "scale": {
      "property": "data",
      "demoItems": 360,
      "points": [
       {
        "items": 100,
-       "first": 0.7,
-       "update": 0.1,
-       "nodes": 35
+       "first": 1.4,
+       "update": 0.3,
+       "nodes": 38
       },
       {
        "items": 1000,
-       "first": 1.5,
-       "update": 0.7,
-       "nodes": 47
+       "first": 2.6,
+       "update": 1.4,
+       "nodes": 54
       }
      ]
     },
@@ -41831,12 +41831,12 @@
    }
   },
   "rose-chart": {
-   "measuredAt": "2026-12-06",
-   "hash": "7588a958085a16d0",
+   "measuredAt": "2026-12-07",
+   "hash": "1c45662ba6739490",
    "bundle": {
     "own": {
-     "min": 9069,
-     "gzip": 4398
+     "min": 9211,
+     "gzip": 4444
     },
     "shared": [
      {
@@ -41875,6 +41875,11 @@
       "min": 3164
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
@@ -41883,11 +41888,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1692
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -41961,21 +41961,21 @@
      }
     ],
     "withoutLit": {
-     "min": 80170,
-     "gzip": 27528
+     "min": 81170,
+     "gzip": 27901
     },
     "withLit": {
-     "min": 96616,
-     "gzip": 33042
+     "min": 97618,
+     "gzip": 33399
     }
    },
    "render": {
     "tag": "tc-rose-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 10.2,
-    "first": 0.8,
-    "update": 0.2,
+    "cold": 19.5,
+    "first": 2.3,
+    "update": 0.6,
     "updateKind": "one item of data replaced",
     "nodes": 73,
     "scale": {
@@ -41984,14 +41984,14 @@
      "points": [
       {
        "items": 100,
-       "first": 1,
-       "update": 0.1,
+       "first": 2.3,
+       "update": 0.4,
        "nodes": 73
       },
       {
        "items": 1000,
-       "first": 1,
-       "update": 0.2,
+       "first": 2.9,
+       "update": 0.8,
        "nodes": 73
       }
      ]
@@ -42880,12 +42880,12 @@
    }
   },
   "sankey-chart": {
-   "measuredAt": "2026-12-06",
-   "hash": "4a44c7098ef07063",
+   "measuredAt": "2026-12-07",
+   "hash": "b22396fc64989d67",
    "bundle": {
     "own": {
-     "min": 9232,
-     "gzip": 4196
+     "min": 9535,
+     "gzip": 4262
     },
     "shared": [
      {
@@ -42929,6 +42929,11 @@
       "min": 3044
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
@@ -42937,11 +42942,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1693
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -43015,38 +43015,38 @@
      }
     ],
     "withoutLit": {
-     "min": 82181,
-     "gzip": 27959
+     "min": 83340,
+     "gzip": 28345
     },
     "withLit": {
-     "min": 98645,
-     "gzip": 33413
+     "min": 99806,
+     "gzip": 33794
     }
    },
    "render": {
     "tag": "tc-sankey-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 8.9,
-    "first": 1,
-    "update": 0.4,
+    "cold": 15.7,
+    "first": 1.6,
+    "update": 0.5,
     "updateKind": "one item of data replaced",
-    "nodes": 118,
+    "nodes": 147,
     "scale": {
      "property": "data",
      "demoItems": 18,
      "points": [
       {
        "items": 100,
-       "first": 1.9,
-       "update": 0.4,
-       "nodes": 219
+       "first": 3.7,
+       "update": 1,
+       "nodes": 281
       },
       {
        "items": 1000,
-       "first": 3.2,
+       "first": 6.1,
        "update": 2.8,
-       "nodes": 219
+       "nodes": 281
       }
      ]
     },
@@ -44246,12 +44246,12 @@
    }
   },
   "segmented-bar": {
-   "measuredAt": "2026-12-06",
-   "hash": "5a3ef503d238e897",
+   "measuredAt": "2026-12-07",
+   "hash": "8cf0cf3789d1f148",
    "bundle": {
     "own": {
-     "min": 10006,
-     "gzip": 4481
+     "min": 10135,
+     "gzip": 4513
     },
     "shared": [
      {
@@ -44290,6 +44290,11 @@
       "min": 3173
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
@@ -44298,11 +44303,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1691
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -44381,38 +44381,38 @@
      }
     ],
     "withoutLit": {
-     "min": 80574,
-     "gzip": 26997
+     "min": 81559,
+     "gzip": 27357
     },
     "withLit": {
-     "min": 97011,
-     "gzip": 32417
+     "min": 97996,
+     "gzip": 32768
     }
    },
    "render": {
     "tag": "tc-segmented-bar",
     "source": "demo",
     "runs": 7,
-    "cold": 9,
-    "first": 0.7,
-    "update": 0.3,
+    "cold": 20.3,
+    "first": 1.4,
+    "update": 0.4,
     "updateKind": "one item of data replaced",
-    "nodes": 52,
+    "nodes": 59,
     "scale": {
      "property": "data",
      "demoItems": 5,
      "points": [
       {
        "items": 100,
-       "first": 2,
-       "update": 0.5,
-       "nodes": 219
+       "first": 6,
+       "update": 1.4,
+       "nodes": 281
       },
       {
        "items": 1000,
-       "first": 4,
-       "update": 1.5,
-       "nodes": 219
+       "first": 9.6,
+       "update": 3.6,
+       "nodes": 281
       }
      ]
     },
@@ -46473,12 +46473,12 @@
    }
   },
   "slope-chart": {
-   "measuredAt": "2026-12-06",
-   "hash": "f2a6d7461f412308",
+   "measuredAt": "2026-12-07",
+   "hash": "d2d3625919e1dbe6",
    "bundle": {
     "own": {
-     "min": 8831,
-     "gzip": 4044
+     "min": 9029,
+     "gzip": 4101
     },
     "shared": [
      {
@@ -46517,6 +46517,11 @@
       "min": 3164
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
@@ -46530,11 +46535,6 @@
       "name": "internal/chart/text",
       "kind": "internal",
       "min": 1681
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -46598,38 +46598,38 @@
      }
     ],
     "withoutLit": {
-     "min": 79844,
-     "gzip": 27264
+     "min": 80898,
+     "gzip": 27618
     },
     "withLit": {
-     "min": 96296,
-     "gzip": 32751
+     "min": 97350,
+     "gzip": 33107
     }
    },
    "render": {
     "tag": "tc-slope-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 11.7,
-    "first": 0.6,
-    "update": 0.2,
+    "cold": 10.5,
+    "first": 1.3,
+    "update": 0.5,
     "updateKind": "one item of data replaced",
-    "nodes": 46,
+    "nodes": 58,
     "scale": {
      "property": "data",
      "demoItems": 5,
      "points": [
       {
        "items": 100,
-       "first": 2.2,
-       "update": 0.5,
-       "nodes": 213
+       "first": 5.5,
+       "update": 1.3,
+       "nodes": 335
       },
       {
        "items": 1000,
-       "first": 5.2,
-       "update": 2.6,
-       "nodes": 213
+       "first": 10.9,
+       "update": 5,
+       "nodes": 335
       }
      ]
     },
@@ -46660,8 +46660,8 @@
    }
   },
   "small-multiples": {
-   "measuredAt": "2026-12-06",
-   "hash": "9d89f4475ccef17f",
+   "measuredAt": "2026-12-07",
+   "hash": "f666ce55bdfb21ca",
    "bundle": {
     "own": {
      "min": 14531,
@@ -46681,7 +46681,7 @@
      {
       "name": "internal/chart/xy",
       "kind": "internal",
-      "min": 26014
+      "min": 25898
      },
      {
       "name": "internal/chart/spec",
@@ -46691,7 +46691,7 @@
      {
       "name": "internal/chart/calendar-month",
       "kind": "internal",
-      "min": 9766
+      "min": 10231
      },
      {
       "name": "internal/popover",
@@ -46706,7 +46706,7 @@
      {
       "name": "internal/chart/annotations",
       "kind": "internal",
-      "min": 8106
+      "min": 8108
      },
      {
       "name": "internal/heatmap-layouts",
@@ -46716,7 +46716,7 @@
      {
       "name": "internal/chart/pie",
       "kind": "internal",
-      "min": 6486
+      "min": 6616
      },
      {
       "name": "internal/chart/motion",
@@ -46774,6 +46774,11 @@
       "min": 3301
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 3300
+     },
+     {
       "name": "internal/chart/scale",
       "kind": "internal",
       "min": 3298
@@ -46817,11 +46822,6 @@
       "name": "internal/chart/hierarchy",
       "kind": "internal",
       "min": 2154
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 2128
      },
      {
       "name": "internal/chart/axis",
@@ -46966,7 +46966,7 @@
      {
       "name": "candlestick-chart",
       "kind": "element",
-      "min": 16115
+      "min": 16815
      },
      {
       "name": "sparkline",
@@ -46976,7 +46976,7 @@
      {
       "name": "calendar-heatmap",
       "kind": "element",
-      "min": 14554
+      "min": 14639
      },
      {
       "name": "radar-chart",
@@ -47001,7 +47001,7 @@
      {
       "name": "network-graph",
       "kind": "element",
-      "min": 13126
+      "min": 13356
      },
      {
       "name": "horizon-chart",
@@ -47011,7 +47011,12 @@
      {
       "name": "flow-map",
       "kind": "element",
-      "min": 11003
+      "min": 11216
+     },
+     {
+      "name": "radial-bar-chart",
+      "kind": "element",
+      "min": 11002
      },
      {
       "name": "combo-chart",
@@ -47019,9 +47024,9 @@
       "min": 10968
      },
      {
-      "name": "radial-bar-chart",
+      "name": "box-plot",
       "kind": "element",
-      "min": 10766
+      "min": 10501
      },
      {
       "name": "choropleth-map",
@@ -47029,14 +47034,9 @@
       "min": 10097
      },
      {
-      "name": "box-plot",
-      "kind": "element",
-      "min": 10059
-     },
-     {
       "name": "venn-diagram",
       "kind": "element",
-      "min": 9570
+      "min": 9763
      },
      {
       "name": "tile-grid-map",
@@ -47046,27 +47046,27 @@
      {
       "name": "hexbin-chart",
       "kind": "element",
-      "min": 8404
-     },
-     {
-      "name": "parallel-chart",
-      "kind": "element",
-      "min": 7893
+      "min": 8609
      },
      {
       "name": "histogram",
       "kind": "element",
-      "min": 7801
+      "min": 8051
+     },
+     {
+      "name": "parallel-chart",
+      "kind": "element",
+      "min": 8032
      },
      {
       "name": "segmented-bar",
       "kind": "element",
-      "min": 7578
+      "min": 7707
      },
      {
       "name": "waffle-chart",
       "kind": "element",
-      "min": 7405
+      "min": 7563
      },
      {
       "name": "beeswarm-chart",
@@ -47074,54 +47074,59 @@
       "min": 7299
      },
      {
-      "name": "sunburst-chart",
-      "kind": "element",
-      "min": 6934
-     },
-     {
       "name": "funnel-chart",
       "kind": "element",
-      "min": 6909
-     },
-     {
-      "name": "waterfall-chart",
-      "kind": "element",
-      "min": 6875
-     },
-     {
-      "name": "sankey-chart",
-      "kind": "element",
-      "min": 6709
-     },
-     {
-      "name": "dumbbell-chart",
-      "kind": "element",
-      "min": 6615
+      "min": 7195
      },
      {
       "name": "bullet-chart",
       "kind": "element",
-      "min": 6610
+      "min": 7082
+     },
+     {
+      "name": "sunburst-chart",
+      "kind": "element",
+      "min": 7074
+     },
+     {
+      "name": "waterfall-chart",
+      "kind": "element",
+      "min": 7018
+     },
+     {
+      "name": "sankey-chart",
+      "kind": "element",
+      "min": 7012
+     },
+     {
+      "name": "dumbbell-chart",
+      "kind": "element",
+      "min": 6786
      },
      {
       "name": "rose-chart",
       "kind": "element",
-      "min": 6484
+      "min": 6628
      },
      {
       "name": "slope-chart",
       "kind": "element",
-      "min": 6388
-     },
-     {
-      "name": "ridgeline-chart",
-      "kind": "element",
-      "min": 6217
+      "min": 6586
      },
      {
       "name": "chord-chart",
       "kind": "element",
-      "min": 6193
+      "min": 6467
+     },
+     {
+      "name": "ridgeline-chart",
+      "kind": "element",
+      "min": 6315
+     },
+     {
+      "name": "pareto-chart",
+      "kind": "element",
+      "min": 6198
      },
      {
       "name": "bump-chart",
@@ -47129,14 +47134,9 @@
       "min": 6119
      },
      {
-      "name": "pareto-chart",
-      "kind": "element",
-      "min": 6023
-     },
-     {
       "name": "treemap",
       "kind": "element",
-      "min": 5419
+      "min": 5559
      },
      {
       "name": "marimekko-chart",
@@ -47165,21 +47165,21 @@
      }
     ],
     "withoutLit": {
-     "min": 640259,
-     "gzip": 207300
+     "min": 647408,
+     "gzip": 209386
     },
     "withLit": {
-     "min": 654534,
-     "gzip": 211749
+     "min": 661711,
+     "gzip": 213673
     }
    },
    "render": {
     "tag": "tc-small-multiples",
     "source": "demo",
     "runs": 7,
-    "cold": 16.5,
-    "first": 0.9,
-    "update": 2.2,
+    "cold": 11.1,
+    "first": 0.4,
+    "update": 1.3,
     "updateKind": "re-render with the same data",
     "nodes": 16,
     "scale": null,
@@ -48729,12 +48729,12 @@
    }
   },
   "sunburst-chart": {
-   "measuredAt": "2026-12-06",
-   "hash": "031048715c47d50b",
+   "measuredAt": "2026-12-07",
+   "hash": "9a775b2244d484c9",
    "bundle": {
     "own": {
-     "min": 9373,
-     "gzip": 4499
+     "min": 9513,
+     "gzip": 4543
     },
     "shared": [
      {
@@ -48773,6 +48773,11 @@
       "min": 3167
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
@@ -48786,11 +48791,6 @@
       "name": "internal/chart/text",
       "kind": "internal",
       "min": 1619
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -48859,38 +48859,38 @@
      }
     ],
     "withoutLit": {
-     "min": 81357,
-     "gzip": 28027
+     "min": 82353,
+     "gzip": 28357
     },
     "withLit": {
-     "min": 97810,
-     "gzip": 33534
+     "min": 98806,
+     "gzip": 33862
     }
    },
    "render": {
     "tag": "tc-sunburst-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 9.3,
-    "first": 1,
-    "update": 0.4,
+    "cold": 21.8,
+    "first": 3.8,
+    "update": 1.1,
     "updateKind": "one item of data replaced",
-    "nodes": 105,
+    "nodes": 123,
     "scale": {
      "property": "data",
      "demoItems": 8,
      "points": [
       {
        "items": 100,
-       "first": 1.1,
-       "update": 0.2,
-       "nodes": 105
+       "first": 3.5,
+       "update": 0.3,
+       "nodes": 123
       },
       {
        "items": 1000,
-       "first": 1.2,
-       "update": 0.4,
-       "nodes": 105
+       "first": 2.3,
+       "update": 0.9,
+       "nodes": 123
       }
      ]
     },
@@ -48993,8 +48993,8 @@
    }
   },
   "symbol-map": {
-   "measuredAt": "2026-12-06",
-   "hash": "b622b374d6ad5e64",
+   "measuredAt": "2026-12-07",
+   "hash": "8dddc94921b5f184",
    "bundle": {
     "own": {
      "min": 16129,
@@ -49047,6 +49047,11 @@
       "min": 2578
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
@@ -49060,11 +49065,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1691
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -49133,21 +49133,21 @@
      }
     ],
     "withoutLit": {
-     "min": 92480,
-     "gzip": 30749
+     "min": 93336,
+     "gzip": 31065
     },
     "withLit": {
-     "min": 108879,
-     "gzip": 36161
+     "min": 109737,
+     "gzip": 36468
     }
    },
    "render": {
     "tag": "tc-symbol-map",
     "source": "demo",
     "runs": 7,
-    "cold": 9.3,
-    "first": 0.9,
-    "update": 0.3,
+    "cold": 17.2,
+    "first": 2.1,
+    "update": 0.4,
     "updateKind": "one item of data replaced",
     "nodes": 77,
     "scale": {
@@ -49156,14 +49156,14 @@
      "points": [
       {
        "items": 100,
-       "first": 2,
-       "update": 0.4,
+       "first": 1.9,
+       "update": 0.3,
        "nodes": 283
       },
       {
        "items": 1000,
-       "first": 3,
-       "update": 1.1,
+       "first": 2.9,
+       "update": 1.2,
        "nodes": 283
       }
      ]
@@ -51292,8 +51292,8 @@
    }
   },
   "tile-grid-map": {
-   "measuredAt": "2026-12-06",
-   "hash": "0c021ab574e522ec",
+   "measuredAt": "2026-12-07",
+   "hash": "39242b1f8d254580",
    "bundle": {
     "own": {
      "min": 11230,
@@ -51336,6 +51336,11 @@
       "min": 3164
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
@@ -51344,11 +51349,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1691
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -51412,19 +51412,19 @@
      }
     ],
     "withoutLit": {
-     "min": 81240,
-     "gzip": 27339
+     "min": 82096,
+     "gzip": 27631
     },
     "withLit": {
-     "min": 97723,
-     "gzip": 32804
+     "min": 98579,
+     "gzip": 33084
     }
    },
    "render": {
     "tag": "tc-tile-grid-map",
     "source": "demo",
     "runs": 7,
-    "cold": 11.8,
+    "cold": 21.8,
     "first": 1.2,
     "update": 0.6,
     "updateKind": "one item of data replaced",
@@ -51435,14 +51435,14 @@
      "points": [
       {
        "items": 100,
-       "first": 1.1,
+       "first": 1.2,
        "update": 0.2,
        "nodes": 198
       },
       {
        "items": 1000,
-       "first": 0.9,
-       "update": 0.2,
+       "first": 1.4,
+       "update": 0.4,
        "nodes": 198
       }
      ]
@@ -52589,12 +52589,12 @@
    }
   },
   "treemap": {
-   "measuredAt": "2026-12-06",
-   "hash": "d2f39071dcaa35d6",
+   "measuredAt": "2026-12-07",
+   "hash": "011fff44894e28be",
    "bundle": {
     "own": {
-     "min": 7792,
-     "gzip": 3763
+     "min": 7932,
+     "gzip": 3799
     },
     "shared": [
      {
@@ -52633,6 +52633,11 @@
       "min": 3167
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
@@ -52646,11 +52651,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1691
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -52719,38 +52719,38 @@
      }
     ],
     "withoutLit": {
-     "min": 79658,
-     "gzip": 27338
+     "min": 80654,
+     "gzip": 27676
     },
     "withLit": {
-     "min": 96109,
-     "gzip": 32835
+     "min": 97105,
+     "gzip": 33163
     }
    },
    "render": {
     "tag": "tc-treemap",
     "source": "demo",
     "runs": 7,
-    "cold": 8.8,
-    "first": 0.9,
-    "update": 0.3,
+    "cold": 16.5,
+    "first": 1.5,
+    "update": 0.7,
     "updateKind": "one item of data replaced",
-    "nodes": 72,
+    "nodes": 82,
     "scale": {
      "property": "data",
      "demoItems": 8,
      "points": [
       {
        "items": 100,
-       "first": 0.8,
-       "update": 0.1,
-       "nodes": 72
+       "first": 3.3,
+       "update": 0.5,
+       "nodes": 82
       },
       {
        "items": 1000,
-       "first": 0.9,
-       "update": 0.2,
-       "nodes": 72
+       "first": 2.5,
+       "update": 0.8,
+       "nodes": 82
       }
      ]
     },
@@ -53481,12 +53481,12 @@
    }
   },
   "venn-diagram": {
-   "measuredAt": "2026-12-06",
-   "hash": "844004ce18723ab3",
+   "measuredAt": "2026-12-07",
+   "hash": "f3205572110b3f29",
    "bundle": {
     "own": {
-     "min": 11912,
-     "gzip": 5487
+     "min": 12105,
+     "gzip": 5537
     },
     "shared": [
      {
@@ -53525,6 +53525,11 @@
       "min": 3170
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
@@ -53533,11 +53538,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1692
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -53596,38 +53596,38 @@
      }
     ],
     "withoutLit": {
-     "min": 80265,
-     "gzip": 27417
+     "min": 81314,
+     "gzip": 27761
     },
     "withLit": {
-     "min": 96726,
-     "gzip": 32925
+     "min": 97775,
+     "gzip": 33262
     }
    },
    "render": {
     "tag": "tc-venn-diagram",
     "source": "demo",
     "runs": 7,
-    "cold": 9.3,
-    "first": 1.1,
-    "update": 0.6,
+    "cold": 21.4,
+    "first": 1.9,
+    "update": 0.7,
     "updateKind": "one item of data replaced",
-    "nodes": 51,
+    "nodes": 59,
     "scale": {
      "property": "data",
      "demoItems": 7,
      "points": [
       {
        "items": 100,
-       "first": 1.8,
-       "update": 0.5,
-       "nodes": 212
+       "first": 2.5,
+       "update": 0.7,
+       "nodes": 273
       },
       {
        "items": 1000,
-       "first": 2.4,
-       "update": 0.9,
-       "nodes": 212
+       "first": 3.8,
+       "update": 1.6,
+       "nodes": 273
       }
      ]
     },
@@ -54031,12 +54031,12 @@
    }
   },
   "waffle-chart": {
-   "measuredAt": "2026-12-06",
-   "hash": "6b85763db98e0d46",
+   "measuredAt": "2026-12-07",
+   "hash": "0c9815c6f8cc8d65",
    "bundle": {
     "own": {
-     "min": 9880,
-     "gzip": 4423
+     "min": 10038,
+     "gzip": 4462
     },
     "shared": [
      {
@@ -54075,6 +54075,11 @@
       "min": 3167
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
@@ -54083,11 +54088,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1691
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -54156,38 +54156,38 @@
      }
     ],
     "withoutLit": {
-     "min": 79225,
-     "gzip": 26566
+     "min": 80239,
+     "gzip": 26913
     },
     "withLit": {
-     "min": 96059,
-     "gzip": 32131
+     "min": 97073,
+     "gzip": 32463
     }
    },
    "render": {
     "tag": "tc-waffle-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 8.9,
-    "first": 0.7,
-    "update": 1.5,
+    "cold": 12.4,
+    "first": 0.8,
+    "update": 1.7,
     "updateKind": "one item of data replaced",
-    "nodes": 59,
+    "nodes": 65,
     "scale": {
      "property": "data",
      "demoItems": 4,
      "points": [
       {
        "items": 100,
-       "first": 2.4,
-       "update": 0.3,
-       "nodes": 421
+       "first": 4,
+       "update": 0.7,
+       "nodes": 483
       },
       {
        "items": 1000,
-       "first": 10.4,
-       "update": 1.8,
-       "nodes": 2221
+       "first": 13.9,
+       "update": 2.7,
+       "nodes": 2283
       }
      ]
     },
@@ -54209,12 +54209,12 @@
    }
   },
   "waterfall-chart": {
-   "measuredAt": "2026-12-06",
-   "hash": "558b85df661c970b",
+   "measuredAt": "2026-12-07",
+   "hash": "92a0982c0e06a781",
    "bundle": {
     "own": {
-     "min": 9371,
-     "gzip": 4322
+     "min": 9514,
+     "gzip": 4369
     },
     "shared": [
      {
@@ -54253,6 +54253,11 @@
       "min": 3162
      },
      {
+      "name": "internal/chart/table",
+      "kind": "internal",
+      "min": 2467
+     },
+     {
       "name": "internal/chart/motion-controller",
       "kind": "internal",
       "min": 1897
@@ -54261,11 +54266,6 @@
       "name": "internal/base",
       "kind": "internal",
       "min": 1691
-     },
-     {
-      "name": "internal/chart/table",
-      "kind": "internal",
-      "min": 1611
      },
      {
       "name": "internal/chart/png-export",
@@ -54339,38 +54339,38 @@
      }
     ],
     "withoutLit": {
-     "min": 81306,
-     "gzip": 27950
+     "min": 82305,
+     "gzip": 28296
     },
     "withLit": {
-     "min": 97744,
-     "gzip": 33461
+     "min": 98743,
+     "gzip": 33794
     }
    },
    "render": {
     "tag": "tc-waterfall-chart",
     "source": "demo",
     "runs": 7,
-    "cold": 13.3,
-    "first": 1.9,
-    "update": 0.5,
+    "cold": 9.6,
+    "first": 1.2,
+    "update": 0.4,
     "updateKind": "one item of data replaced",
-    "nodes": 59,
+    "nodes": 67,
     "scale": {
      "property": "data",
      "demoItems": 6,
      "points": [
       {
        "items": 100,
-       "first": 3.9,
-       "update": 0.7,
-       "nodes": 220
+       "first": 2.3,
+       "update": 0.4,
+       "nodes": 281
       },
       {
        "items": 1000,
-       "first": 7.4,
-       "update": 2.1,
-       "nodes": 220
+       "first": 4.4,
+       "update": 1.6,
+       "nodes": 281
       }
      ]
     },

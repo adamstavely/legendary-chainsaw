@@ -575,7 +575,7 @@ The legend, with `group`, is a toolbar with one tab stop of its own:
 
 ## Performance
 
-*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-07 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -589,7 +589,7 @@ The legend, with `group`, is a toolbar with one tab stop of its own:
 | `internal/chart/period` · Shared Trenchcoat code | 4.3 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/chart/svg-export` · Shared Trenchcoat code | 3.1 KB | – |
-| `internal/chart/table` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/chart/table` · Shared Trenchcoat code | 2.9 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/chart/png-export` · Shared Trenchcoat code | 1.6 KB | – |
@@ -610,8 +610,8 @@ The legend, with `group`, is a toolbar with one tab stop of its own:
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/chart/i18n` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **92.6 KB** | **32.1 KB** |
-| With Lit – the first component on a page | 108.6 KB | 37.5 KB |
+| **Added to a page that already has Lit** | **93.4 KB** | **32.4 KB** |
+| With Lit – the first component on a page | 109.5 KB | 37.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -619,13 +619,13 @@ The legend, with `group`, is a toolbar with one tab stop of its own:
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | the gallery demo's data, 73 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of data replaced |
+| First render | **1.3 ms** | the gallery demo's data, 73 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of data replaced |
 | First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.3 ms | data: first render, 335 nodes; update 1.1 ms |
-| 1,000 items | 6.2 ms | data: first render, 335 nodes; update 2.2 ms |
+| 100 items | 5.5 ms | data: first render, 335 nodes; update 1.1 ms |
+| 1,000 items | 6.8 ms | data: first render, 335 nodes; update 2.1 ms |
 
-1,000 items of data: 6.2 ms, 335 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of data: 6.8 ms, 335 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

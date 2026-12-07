@@ -151,6 +151,7 @@ export class TcWaffleChart<T = Row> extends TcChartElement<null, T> {
       key: r.label,
       label: r.label,
       value: r.value,
+      columns: [{ name: this.words.value, value: r.value, text: f.fv(r.value), total: true }, { name: this.words.share, value: this.share(r.value), text: f.pct(this.share(r.value)) }],
       formatted: `${f.fv(r.value)} · ${f.pct(this.share(r.value))}`,
     }));
     const summaryText = `Out of ${n} cells: ${rows.map((r, k) => `${r.label} ${counts[k]}`).join(", ")}`;

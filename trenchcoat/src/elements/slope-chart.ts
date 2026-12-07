@@ -149,7 +149,7 @@ export class TcSlopeChart<T = Row> extends TcChartElement<SlopeItem, T> {
     const order = [...items].sort((a, b) => Number(a.hi) - Number(b.hi));
     const marks = order.map((it, k) => ({ key: it.key, to: [1, y(it.a), y(it.b)], from: [0, y(it.a), y(it.b)], enter: [0, y(it.a), y(it.b)], delay: k * this.stagger, data: it }));
     const [p0, p1] = this.periods;
-    const events = items.map((it) => ({ datum: it.datum as T, index: it.i, key: it.key, label: it.label, value: it.b, formatted: `${p0} ${f.fv(it.a)} → ${p1} ${f.fv(it.b)}` }));
+    const events = items.map((it) => ({ datum: it.datum as T, index: it.i, key: it.key, label: it.label, value: it.b, columns: [{ name: p0, value: it.a, text: f.fv(it.a) }, { name: p1, value: it.b, text: f.fv(it.b), total: true }, { name: this.changeLabel, value: it.b - it.a, text: `${it.b - it.a >= 0 ? "+" : "−"}${f.fmt(Math.abs(it.b - it.a))}${this.unit}` }], formatted: `${p0} ${f.fv(it.a)} → ${p1} ${f.fv(it.b)}` }));
     const summary = `${p0} to ${p1}: ${items.map((it) => `${it.label} ${f.fv(it.a)} to ${f.fv(it.b)}`).join(", ")}`;
     return { marks, events, summary };
   }

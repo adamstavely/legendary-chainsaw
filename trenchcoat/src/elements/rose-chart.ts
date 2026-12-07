@@ -184,6 +184,7 @@ export class TcRoseChart<T = Row> extends TcChartElement<Wedge, T> {
       key: w.label,
       label: w.label,
       value: w.total,
+      ...(stacked ? { columns: [...series.map((s, i) => ({ name: s, value: w.parts[i], text: f.fv(w.parts[i]) })), { name: rw.total, value: w.total, text: f.fv(w.total), total: true }] } : {}),
       formatted: stacked ? `${series.map((s, i) => `${s} ${f.fv(w.parts[i])}`).join(", ")} (${rw.total.toLowerCase()} ${f.fv(w.total)})` : f.fv(w.total),
     }));
     const best = wedges.length ? wedges.reduce((a, c) => (c.total > a.total ? c : a)) : null;

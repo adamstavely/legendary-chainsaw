@@ -123,12 +123,12 @@ export class TcChordChart<T = Row> extends TcChartElement<Item, T> {
 
     const n = names.length;
     const events = [
-      ...lay.groups.map((g) => ({ datum: null, index: g.index, key: names[g.index], label: names[g.index], value: g.value, formatted: `${f.fv(g.value)} (${f.pct((g.value / grand) * 100)})` })),
+      ...lay.groups.map((g) => ({ datum: null, index: g.index, key: names[g.index], label: names[g.index], value: g.value, columns: [{ name: this.words.value, value: g.value, text: f.fv(g.value), total: true }, { name: this.words.share, value: (g.value / grand) * 100, text: f.pct((g.value / grand) * 100) }], formatted: `${f.fv(g.value)} (${f.pct((g.value / grand) * 100)})` })),
       ...lay.chords.map((ch, k) => {
         const a = names[ch.source.index];
         const b = names[ch.target.index];
         const self = ch.source.index === ch.target.index;
-        return { datum: null, index: n + k, key: `${ch.source.index}-${ch.target.index}`, label: self ? a : `${a} ↔ ${b}`, value: ch.source.value + (self ? 0 : ch.target.value), formatted: self ? `${a} → ${a} ${f.fv(ch.source.value)}` : `${a} → ${b} ${f.fv(ch.source.value)}, ${b} → ${a} ${f.fv(ch.target.value)}` };
+        return { datum: null, index: n + k, key: `${ch.source.index}-${ch.target.index}`, label: self ? a : `${a} ↔ ${b}`, value: ch.source.value + (self ? 0 : ch.target.value), columns: [{ name: this.words.value, value: ch.source.value + (self ? 0 : ch.target.value), total: true }, { name: this.words.share, value: null, text: "" }], formatted: self ? `${a} → ${a} ${f.fv(ch.source.value)}` : `${a} → ${b} ${f.fv(ch.source.value)}, ${b} → ${a} ${f.fv(ch.target.value)}` };
       }),
     ];
     const summary = `${plural(n, "group")}: ${lay.groups.map((g) => `${names[g.index]} ${f.fv(g.value)}`).join(", ")}`;
