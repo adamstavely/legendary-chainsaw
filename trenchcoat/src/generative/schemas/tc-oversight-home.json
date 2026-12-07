@@ -22,10 +22,10 @@
         "down": {
           "type": "string"
         },
-        "unknown": {
+        "normal": {
           "type": "string"
         },
-        "normal": {
+        "unknown": {
           "type": "string"
         },
         "limited": {

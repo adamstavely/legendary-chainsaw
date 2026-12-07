@@ -355,18 +355,6 @@
     ]
   },
   {
-    "tag": "tc-assistant-setup",
-    "name": "AssistantSetup",
-    "description": "First-run setup for an assistant: a goal, a role, then a review of the persona, templates and tools it sets up.",
-    "events": [
-      "tc-step-change",
-      "tc-answers-change",
-      "tc-recommend",
-      "tc-complete",
-      "tc-skip"
-    ]
-  },
-  {
     "tag": "tc-atomic-design",
     "name": "AtomicDesign",
     "description": "Atomic design, one stage at a time – from the five stages in a row to atoms, a molecule, an organism, a template and a page.",
@@ -987,19 +975,6 @@
     ]
   },
   {
-    "tag": "tc-commit-history",
-    "name": "CommitHistory",
-    "description": "The commits on a branch, newest first and grouped by day, with checks, refs, copyable hashes, merges that fold, picking two to compare, and Load more.",
-    "events": [
-      "tc-selected-change",
-      "tc-expanded-change",
-      "tc-compare",
-      "tc-open",
-      "tc-copy",
-      "tc-load-more"
-    ]
-  },
-  {
     "tag": "tc-confetti",
     "name": "Confetti",
     "description": "A celebration burst of confetti for a finished milestone.",
@@ -1223,15 +1198,6 @@
     ]
   },
   {
-    "tag": "tc-decision-table",
-    "name": "DecisionTable",
-    "description": "A policy as rules: condition columns, an outcome, a hit policy and hit counts; test a case, see what matches and why, and get warned about overlaps, dead rules and gaps.",
-    "events": [
-      "tc-test-case-change",
-      "tc-rules-change"
-    ]
-  },
-  {
     "tag": "tc-deploy-channels",
     "name": "DeployChannels",
     "description": "Where an agent can be reached – one row per channel with its status in words, the version it serves, last week's traffic and Set up, Configure, Pause or Resume.",
@@ -1299,19 +1265,6 @@
       "tc-drag-start",
       "tc-drag-end",
       "tc-drag-cancel"
-    ]
-  },
-  {
-    "tag": "tc-dry-run",
-    "name": "DryRun",
-    "description": "A dry run: an action's simulated effects grouped by kind, with warnings, totals and Run for real.",
-    "events": [
-      "tc-run",
-      "tc-status-change",
-      "tc-expanded-change",
-      "tc-resimulate",
-      "tc-edit",
-      "tc-cancel"
     ]
   },
   {
@@ -3626,16 +3579,6 @@
     "events": []
   },
   {
-    "tag": "tc-state-machine",
-    "name": "StateMachine",
-    "description": "A state machine – states laid out from the initial one, transitions as labelled arrows (self-loops too), the current",
-    "events": [
-      "tc-transition",
-      "tc-selected-change",
-      "tc-view-change"
-    ]
-  },
-  {
     "tag": "tc-status-morph",
     "name": "StatusMorph",
     "description": "One state's mark changing into the next, with its word.",
@@ -3895,15 +3838,6 @@
       "tc-panels-change",
       "tc-share",
       "tc-action"
-    ]
-  },
-  {
-    "tag": "tc-threat-model",
-    "name": "ThreatModel",
-    "description": "A data-flow diagram of an AI feature: elements inside trust boundaries, the flows between them and the STRIDE",
-    "events": [
-      "tc-selected-change",
-      "tc-status-filter-change"
     ]
   },
   {

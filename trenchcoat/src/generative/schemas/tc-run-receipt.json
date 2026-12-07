@@ -156,10 +156,10 @@
         "total": {
           "type": "string"
         },
-        "other": {
+        "download": {
           "type": "string"
         },
-        "download": {
+        "other": {
           "type": "string"
         },
         "when": {

@@ -4020,109 +4020,6 @@
     "errors": []
    }
   },
-  "assistant-setup": {
-   "measuredAt": "2026-12-06",
-   "hash": "0f2b311ee25660fc",
-   "bundle": {
-    "own": {
-     "min": 16235,
-     "gzip": 5981
-    },
-    "shared": [
-     {
-      "name": "Lit",
-      "kind": "lit",
-      "min": 16532
-     },
-     {
-      "name": "internal/assistant-setup-css",
-      "kind": "internal",
-      "min": 10719
-     },
-     {
-      "name": "internal/card-head",
-      "kind": "internal",
-      "min": 4199
-     },
-     {
-      "name": "internal/base",
-      "kind": "internal",
-      "min": 1690
-     },
-     {
-      "name": "internal/kit",
-      "kind": "internal",
-      "min": 1348
-     },
-     {
-      "name": "internal/styles",
-      "kind": "internal",
-      "min": 435
-     },
-     {
-      "name": "internal/icons",
-      "kind": "internal",
-      "min": 415
-     },
-     {
-      "name": "internal/controllers",
-      "kind": "internal",
-      "min": 132
-     }
-    ],
-    "withoutLit": {
-     "min": 35272,
-     "gzip": 10633
-    },
-    "withLit": {
-     "min": 52775,
-     "gzip": 16659
-    }
-   },
-   "render": {
-    "tag": "tc-assistant-setup",
-    "source": "demo",
-    "runs": 7,
-    "cold": 20.9,
-    "first": 3.1,
-    "update": 0.4,
-    "updateKind": "one item of goals replaced",
-    "nodes": 88,
-    "scale": {
-     "property": "goals",
-     "demoItems": 4,
-     "points": [
-      {
-       "items": 100,
-       "first": 1.4,
-       "update": 0.1,
-       "nodes": 88
-      },
-      {
-       "items": 1000,
-       "first": 1.1,
-       "update": 0.2,
-       "nodes": 88
-      }
-     ]
-    },
-    "idle": {
-     "visible": {
-      "frames": 0,
-      "timers": 0
-     },
-     "away": {
-      "frames": 0,
-      "timers": 0
-     },
-     "reducedMotion": {
-      "frames": 0,
-      "timers": 0
-     }
-    },
-    "errors": []
-   }
-  },
   "atomic-design": {
    "measuredAt": "2026-12-06",
    "hash": "262c3835dc2eed52",
@@ -12421,114 +12318,6 @@
     "errors": []
    }
   },
-  "commit-history": {
-   "measuredAt": "2026-12-06",
-   "hash": "4834c3a1ccbc7663",
-   "bundle": {
-    "own": {
-     "min": 15548,
-     "gzip": 5692
-    },
-    "shared": [
-     {
-      "name": "Lit",
-      "kind": "lit",
-      "min": 16535
-     },
-     {
-      "name": "internal/commit-history-css",
-      "kind": "internal",
-      "min": 7383
-     },
-     {
-      "name": "internal/card-head",
-      "kind": "internal",
-      "min": 4202
-     },
-     {
-      "name": "internal/base",
-      "kind": "internal",
-      "min": 1695
-     },
-     {
-      "name": "internal/kit",
-      "kind": "internal",
-      "min": 1348
-     },
-     {
-      "name": "internal/util",
-      "kind": "internal",
-      "min": 631
-     },
-     {
-      "name": "internal/styles",
-      "kind": "internal",
-      "min": 436
-     },
-     {
-      "name": "internal/icons",
-      "kind": "internal",
-      "min": 414
-     },
-     {
-      "name": "internal/controllers",
-      "kind": "internal",
-      "min": 132
-     }
-    ],
-    "withoutLit": {
-     "min": 31806,
-     "gzip": 10127
-    },
-    "withLit": {
-     "min": 49374,
-     "gzip": 16144
-    }
-   },
-   "render": {
-    "tag": "tc-commit-history",
-    "source": "demo",
-    "runs": 7,
-    "cold": 17.3,
-    "first": 3.1,
-    "update": 0.5,
-    "updateKind": "one item of commits replaced",
-    "nodes": 136,
-    "scale": {
-     "property": "commits",
-     "demoItems": 4,
-     "points": [
-      {
-       "items": 100,
-       "first": 17.4,
-       "update": 2.5,
-       "nodes": 2944
-      },
-      {
-       "items": 1000,
-       "first": 133.5,
-       "update": 15.1,
-       "nodes": 29269
-      }
-     ]
-    },
-    "idle": {
-     "visible": {
-      "frames": 0,
-      "timers": 0
-     },
-     "away": {
-      "frames": 0,
-      "timers": 0
-     },
-     "reducedMotion": {
-      "frames": 0,
-      "timers": 0
-     }
-    },
-    "errors": []
-   }
-  },
   "confetti": {
    "measuredAt": "2026-12-06",
    "hash": "2b62e6a15f86e723",
@@ -14791,109 +14580,6 @@
     "errors": []
    }
   },
-  "decision-table": {
-   "measuredAt": "2026-12-06",
-   "hash": "e5e8fa4d3dba755d",
-   "bundle": {
-    "own": {
-     "min": 22002,
-     "gzip": 7725
-    },
-    "shared": [
-     {
-      "name": "Lit",
-      "kind": "lit",
-      "min": 17374
-     },
-     {
-      "name": "internal/card-head",
-      "kind": "internal",
-      "min": 4198
-     },
-     {
-      "name": "internal/decision-kit",
-      "kind": "internal",
-      "min": 3430
-     },
-     {
-      "name": "internal/base",
-      "kind": "internal",
-      "min": 1694
-     },
-     {
-      "name": "internal/kit",
-      "kind": "internal",
-      "min": 1348
-     },
-     {
-      "name": "internal/styles",
-      "kind": "internal",
-      "min": 436
-     },
-     {
-      "name": "internal/controllers",
-      "kind": "internal",
-      "min": 132
-     },
-     {
-      "name": "select",
-      "kind": "element",
-      "min": 17280
-     }
-    ],
-    "withoutLit": {
-     "min": 50784,
-     "gzip": 15429
-    },
-    "withLit": {
-     "min": 68919,
-     "gzip": 21690
-    }
-   },
-   "render": {
-    "tag": "tc-decision-table",
-    "source": "demo",
-    "runs": 7,
-    "cold": 22.2,
-    "first": 2.5,
-    "update": 0.8,
-    "updateKind": "one item of rules replaced",
-    "nodes": 291,
-    "scale": {
-     "property": "rules",
-     "demoItems": 5,
-     "points": [
-      {
-       "items": 100,
-       "first": 28.8,
-       "update": 8.4,
-       "nodes": 4965
-      },
-      {
-       "items": 1000,
-       "first": 287.3,
-       "update": 163.6,
-       "nodes": 49245
-      }
-     ]
-    },
-    "idle": {
-     "visible": {
-      "frames": 0,
-      "timers": 0
-     },
-     "away": {
-      "frames": 0,
-      "timers": 0
-     },
-     "reducedMotion": {
-      "frames": 0,
-      "timers": 0
-     }
-    },
-    "errors": []
-   }
-  },
   "deploy-channels": {
    "measuredAt": "2026-12-06",
    "hash": "35d77b79e8bdf38d",
@@ -15804,114 +15490,6 @@
      "reducedMotion": {
       "frames": 0,
       "timers": 0.33
-     }
-    },
-    "errors": []
-   }
-  },
-  "dry-run": {
-   "measuredAt": "2026-12-06",
-   "hash": "87b97433c52e6c78",
-   "bundle": {
-    "own": {
-     "min": 14073,
-     "gzip": 5541
-    },
-    "shared": [
-     {
-      "name": "Lit",
-      "kind": "lit",
-      "min": 15750
-     },
-     {
-      "name": "internal/dry-run-css",
-      "kind": "internal",
-      "min": 11577
-     },
-     {
-      "name": "internal/card-head",
-      "kind": "internal",
-      "min": 4200
-     },
-     {
-      "name": "internal/base",
-      "kind": "internal",
-      "min": 1690
-     },
-     {
-      "name": "internal/kit",
-      "kind": "internal",
-      "min": 1348
-     },
-     {
-      "name": "internal/styles",
-      "kind": "internal",
-      "min": 435
-     },
-     {
-      "name": "internal/icons",
-      "kind": "internal",
-      "min": 414
-     },
-     {
-      "name": "internal/util",
-      "kind": "internal",
-      "min": 231
-     },
-     {
-      "name": "internal/controllers",
-      "kind": "internal",
-      "min": 132
-     }
-    ],
-    "withoutLit": {
-     "min": 34167,
-     "gzip": 10379
-    },
-    "withLit": {
-     "min": 50777,
-     "gzip": 16060
-    }
-   },
-   "render": {
-    "tag": "tc-dry-run",
-    "source": "demo",
-    "runs": 7,
-    "cold": 18.7,
-    "first": 3.1,
-    "update": 0.7,
-    "updateKind": "one item of effects replaced",
-    "nodes": 149,
-    "scale": {
-     "property": "effects",
-     "demoItems": 7,
-     "points": [
-      {
-       "items": 100,
-       "first": 5.5,
-       "update": 1.4,
-       "nodes": 786
-      },
-      {
-       "items": 1000,
-       "first": 38.6,
-       "update": 11.3,
-       "nodes": 6956
-      }
-     ]
-    },
-    "idle": {
-     "visible": {
-      "frames": 0,
-      "timers": 0
-     },
-     "away": {
-      "frames": 0,
-      "timers": 0
-     },
-     "reducedMotion": {
-      "frames": 0,
-      "timers": 0
      }
     },
     "errors": []
@@ -20361,8 +19939,8 @@
    }
   },
   "generated-ui": {
-   "measuredAt": "2026-12-06",
-   "hash": "0b944dc99f6c73ed",
+   "measuredAt": "2026-12-07",
+   "hash": "5959935837df0f6c",
    "bundle": {
     "own": {
      "min": 32937,
@@ -20450,29 +20028,14 @@
       "min": 12163
      },
      {
-      "name": "internal/threat-model-css",
-      "kind": "internal",
-      "min": 12064
-     },
-     {
       "name": "internal/agent-tree-parts",
       "kind": "internal",
       "min": 11827
      },
      {
-      "name": "internal/dry-run-css",
-      "kind": "internal",
-      "min": 11595
-     },
-     {
       "name": "internal/text-details/identifier",
       "kind": "internal",
       "min": 11417
-     },
-     {
-      "name": "internal/assistant-setup-css",
-      "kind": "internal",
-      "min": 10737
      },
      {
       "name": "internal/selection",
@@ -20550,11 +20113,6 @@
       "min": 8542
      },
      {
-      "name": "internal/state-machine-css",
-      "kind": "internal",
-      "min": 8515
-     },
-     {
       "name": "internal/chart/annotations",
       "kind": "internal",
       "min": 8131
@@ -20563,16 +20121,6 @@
       "name": "internal/arena-parts",
       "kind": "internal",
       "min": 8087
-     },
-     {
-      "name": "internal/commit-history-css",
-      "kind": "internal",
-      "min": 7401
-     },
-     {
-      "name": "internal/diagram",
-      "kind": "internal",
-      "min": 7089
      },
      {
       "name": "internal/heatmap-layouts",
@@ -20660,11 +20208,6 @@
       "min": 3582
      },
      {
-      "name": "internal/decision-kit",
-      "kind": "internal",
-      "min": 3500
-     },
-     {
       "name": "internal/chart/parse",
       "kind": "internal",
       "min": 3397
@@ -20737,7 +20280,7 @@
      {
       "name": "internal/chart/loaders",
       "kind": "internal",
-      "min": 2584
+      "min": 2582
      },
      {
       "name": "internal/chart/series",
@@ -20842,7 +20385,7 @@
      {
       "name": "internal/layered-graph",
       "kind": "internal",
-      "min": 1381
+      "min": 1382
      },
      {
       "name": "internal/kit",
@@ -21602,7 +21145,7 @@
      {
       "name": "breakdown-chart",
       "kind": "element",
-      "min": 24455
+      "min": 24449
      },
      {
       "name": "run-estimate",
@@ -21925,11 +21468,6 @@
       "min": 19841
      },
      {
-      "name": "decision-table",
-      "kind": "element",
-      "min": 19803
-     },
-     {
       "name": "search-history",
       "kind": "element",
       "min": 19745
@@ -21972,7 +21510,7 @@
      {
       "name": "lineage-graph",
       "kind": "element",
-      "min": 19235
+      "min": 19236
      },
      {
       "name": "process-list",
@@ -22115,11 +21653,6 @@
       "min": 17918
      },
      {
-      "name": "budget-alerts",
-      "kind": "element",
-      "min": 17823
-     },
-     {
       "name": "test-run-result",
       "kind": "element",
       "min": 17819
@@ -22133,6 +21666,11 @@
       "name": "branch-switcher",
       "kind": "element",
       "min": 17795
+     },
+     {
+      "name": "budget-alerts",
+      "kind": "element",
+      "min": 17771
      },
      {
       "name": "results-list",
@@ -22150,11 +21688,6 @@
       "min": 17571
      },
      {
-      "name": "bubble-chart",
-      "kind": "element",
-      "min": 17564
-     },
-     {
       "name": "tag-input",
       "kind": "element",
       "min": 17501
@@ -22165,9 +21698,14 @@
       "min": 17500
      },
      {
+      "name": "bubble-chart",
+      "kind": "element",
+      "min": 17489
+     },
+     {
       "name": "breakpoint-overlay",
       "kind": "element",
-      "min": 17485
+      "min": 17445
      },
      {
       "name": "profile-header",
@@ -22347,7 +21885,7 @@
      {
       "name": "budget-burn",
       "kind": "element",
-      "min": 15103
+      "min": 15083
      },
      {
       "name": "logo-marquee",
@@ -22400,11 +21938,6 @@
       "min": 14509
      },
      {
-      "name": "threat-model",
-      "kind": "element",
-      "min": 14456
-     },
-     {
       "name": "legal-hold-manager",
       "kind": "element",
       "min": 14414
@@ -22428,11 +21961,6 @@
       "name": "header-nav",
       "kind": "element",
       "min": 14242
-     },
-     {
-      "name": "assistant-setup",
-      "kind": "element",
-      "min": 14092
      },
      {
       "name": "radar-chart",
@@ -22495,19 +22023,9 @@
       "min": 13625
      },
      {
-      "name": "state-machine",
-      "kind": "element",
-      "min": 13625
-     },
-     {
       "name": "symbol-map",
       "kind": "element",
       "min": 13547
-     },
-     {
-      "name": "commit-history",
-      "kind": "element",
-      "min": 13492
      },
      {
       "name": "away-summary",
@@ -22618,11 +22136,6 @@
       "name": "change-list",
       "kind": "element",
       "min": 12091
-     },
-     {
-      "name": "dry-run",
-      "kind": "element",
-      "min": 12030
      },
      {
       "name": "markdown",
@@ -22752,7 +22265,7 @@
      {
       "name": "uncertainty-mix",
       "kind": "element",
-      "min": 9505
+      "min": 9504
      },
      {
       "name": "preview-card",
@@ -23172,7 +22685,7 @@
      {
       "name": "src/generative/registry.ts",
       "kind": "other",
-      "min": 74529
+      "min": 73373
      },
      {
       "name": "src/generative/schemas/tc-ai-side-pane.json",
@@ -23422,7 +22935,7 @@
      {
       "name": "src/generative/schemas/tc-flow-builder.json",
       "kind": "other",
-      "min": 5586
+      "min": 5598
      },
      {
       "name": "src/generative/schemas/tc-case-review.json",
@@ -23532,7 +23045,7 @@
      {
       "name": "src/generative/schemas/tc-step-inspector.json",
       "kind": "other",
-      "min": 4631
+      "min": 4643
      },
      {
       "name": "src/generative/schemas/tc-handoff-brief.json",
@@ -23570,14 +23083,14 @@
       "min": 4469
      },
      {
+      "name": "src/generative/schemas/tc-step-picker.json",
+      "kind": "other",
+      "min": 4468
+     },
+     {
       "name": "src/generative/schemas/tc-skill-detail.json",
       "kind": "other",
       "min": 4464
-     },
-     {
-      "name": "src/generative/schemas/tc-step-picker.json",
-      "kind": "other",
-      "min": 4456
      },
      {
       "name": "src/generative/schemas/tc-data-region.json",
@@ -23615,6 +23128,11 @@
       "min": 4275
      },
      {
+      "name": "src/generative/schemas/tc-workflow-canvas.json",
+      "kind": "other",
+      "min": 4242
+     },
+     {
       "name": "src/generative/schemas/tc-run-checkpoints.json",
       "kind": "other",
       "min": 4238
@@ -23630,11 +23148,6 @@
       "min": 4232
      },
      {
-      "name": "src/generative/schemas/tc-workflow-canvas.json",
-      "kind": "other",
-      "min": 4230
-     },
-     {
       "name": "src/generative/schemas/tc-request-log.json",
       "kind": "other",
       "min": 4215
@@ -23643,11 +23156,6 @@
       "name": "src/generative/schemas/tc-reflection-gate.json",
       "kind": "other",
       "min": 4184
-     },
-     {
-      "name": "src/generative/schemas/tc-decision-table.json",
-      "kind": "other",
-      "min": 4099
      },
      {
       "name": "src/generative/schemas/tc-trust-center.json",
@@ -23733,11 +23241,6 @@
       "name": "src/generative/schemas/tc-profile-header.json",
       "kind": "other",
       "min": 3733
-     },
-     {
-      "name": "src/generative/schemas/tc-threat-model.json",
-      "kind": "other",
-      "min": 3716
      },
      {
       "name": "src/generative/schemas/tc-webhooks.json",
@@ -23830,11 +23333,6 @@
       "min": 3470
      },
      {
-      "name": "src/generative/schemas/tc-dry-run.json",
-      "kind": "other",
-      "min": 3437
-     },
-     {
       "name": "src/generative/schemas/tc-co-occurrence.json",
       "kind": "other",
       "min": 3425
@@ -23898,11 +23396,6 @@
       "name": "src/generative/schemas/tc-agent-list.json",
       "kind": "other",
       "min": 3300
-     },
-     {
-      "name": "src/generative/schemas/tc-commit-history.json",
-      "kind": "other",
-      "min": 3295
      },
      {
       "name": "src/generative/schemas/tc-travel-itinerary.json",
@@ -24100,11 +23593,6 @@
       "min": 2986
      },
      {
-      "name": "src/generative/schemas/tc-assistant-setup.json",
-      "kind": "other",
-      "min": 2967
-     },
-     {
       "name": "src/generative/schemas/tc-facet-sidebar.json",
       "kind": "other",
       "min": 2964
@@ -24231,11 +23719,6 @@
      },
      {
       "name": "src/generative/schemas/tc-share-link-manager.json",
-      "kind": "other",
-      "min": 2826
-     },
-     {
-      "name": "src/generative/schemas/tc-state-machine.json",
       "kind": "other",
       "min": 2826
      },
@@ -25371,20 +24854,20 @@
      }
     ],
     "withoutLit": {
-     "min": 10940418,
-     "gzip": 2883469
+     "min": 10768653,
+     "gzip": 2839797
     },
     "withLit": {
-     "min": 10856519,
-     "gzip": 2852556
+     "min": 10686478,
+     "gzip": 2809486
     }
    },
    "render": {
     "tag": "tc-generated-ui",
     "source": "demo",
     "runs": 7,
-    "cold": 6.8,
-    "first": 1.4,
+    "cold": 8.3,
+    "first": 0.9,
     "update": 0.2,
     "updateKind": "re-render with the same data",
     "nodes": 9,
@@ -47877,114 +47360,6 @@
     "errors": []
    }
   },
-  "state-machine": {
-   "measuredAt": "2026-12-06",
-   "hash": "a3924012130a35ff",
-   "bundle": {
-    "own": {
-     "min": 16112,
-     "gzip": 6201
-    },
-    "shared": [
-     {
-      "name": "Lit",
-      "kind": "lit",
-      "min": 17670
-     },
-     {
-      "name": "internal/state-machine-css",
-      "kind": "internal",
-      "min": 8497
-     },
-     {
-      "name": "internal/diagram",
-      "kind": "internal",
-      "min": 7035
-     },
-     {
-      "name": "internal/card-head",
-      "kind": "internal",
-      "min": 4199
-     },
-     {
-      "name": "internal/base",
-      "kind": "internal",
-      "min": 1692
-     },
-     {
-      "name": "internal/layered-graph",
-      "kind": "internal",
-      "min": 1365
-     },
-     {
-      "name": "internal/kit",
-      "kind": "internal",
-      "min": 1348
-     },
-     {
-      "name": "internal/controllers",
-      "kind": "internal",
-      "min": 1166
-     },
-     {
-      "name": "internal/styles",
-      "kind": "internal",
-      "min": 435
-     }
-    ],
-    "withoutLit": {
-     "min": 41650,
-     "gzip": 12690
-    },
-    "withLit": {
-     "min": 60248,
-     "gzip": 19149
-    }
-   },
-   "render": {
-    "tag": "tc-state-machine",
-    "source": "demo",
-    "runs": 7,
-    "cold": 18.4,
-    "first": 2.7,
-    "update": 0.6,
-    "updateKind": "one item of transitions replaced",
-    "nodes": 167,
-    "scale": {
-     "property": "transitions",
-     "demoItems": 10,
-     "points": [
-      {
-       "items": 100,
-       "first": 8.7,
-       "update": 1.7,
-       "nodes": 716
-      },
-      {
-       "items": 1000,
-       "first": 34,
-       "update": 8.8,
-       "nodes": 6206
-      }
-     ]
-    },
-    "idle": {
-     "visible": {
-      "frames": 0,
-      "timers": 0
-     },
-     "away": {
-      "frames": 0,
-      "timers": 0
-     },
-     "reducedMotion": {
-      "frames": 0,
-      "timers": 0
-     }
-    },
-    "errors": []
-   }
-  },
   "status-morph": {
    "measuredAt": "2026-12-06",
    "hash": "4bc1e2547d05d38c",
@@ -51173,104 +50548,6 @@
        "first": 0.4,
        "update": 0.1,
        "nodes": 44
-      }
-     ]
-    },
-    "idle": {
-     "visible": {
-      "frames": 0,
-      "timers": 0
-     },
-     "away": {
-      "frames": 0,
-      "timers": 0
-     },
-     "reducedMotion": {
-      "frames": 0,
-      "timers": 0
-     }
-    },
-    "errors": []
-   }
-  },
-  "threat-model": {
-   "measuredAt": "2026-12-06",
-   "hash": "300112ef49b85eb6",
-   "bundle": {
-    "own": {
-     "min": 16499,
-     "gzip": 5970
-    },
-    "shared": [
-     {
-      "name": "Lit",
-      "kind": "lit",
-      "min": 17639
-     },
-     {
-      "name": "internal/threat-model-css",
-      "kind": "internal",
-      "min": 12046
-     },
-     {
-      "name": "internal/card-head",
-      "kind": "internal",
-      "min": 4202
-     },
-     {
-      "name": "internal/base",
-      "kind": "internal",
-      "min": 1695
-     },
-     {
-      "name": "internal/kit",
-      "kind": "internal",
-      "min": 1348
-     },
-     {
-      "name": "internal/styles",
-      "kind": "internal",
-      "min": 436
-     },
-     {
-      "name": "internal/controllers",
-      "kind": "internal",
-      "min": 132
-     }
-    ],
-    "withoutLit": {
-     "min": 36458,
-     "gzip": 10627
-    },
-    "withLit": {
-     "min": 55173,
-     "gzip": 17158
-    }
-   },
-   "render": {
-    "tag": "tc-threat-model",
-    "source": "demo",
-    "runs": 7,
-    "cold": 30.6,
-    "first": 3.5,
-    "update": 0.5,
-    "updateKind": "one item of elements replaced",
-    "nodes": 218,
-    "scale": {
-     "property": "elements",
-     "demoItems": 8,
-     "points": [
-      {
-       "items": 100,
-       "first": 7.7,
-       "update": 1.1,
-       "nodes": 586
-      },
-      {
-       "items": 1000,
-       "first": 33.1,
-       "update": 5.1,
-       "nodes": 4186
       }
      ]
     },

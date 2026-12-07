@@ -11,13 +11,13 @@
    "features": [
     "light-dark"
    ],
-   "elements": 461
+   "elements": 455
   },
   "edge": {
    "features": [
     "light-dark"
    ],
-   "elements": 461
+   "elements": 455
   },
   "firefox": {
    "features": [
@@ -29,13 +29,13 @@
    "features": [
     "light-dark"
    ],
-   "elements": 461
+   "elements": 455
   },
   "safari_ios": {
    "features": [
     "light-dark"
    ],
-   "elements": 461
+   "elements": 455
   }
  },
  "features": [
@@ -52,7 +52,7 @@
    },
    "progressive": false,
    "why": "Every colour token is a light / dark pair; without it no colour token resolves.",
-   "elements": 461
+   "elements": 455
   },
   {
    "id": "color-mix",
@@ -67,7 +67,7 @@
    },
    "progressive": false,
    "why": "Tints and washes mixed from the tokens.",
-   "elements": 461
+   "elements": 455
   },
   {
    "id": "focus-visible",
@@ -82,7 +82,7 @@
    },
    "progressive": false,
    "why": "Focus rings for keyboard users.",
-   "elements": 461
+   "elements": 455
   },
   {
    "id": "is-where",
@@ -97,7 +97,7 @@
    },
    "progressive": false,
    "why": "Every rule is keyed on :where() so the page can override it.",
-   "elements": 461
+   "elements": 455
   },
   {
    "id": "container-size",
@@ -112,7 +112,7 @@
    },
    "progressive": false,
    "why": "Components adapt to the width they're given, not the window's.",
-   "elements": 345
+   "elements": 341
   },
   {
    "id": "inset",
@@ -126,7 +126,7 @@
     "safari_ios": "14.1"
    },
    "progressive": false,
-   "elements": 232
+   "elements": 228
   },
   {
    "id": "inert",
@@ -141,7 +141,7 @@
    },
    "progressive": false,
    "why": "Closed and leaving parts are out of the tab order and hidden from screen readers.",
-   "elements": 204
+   "elements": 202
   },
   {
    "id": "resize-observer",
@@ -198,7 +198,7 @@
     "safari_ios": "14.1"
    },
    "progressive": false,
-   "elements": 115
+   "elements": 114
   },
   {
    "id": "clipboard",
@@ -213,7 +213,7 @@
    },
    "progressive": false,
    "why": "Copy buttons.",
-   "elements": 62
+   "elements": 61
   },
   {
    "id": "object-hasown",
@@ -227,7 +227,7 @@
     "safari_ios": "15.4"
    },
    "progressive": false,
-   "elements": 56
+   "elements": 55
   },
   {
    "id": "aspect-ratio",
@@ -303,20 +303,6 @@
    "elements": 23
   },
   {
-   "id": "relative-time-format",
-   "name": "Intl.RelativeTimeFormat",
-   "bcd": "javascript.builtins.Intl.RelativeTimeFormat",
-   "versions": {
-    "chrome": "71",
-    "edge": "79",
-    "firefox": "65",
-    "safari": "14",
-    "safari_ios": "14"
-   },
-   "progressive": false,
-   "elements": 22
-  },
-  {
    "id": "structured-clone",
    "name": "structuredClone()",
    "bcd": "api.structuredClone",
@@ -329,6 +315,20 @@
    },
    "progressive": false,
    "elements": 22
+  },
+  {
+   "id": "relative-time-format",
+   "name": "Intl.RelativeTimeFormat",
+   "bcd": "javascript.builtins.Intl.RelativeTimeFormat",
+   "versions": {
+    "chrome": "71",
+    "edge": "79",
+    "firefox": "65",
+    "safari": "14",
+    "safari_ios": "14"
+   },
+   "progressive": false,
+   "elements": 21
   },
   {
    "id": "dialog",
@@ -387,7 +387,7 @@
    },
    "progressive": true,
    "without": "Each element type's CSS goes into one <style> element in <head> instead – it looks and works the same.",
-   "elements": 461
+   "elements": 455
   },
   {
    "id": "forced-colors",
@@ -402,7 +402,7 @@
    },
    "progressive": true,
    "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
-   "elements": 461
+   "elements": 455
   },
   {
    "id": "scrollbar-width",
@@ -417,7 +417,7 @@
    },
    "progressive": true,
    "without": "Scrollbars keep the browser's default width.",
-   "elements": 122
+   "elements": 121
   },
   {
    "id": "overscroll-contain",
@@ -432,7 +432,7 @@
    },
    "progressive": true,
    "without": "Scrolling past the end of a list carries on scrolling the page.",
-   "elements": 92
+   "elements": 91
   },
   {
    "id": "popover",
@@ -525,21 +525,6 @@
    "elements": 9
   },
   {
-   "id": "starting-style",
-   "name": "@starting-style",
-   "bcd": "css.at-rules.starting-style",
-   "versions": {
-    "chrome": "117",
-    "edge": "117",
-    "firefox": "129",
-    "safari": "17.5",
-    "safari_ios": "17.5"
-   },
-   "progressive": true,
-   "without": "Parts appear without their entry transition.",
-   "elements": 7
-  },
-  {
    "id": "text-wrap-balance",
    "name": "text-wrap: balance",
    "bcd": "css.properties.text-wrap.balance",
@@ -553,6 +538,21 @@
    "progressive": true,
    "without": "Titles break where the line fills up instead of into even lines.",
    "elements": 7
+  },
+  {
+   "id": "starting-style",
+   "name": "@starting-style",
+   "bcd": "css.at-rules.starting-style",
+   "versions": {
+    "chrome": "117",
+    "edge": "117",
+    "firefox": "129",
+    "safari": "17.5",
+    "safari_ios": "17.5"
+   },
+   "progressive": true,
+   "without": "Parts appear without their entry transition.",
+   "elements": 6
   },
   {
    "id": "scrollbar-gutter",
