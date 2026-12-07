@@ -133,8 +133,8 @@ describe("tc-network-graph", () => {
     expect(status(el)).toBe("Leah M. Climate: 1 link: Tomas, 5 of 5");
     const rows = [...el.querySelectorAll(".tc-chart__tip-row")].map((r) => r.textContent!.replace(/\s+/g, " ").trim());
     expect(rows).toEqual(["Group Climate", "Links 1", "Linked to Tomas"]);
-    // The table: node, group, links
-    expect([...el.querySelector(".tc-sr-only tbody tr")!.children].map((c) => c.textContent!.trim()).join(" ")).toBe("Ines Genomics 3 links: Ravi, Sofia, Tomas");
+    // The table: node, group, links and who they link to – each a column of its own
+    expect([...el.querySelector(".tc-sr-only tbody tr")!.children].map((c) => c.textContent!.trim())).toEqual(["Ines", "Genomics", "3", "Ravi, Sofia, Tomas"]);
   });
 
   test("a node's neighbourhood is lit and the rest quieted, names included", async () => {

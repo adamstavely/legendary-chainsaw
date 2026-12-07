@@ -316,6 +316,10 @@ export class TcNetworkGraph<T = Row> extends TcChartElement<Node, T> {
       label: d.label,
       value: d.degree,
       ...(d.group !== null ? { series: d.group } : {}),
+      columns: [
+        { name: this.words.value, value: d.degree, text: String(d.degree), total: true },
+        { name: "Linked to", value: d.degree ? this.neighbourList(d) : "", text: `${d.degree ? this.neighbourList(d) : ""}${d.pinned ? `${d.degree ? ", " : ""}${nw.pinned}` : ""}` },
+      ],
       formatted: `${plural(d.degree, "link")}${d.degree ? `: ${this.neighbourList(d)}` : ""}${d.pinned ? `, ${nw.pinned}` : ""}`,
     }));
     const top = list[0];

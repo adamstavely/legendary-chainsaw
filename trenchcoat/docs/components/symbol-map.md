@@ -488,7 +488,7 @@ No slots: everything it shows comes from its properties.
 
 ## Performance
 
-*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-07 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -504,10 +504,10 @@ No slots: everything it shows comes from its properties.
 | `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/chart/svg-export` · Shared Trenchcoat code | 3.1 KB | – |
 | `internal/geo` · Shared Trenchcoat code | 2.5 KB | – |
+| `internal/chart/table` · Shared Trenchcoat code | 2.4 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/map-kit` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
-| `internal/chart/table` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/chart/png-export` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/format` · Shared Trenchcoat code | 1.3 KB | – |
@@ -521,8 +521,8 @@ No slots: everything it shows comes from its properties.
 | `internal/chart/i18n` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/chart/geometry` · Shared Trenchcoat code | 0.0 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **90.3 KB** | **30.0 KB** |
-| With Lit – the first component on a page | 106.3 KB | 35.3 KB |
+| **Added to a page that already has Lit** | **91.1 KB** | **30.3 KB** |
+| With Lit – the first component on a page | 107.2 KB | 35.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -530,13 +530,13 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 77 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of data replaced |
-| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.0 ms | data: first render, 283 nodes; update 0.4 ms |
-| 1,000 items | 3.0 ms | data: first render, 283 nodes; update 1.1 ms |
+| First render | **2.1 ms** | the gallery demo's data, 77 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of data replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.9 ms | data: first render, 283 nodes; update 0.3 ms |
+| 1,000 items | 2.9 ms | data: first render, 283 nodes; update 1.2 ms |
 
-1,000 items of data: 3.0 ms, 283 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of data: 2.9 ms, 283 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -116,7 +116,7 @@ describe("tc-hexbin-chart", () => {
     expect(tipRows(el)).toEqual([expect.stringMatching(/^Drift /), "Count 3", "Mean 6"]);
     el.view = "table";
     await settle();
-    expect([...el.querySelectorAll(".tc-chart__scroll thead th")].map((t) => t.textContent)).toEqual(["Hexagon", "Mean"]);
+    expect([...el.querySelectorAll(".tc-chart__scroll thead th")].map((t) => t.textContent)).toEqual(["Hexagon", "Mean", "Count"]);
   });
 
   test("the keyboard goes in reading order; the pointer finds the hexagon under it", async () => {
@@ -163,7 +163,7 @@ describe("tc-hexbin-chart", () => {
     expect(el.aggregate).toBe("mean");
     expect(el.radius).toBe(14);
     expect(el.view).toBe("table");
-    expect([...el.querySelectorAll(".tc-chart__scroll thead th")].map((t) => t.textContent)).toEqual(["Hexagon", "Mean"]);
+    expect([...el.querySelectorAll(".tc-chart__scroll thead th")].map((t) => t.textContent)).toEqual(["Hexagon", "Mean", "Count"]);
     await chartMenu(el, ".tc-chart__toggle");
     await settle();
     expect(el.view).toBe("table");

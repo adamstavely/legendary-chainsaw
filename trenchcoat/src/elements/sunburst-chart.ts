@@ -181,6 +181,7 @@ export class TcSunburstChart<T = Row> extends TcChartElement<Item<T>, T> {
       label: a.node.label,
       series: a.node.parent && a.node.parent.depth > 0 ? a.node.parent.label : undefined,
       value: a.node.value,
+      columns: [{ name: this.words.value, value: a.node.value, text: f.fv(a.node.value), total: true }, { name: this.words.share, value: a.pct, text: f.pct(a.pct) }],
       formatted: `${f.fv(a.node.value)} · ${f.pct(a.pct)}`,
     }));
     const summary = `${levels} ${levels === 1 ? "level" : "levels"}, total ${f.fv(tree.value)}. Innermost ring: ${tree.children.map((ch) => `${ch.label} ${f.pct((ch.value / total) * 100)}`).join(", ")}`;

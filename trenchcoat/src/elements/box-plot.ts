@@ -71,6 +71,7 @@ function rainDrops(values: readonly number[], max: number): number[] {
   if (s.length <= m) return s;
   return Array.from({ length: m }, (_, i) => s[Math.floor((i * s.length) / m)]);
 }
+const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const fill = (s: string, vars: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ""));
 
 /**
@@ -184,6 +185,15 @@ export class TcBoxPlot<T = Row> extends TcChartElement<Box, T> {
       key: b.name,
       label: b.name,
       value: b.st.median,
+      columns: [
+        { name: w.n, value: b.st.n, text: f.fmt(b.st.n) },
+        { name: w.min, value: b.st.lo, text: f.fv(b.st.lo) },
+        { name: w.q1, value: b.st.q1, text: f.fv(b.st.q1) },
+        { name: w.median, value: b.st.median, text: f.fv(b.st.median) },
+        { name: w.q3, value: b.st.q3, text: f.fv(b.st.q3) },
+        { name: w.max, value: b.st.hi, text: f.fv(b.st.hi) },
+        { name: capital(fill(w.outliers, { count: "" }).trim()), value: b.st.outliers.length, text: f.fmt(b.st.outliers.length) },
+      ],
       formatted: fill(w.summary, { median: f.fv(b.st.median), q1: f.fv(b.st.q1), q3: f.fv(b.st.q3) }),
     }));
     const summary = boxes.map((b) => `${b.name} median ${f.fv(b.st.median)}`).join(", ") + (this.thin ? `. ${this.thinNote()}` : "");

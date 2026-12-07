@@ -88,7 +88,9 @@ describe("tc-candlestick-chart", () => {
     el.maxCandles = 8;
     await settle();
     expect(candles(el)).toHaveLength(7);
-    expect(el.querySelector(".tc-sr-only tbody th")!.textContent).toBe("Sep 1, 2026 – Sep 3, 2026");
+    // The table and CSV keep every period, not the merged candles
+    expect(el.querySelector(".tc-sr-only tbody th")!.textContent).toBe("Sep 1, 2026");
+    expect(el.toCsv().trim().split(/\r?\n/)).toHaveLength(21);
   });
 
   test("the entrance sweeps the candles open, then a data change glides them", async () => {

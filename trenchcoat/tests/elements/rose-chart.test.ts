@@ -93,7 +93,8 @@ describe("tc-rose-chart", () => {
     key(plot(el), "ArrowRight");
     await settle();
     expect(tipRows(el)).toEqual(["Council 16", "Industry 8", "Total 24"]);
-    expect(el.querySelector(".tc-sr-only table tbody tr")!.textContent).toMatch(/Council 16, Industry 8 \(total 24\)/);
+    // The table: a column per series and the total
+    expect([...el.querySelector(".tc-sr-only table tbody tr")!.children].map((c) => c.textContent!.trim())).toEqual(["Jan", "16", "8", "24"]);
   });
 
   test("inner-radius leaves a hole; start-angle turns the first wedge", async () => {
@@ -136,7 +137,7 @@ describe("tc-rose-chart", () => {
     expect(el.heading).toBe("Applications");
     expect(el.innerRadius).toBe(0.2);
     expect(el.view).toBe("table");
-    expect([...el.querySelectorAll(".tc-chart__scroll thead th")].map((t) => t.textContent)).toEqual(["Wedge", "Value"]);
+    expect([...el.querySelectorAll(".tc-chart__scroll thead th")].map((t) => t.textContent)).toEqual(["Wedge", "Council", "Industry", "Total"]);
     await chartMenu(el, ".tc-chart__toggle");
     await settle();
     expect(el.view).toBe("table");

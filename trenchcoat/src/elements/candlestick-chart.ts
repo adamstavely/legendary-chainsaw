@@ -3,6 +3,7 @@ import { property, state } from "lit/decorators.js";
 import { fitTickLabels, gridY, tickLabels, txt, yAxisWidth } from "./internal/chart/axis";
 import { brushBand, ChartBrush, changeRatio, defaultBrushWords, extremeTags, signedPercent, type BrushMode, type BrushRange, type XRange } from "./internal/chart/brush";
 import { AXIS_FONT, TcChartElement, type ChartFrame, type ChartModel } from "./internal/chart/element";
+import { addNotes, wideTable } from "./internal/chart/table";
 import { formatDate, makeTickFormatter, toDate } from "./internal/chart/format";
 import { dataSignature } from "./internal/chart/parse";
 import { resolveHighlight } from "./internal/chart/highlight";
@@ -167,6 +168,31 @@ export class TcCandlestickChart<T = Row> extends TcChartElement<number, T> {
 
   protected override tableHeader() {
     return "Period";
+  }
+
+  /**
+   * The table and CSV: a row per period in all the data (not only a zoomed stretch or merged candles), with its open,
+   * high, low and close in columns of their own, the change from the period before, its volume when there is one, each
+   * moving average, and its annotations in a Note column
+   */
+  protected override tableModel(limit?: number) {
+    const f = this.frame;
+    const w = this.candleWords;
+    const all = this.toCandles(f.locale);
+    const withVolume = this.volume !== undefined && all.some((q) => Number.isFinite(q.v));
+    // The change from the period before's close, as a percentage – as the tooltip reads it
+    const change = all.map((q, k) => {
+      const r = changeRatio(k > 0 ? all[k - 1].c : NaN, q.c);
+      return r === null ? NaN : r * 100;
+    });
+    const closes = all.map((q) => q.c);
+    const mas = maPeriods(this.ma, closes.length).map((d) => ({ d, v: movingAverage(closes, d) }));
+    const series = [w.open, w.high, w.low, w.close, w.change, ...(withVolume ? [w.volume] : []), ...mas.map((ma) => fill(w.ma, { days: ma.d }))];
+    const values = [all.map((q) => q.o), all.map((q) => q.h), all.map((q) => q.l), closes, change, ...(withVolume ? [all.map((q) => q.v)] : []), ...mas.map((ma) => ma.v)];
+    // The change is a signed percentage; volume is a count, not a reading: no unit
+    const text = (v: number, s: number) => (s === 4 ? signedPercent(v / 100, f.locale) : withVolume && s === 5 ? f.fmt(v) : f.fv(v));
+    const t = wideTable({ header: this.tableHeader(), labels: all.map((q) => q.label), series, values, text, limit });
+    return addNotes(t, new Map(this.model.events.map((e) => [e.label, this.ann.notes[e.index] ?? []])));
   }
 
   private cx(k: number) {

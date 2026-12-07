@@ -289,6 +289,10 @@ export class TcVennDiagram<T = Row> extends TcChartElement<Circle, T> {
       key: rg.in.length ? `r:${rg.in.join("")}` : `x:${rg.label}`,
       label: rg.label,
       value: rg.count,
+      columns: [
+        { name: this.words.value, value: rg.count, text: this.count(rg.count, f), total: true },
+        { name: this.words.share, value: rg.in.length && union ? (rg.count / union) * 100 : null, text: rg.in.length ? f.pct(union ? (rg.count / union) * 100 : 0) : "" },
+      ],
       formatted: rg.in.length ? `${this.count(rg.count, f)} (${f.pct(union ? (rg.count / union) * 100 : 0)})` : this.count(rg.count, f),
     }));
     const parts = [fill(vw.summary, { count: this.count(union, f), sets: n })];

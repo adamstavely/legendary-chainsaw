@@ -123,7 +123,7 @@ export class TcRadialBarChart<T = Row> extends TcChartElement<Ring, T> {
       const step = (R - inner) / n;
       this.g = { cx: W / 2, cy: H / 2, R, inner, step, thick: Math.max(6, Math.min(28, step * 0.86)), span: TAU, deg: 360 };
       const marks = this.rings.map((r, k) => ({ key: `r:${r.label}`, to: [r.frac], from: [0], enter: [0], delay: k * this.stagger, data: r }));
-      const events = this.rings.map((r) => ({ datum: this.data[r.i] ?? null, index: r.i, key: r.label, label: r.label, value: r.value, formatted: `${f.fv(r.value)} of ${f.fv(r.target)}` }));
+      const events = this.rings.map((r) => ({ datum: this.data[r.i] ?? null, index: r.i, key: r.label, label: r.label, value: r.value, columns: [{ name: this.words.value, value: r.value, text: f.fv(r.value), total: true }, { name: "Target", value: r.target, text: f.fv(r.target) }, { name: "Of target", value: r.target > 0 ? (r.value / r.target) * 100 : null, text: r.target > 0 ? f.pct((r.value / r.target) * 100) : "" }], formatted: `${f.fv(r.value)} of ${f.fv(r.target)}` }));
       const summary = this.rings.map((r) => `${r.label} ${f.fv(r.value)} of ${f.fv(r.target)}`).join(", ");
       return { marks, events, summary };
     }

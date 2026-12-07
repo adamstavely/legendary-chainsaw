@@ -3,7 +3,7 @@ import { activityLevel, activitySteps } from "../activity-scale";
 import { getter, numGetter } from "./accessor";
 import { toDate } from "./format";
 import { plural } from "./i18n";
-import type { Accessor } from "./types";
+import type { Accessor, ChartEventColumn } from "./types";
 
 /*
  * What <tc-calendar-heatmap> adds beyond its grid of weeks, kept out of the element so it stays inside its size
@@ -456,3 +456,27 @@ export const calendarCss = (p: string) => /* css */ `
   .ui-${p}__sel { stroke: Highlight; }
 }
 `;
+
+type ColumnDay = { value: number; parts: readonly { category: string; value: number }[] };
+/**
+ * A day's table columns when there's a goal or categories – its value, its share of the goal, then a column per
+ * category – as `{ columns }` to spread into its event; `{}` when there's neither, so the table stays Day | Value
+ */
+export function dayColumns(days: readonly ColumnDay[], o: { value: string; goal: number | undefined; fv: (v: number) => string; pct: (v: number) => string }) {
+  const cats = [...new Set(days.flatMap((d) => d.parts.map((p) => p.category)))];
+  const goal = o.goal || 0;
+  return (d: ColumnDay): { columns?: ChartEventColumn[] } => {
+    if (!goal && !cats.length) return {};
+    const known = Number.isFinite(d.value);
+    const share = known && goal ? (d.value / goal) * 100 : null;
+    const columns: ChartEventColumn[] = [
+      { name: o.value, value: known ? d.value : null, text: known ? o.fv(d.value) : undefined, total: true },
+      ...(goal ? [{ name: "Of the goal", value: share, text: share === null ? undefined : o.pct(share) }] : []),
+      ...cats.map((c) => {
+        const v = d.parts.find((p) => p.category === c)?.value;
+        return { name: c, value: v ?? null, text: v === undefined ? undefined : o.fv(v) };
+      }),
+    ];
+    return { columns };
+  };
+}

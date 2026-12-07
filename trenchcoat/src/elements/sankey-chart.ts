@@ -121,8 +121,8 @@ export class TcSankeyChart<T = Row> extends TcChartElement<Item, T> {
     const rowOf = new Map<string, T>();
     for (const x of links0) if (!rowOf.has(`${x.source}>${x.target}`)) rowOf.set(`${x.source}>${x.target}`, x.d);
     const events = [
-      ...nodes.map((n) => ({ datum: null, index: n.index, key: n.id, label: n.label, value: n.value, formatted: f.fv(n.value) })),
-      ...links.map((l, k) => ({ datum: rowOf.get(`${l.source.id}>${l.target.id}`) ?? null, index: nodes.length + k, key: `${l.source.id}>${l.target.id}`, label: `${l.source.label} → ${l.target.label}`, value: l.value, formatted: f.fv(l.value) })),
+      ...nodes.map((n) => ({ datum: null, index: n.index, key: n.id, label: n.label, value: n.value, columns: [{ name: this.words.value, value: n.value, text: f.fv(n.value), total: true }, { name: "Share of source", value: null, text: "" }], formatted: f.fv(n.value) })),
+      ...links.map((l, k) => ({ datum: rowOf.get(`${l.source.id}>${l.target.id}`) ?? null, index: nodes.length + k, key: `${l.source.id}>${l.target.id}`, label: `${l.source.label} → ${l.target.label}`, value: l.value, columns: [{ name: this.words.value, value: l.value, text: f.fv(l.value), total: true }, { name: "Share of source", value: (l.value / (l.source.value || 1)) * 100, text: f.pct((l.value / (l.source.value || 1)) * 100) }], formatted: f.fv(l.value) })),
     ];
     const top = [...links].sort((a, b) => b.value - a.value).slice(0, 3);
     const summary = `${plural(nodes.length, "node")}, ${plural(links.length, "flow")}. Largest flows: ${top.map((l) => `${l.source.label} → ${l.target.label} ${f.fv(l.value)}`).join(", ")}`;

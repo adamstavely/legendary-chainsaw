@@ -122,7 +122,7 @@ export class TcDumbbellChart<T = Row> extends TcChartElement<Bell, T> {
 
     // [start x, end x, the end dot's opacity]: the bar stretches from the start dot to the end
     const marks = rows.map((r, k) => ({ key: r.key, to: [x(r.a), x(r.b), 1], from: [x(r.a), x(r.a), 0], enter: [x(r.a), x(r.a), 0], delay: k * this.stagger, data: r }));
-    const events = rows.map((r) => ({ datum: r.datum as T, index: r.i, key: r.key, label: r.label, value: r.b, formatted: `${this.startLabel} ${f.fv(r.a)} → ${this.endLabel} ${f.fv(r.b)}` }));
+    const events = rows.map((r) => ({ datum: r.datum as T, index: r.i, key: r.key, label: r.label, value: r.b, columns: [{ name: this.startLabel, value: r.a, text: f.fv(r.a) }, { name: this.endLabel, value: r.b, text: f.fv(r.b), total: true }, { name: this.changeLabel, value: r.b - r.a, text: this.diff(r, f) }], formatted: `${this.startLabel} ${f.fv(r.a)} → ${this.endLabel} ${f.fv(r.b)}` }));
     const summary = rows.map((r) => `${r.label} ${f.fv(r.a)} to ${f.fv(r.b)}`).join(", ");
     return { marks, events, summary };
   }
