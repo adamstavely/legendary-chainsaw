@@ -71,7 +71,8 @@ describe("tc-checkbox", () => {
     el.querySelector<HTMLElement>(".ui-checkbox__description")!.click();
     await settle();
     expect(el.value).toBe(true);
-    expect(getComputedStyle(row).backgroundColor).not.toBe(before);
+    // The tint fades in: wait for it rather than reading the colour mid-transition
+    await expect.poll(() => getComputedStyle(row).backgroundColor, { timeout: 5000 }).not.toBe(before);
     // The row stays a decent target
     expect(row.getBoundingClientRect().height).toBeGreaterThanOrEqual(40);
   });
