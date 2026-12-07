@@ -20,6 +20,18 @@ export interface ChartEvent<T = unknown> {
   series?: string;
   /** The value as shown */
   formatted?: string;
+  /** The item's values as the table view and CSV lay them out, a column each, where it has more than one */
+  columns?: ChartEventColumn[];
+}
+
+/** One of an item's values as a table column: a number (raw in the CSV, `text` or the chart's format in the table) or words */
+export interface ChartEventColumn {
+  name: string;
+  value: number | string | null;
+  /** How the table view writes it; the chart's own format otherwise */
+  text?: string;
+  /** The Total row's value goes under this column (the first number column when none says so) */
+  total?: boolean;
 }
 
 export interface TooltipRow {

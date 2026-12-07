@@ -152,7 +152,7 @@ export class TcRidgelineChart<T = Row> extends TcChartElement<Ridge, T> {
 
     const marks = ridges.map((r, k) => ({ key: `r:${r.name}`, to: r.dens.map((d) => (d / peak) * amp), from: r.dens.map(() => 0), enter: r.dens.map(() => 0), delay: k * this.stagger, data: r }));
     const w = this.ridgeWords;
-    const events = ridges.map((r) => ({ datum: null, index: r.g, key: r.name, label: r.name, value: r.median, formatted: fill(w.summary, { median: f.fv(r.median), n: r.n }) }));
+    const events = ridges.map((r) => ({ datum: null, index: r.g, key: r.name, label: r.name, value: r.median, columns: [{ name: w.median, value: r.median, text: f.fv(r.median) }, { name: w.n, value: r.n, text: f.fmt(r.n) }], formatted: fill(w.summary, { median: f.fv(r.median), n: r.n }) }));
     const summary = `${ridges.length} groups: ${ridges.map((r) => `${r.name} median ${f.fv(r.median)}`).join(", ")}`;
     return { marks, events, summary };
   }

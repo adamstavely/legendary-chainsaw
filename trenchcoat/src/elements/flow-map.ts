@@ -211,6 +211,10 @@ export class TcFlowMap<T = Row> extends TcChartElement<Item, T> {
       label: this.pl[fw.s].name,
       series: this.pl[fw.t].name,
       value: fw.value,
+      columns: [
+        { name: this.words.value, value: fw.value, text: f.fv(fw.value), total: true },
+        { name: "Share of source", value: this.pl[fw.s].outSum ? (fw.value / this.pl[fw.s].outSum) * 100 : null, text: f.pct((fw.value / (this.pl[fw.s].outSum || 1)) * 100) },
+      ],
       formatted: f.fv(fw.value),
     }));
     const top = [...this.fl].sort((a, b) => b.value - a.value).slice(0, 3);

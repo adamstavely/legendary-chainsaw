@@ -121,12 +121,13 @@ describe("tc-flow-map", () => {
     expect(el.querySelectorAll(".ui-flm__flow[data-rest]")).toHaveLength(7);
   });
 
-  test("the table: source, target, value", async () => {
+  test("the table: source, target, value and its share of the source's flows out", async () => {
     const el = await make();
     await chartMenu(el, ".tc-chart__toggle");
     await settle();
-    expect([...el.querySelectorAll(".tc-chart__table thead th")].map((t) => t.textContent)).toEqual(["Source", "Target", "Value"]);
-    expect([...[...el.querySelectorAll(".tc-chart__table tbody tr")][0].children].map((c) => c.textContent!.trim()).join(" ")).toBe("Harrow Port Saltmere 420");
+    expect([...el.querySelectorAll(".tc-chart__table thead th")].map((t) => t.textContent)).toEqual(["Source", "Target", "Value", "Share of source"]);
+    expect([...[...el.querySelectorAll(".tc-chart__table tbody tr")][0].children].map((c) => c.textContent!.trim()).slice(0, 3).join(" ")).toBe("Harrow Port Saltmere 420");
+    expect([...[...el.querySelectorAll(".tc-chart__table tbody tr")][0].children].at(-1)!.textContent!.trim()).toMatch(/^\d+%$/);
   });
 
   test("the entrance draws the arrows out, the heads last", async () => {

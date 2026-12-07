@@ -12,7 +12,7 @@ import { lazyArray } from "./internal/chart/lazy";
 import { extent, robustMax } from "./internal/chart/scale";
 import { textWidth } from "./internal/chart/text";
 import type { Accessor, Row, TooltipData } from "./internal/chart/types";
-import { calendarCss, calendarMove, calendarPrep, layoutMonths, levelShare, levelShares, monthCount, monthDays, monthFit, monthHit, monthStats, monthStatsView, type CalendarLayout, type CalendarPrep as Prep, type CalendarSelectedChange, type MonthGeo } from "./internal/chart/calendar-month";
+import { calendarCss, calendarMove, dayColumns, calendarPrep, layoutMonths, levelShare, levelShares, monthCount, monthDays, monthFit, monthHit, monthStats, monthStatsView, type CalendarLayout, type CalendarPrep as Prep, type CalendarSelectedChange, type MonthGeo } from "./internal/chart/calendar-month";
 import { isMac } from "./internal/util";
 
 export type { CalendarLayout, CalendarSelectedChange } from "./internal/chart/calendar-month";
@@ -279,12 +279,13 @@ export class TcCalendarHeatmap<T = Row> extends TcChartElement<null, T> {
     // One clock for the whole grid: the SVG fades weeks in with CSS from its start, the canvas reads its progress
     const marks = [{ key: "__clock", to: [1], from: [0], delay: canvas ? 0 : D * 0.9, data: null }];
     const dayFmt = new Intl.DateTimeFormat(f.locale, { month: "long", day: "numeric", weekday: "short", ...(multi ? { year: "numeric" as const } : {}) });
+    const cols = dayColumns(days, { value: this.words.value, goal: month ? this.goal : 0, fv: f.fv, pct: f.pct });
     const events = lazyArray(days.length, (k) => {
       const d = days[k];
       const known = Number.isFinite(d.value);
       const breakdown = d.parts.length ? ` (${d.parts.map((p) => `${p.category} ${f.fv(p.value)}`).join(", ")})` : "";
       const goal = known && month && this.goal ? `, ${f.pct((d.value / this.goal) * 100)} of the goal` : "";
-      return { datum: d.datum as T, index: d.i, key: String(d.t), label: dayFmt.format(d.t), value: known ? d.value : null, formatted: known ? f.fv(d.value) + breakdown + goal : "–" };
+      return { datum: d.datum as T, index: d.i, key: String(d.t), label: dayFmt.format(d.t), value: known ? d.value : null, ...cols(d), formatted: known ? f.fv(d.value) + breakdown + goal : "–" };
     });
     const summary = days.length ? `${plural(days.length, "day")}, max ${f.fv(mx)}${this.goal !== undefined && month ? `, ${days.filter((d) => d.value >= this.goal!).length} at goal` : ""}` : "";
     return { marks, events, summary };

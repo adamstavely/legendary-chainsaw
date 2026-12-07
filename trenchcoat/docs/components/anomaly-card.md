@@ -471,7 +471,7 @@ group named by its question. A status change is confirmed politely with the stat
 
 ## Performance
 
-*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-07 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -480,7 +480,7 @@ group named by its question. A status change is confirmed politely with the stat
 | **This component alone** | 24.1 KB | 6.9 KB |
 | Lit · the library every element is built on, the parts it uses | 15.5 KB | – |
 | `internal/chart/element` · Shared Trenchcoat code | 28.1 KB | – |
-| `internal/chart/xy` · Shared Trenchcoat code | 25.0 KB | – |
+| `internal/chart/xy` · Shared Trenchcoat code | 24.9 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
 | `internal/chart/annotations` · Shared Trenchcoat code | 7.6 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
@@ -488,13 +488,13 @@ group named by its question. A status change is confirmed politely with the stat
 | `internal/chart/period` · Shared Trenchcoat code | 4.3 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/chart/svg-export` · Shared Trenchcoat code | 3.1 KB | – |
+| `internal/chart/table` · Shared Trenchcoat code | 2.7 KB | – |
 | `internal/chart/series` · Shared Trenchcoat code | 2.5 KB | – |
 | `internal/chart/scale` · Shared Trenchcoat code | 2.4 KB | – |
 | `internal/chart/format` · Shared Trenchcoat code | 2.4 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/chart/text` · Shared Trenchcoat code | 1.6 KB | – |
-| `internal/chart/table` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/chart/png-export` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/chart/axis` · Shared Trenchcoat code | 1.4 KB | – |
 | `internal/chart/geometry` · Shared Trenchcoat code | 1.4 KB | – |
@@ -513,8 +513,8 @@ group named by its question. A status change is confirmed politely with the stat
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | [line-chart](line-chart.md) · Element it renders | 2.2 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **145.0 KB** | **48.0 KB** |
-| With Lit – the first component on a page | 160.6 KB | 53.3 KB |
+| **Added to a page that already has Lit** | **146.0 KB** | **48.4 KB** |
+| With Lit – the first component on a page | 161.7 KB | 53.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -522,11 +522,11 @@ group named by its question. A status change is confirmed politely with the stat
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.4 ms** | the gallery demo's data, 178 DOM nodes – to layout, median of 7 |
-| Typical update | **3.0 ms** | one item of series replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.2 ms | series: first render, 178 nodes; update 2.6 ms |
-| 1,000 items | 4.7 ms | series: first render, 178 nodes; update 2.8 ms |
+| First render | **4.3 ms** | the gallery demo's data, 178 DOM nodes – to layout, median of 7 |
+| Typical update | **2.4 ms** | one item of series replaced |
+| First on the page | 23 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.6 ms | series: first render, 178 nodes; update 2.4 ms |
+| 1,000 items | 4.2 ms | series: first render, 178 nodes; update 2.6 ms |
 
 What it renders doesn't grow with series (tested to 1,000 items).
 

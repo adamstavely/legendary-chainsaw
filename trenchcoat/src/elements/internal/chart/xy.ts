@@ -24,7 +24,7 @@ import { dodgeVertical, textWidth, truncate } from "./text";
 import { referenceLabels, referenceLines, type ReferenceLine } from "./reference";
 import { annotationsBehind, annotationItems, annotationsOver, annotationWords, bandAxis, liveBadge, noAnnotations, noteText, numberAxis, resolveAnnotations, trendLine, zoomAndList, type ChartAnnotation, type ChartTrend } from "./annotations";
 import { holdWhileAttended, LiveVoice, windowStart } from "./live";
-import { wideTable } from "./table";
+import { addNotes, wideTable } from "./table";
 import type { Accessor, Row, TooltipData } from "./types";
 
 export type XYColorMode = "highlight" | "categorical";
@@ -203,14 +203,8 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
     const t = wideTable({ header: this.tableHeader(), labels: m.labels, series: names, values, text: (v) => fv(v), total: this.shownTotal !== null, limit });
     // Only the series add up: a band's edges and last period's values leave the Total row empty
     if (t.total) t.total = t.total.map((c, i) => (sums[i] ? c : { raw: null, text: "" }));
-    // The table view names an x's annotations after its last value, as the chart reads them; the CSV keeps the numbers
-    const notes = new Map(this.model.events.map((e) => [e.label, noteText(this.ann, e.index)]));
-    for (const r of t.rows) {
-      const n = notes.get(r.head);
-      const last = r.cells.length - 1;
-      if (n && last >= 0) r.cells[last] = { ...r.cells[last], text: r.cells[last].text + n };
-    }
-    return t;
+    // An x's annotations in a Note column of their own, so every value cell stays a number
+    return addNotes(t, new Map(this.model.events.map((e) => [e.label, this.ann.notes[e.index] ?? []])));
   }
 
   /** The series from all the data, before any zoom or thinning */

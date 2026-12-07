@@ -228,6 +228,9 @@ export class TcHexbinChart<T = Row> extends TcChartElement<Hex, T> {
       key: `${h.i},${h.j}`,
       label: `x ${h.xr}, y ${h.yr}`,
       value: Number.isFinite(h.metric) ? h.metric : null,
+      ...(mode === "count"
+        ? {}
+        : { columns: [{ name, value: Number.isFinite(h.metric) ? h.metric : null, text: Number.isFinite(h.metric) ? this.agg(h.metric, f) : undefined, total: true }, { name: hw.count, value: h.count, text: count(h.count) }] }),
       formatted: mode === "count" ? count(h.count) : `${name.toLowerCase()} ${Number.isFinite(h.metric) ? this.agg(h.metric, f) : "–"}, ${count(h.count)} ${hw.count.toLowerCase()}`,
     }));
     const pk = hexes[peakK];

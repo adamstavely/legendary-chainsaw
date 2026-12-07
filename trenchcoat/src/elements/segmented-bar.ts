@@ -130,7 +130,7 @@ export class TcSegmentedBar<T = Row> extends TcChartElement<number, T> {
       cursor += w + GAP;
       return mark;
     });
-    const events = this.parts.map((q, k) => ({ datum: q.datum, index: k, key: q.label, label: q.label, value: q.value, formatted: `${f.fv(q.value)} (${q.pct})` }));
+    const events = this.parts.map((q, k) => ({ datum: q.datum, index: k, key: q.label, label: q.label, value: q.value, columns: [{ name: this.words.value, value: q.value, text: f.fv(q.value), total: true }, { name: this.words.share, value: q.share * 100, text: q.pct }], formatted: `${f.fv(q.value)} (${q.pct})` }));
     const summary = `Total ${f.fv(total)}. ${this.parts.map((q) => `${q.label} ${q.pct}`).join(", ")}`;
     return { marks, events, summary };
   }

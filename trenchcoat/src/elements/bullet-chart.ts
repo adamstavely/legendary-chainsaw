@@ -122,12 +122,22 @@ export class TcBulletChart<T = Row> extends TcChartElement<BulletRow<T>, T> {
       const tx = Number.isFinite(r.target) ? sx(r.target) : x0;
       return { key: `b:${r.label}`, to: [sx(r.value || 0), tx, 1], from: [x0, tx, 0], enter: [x0, x0, 0], delay: k * this.stagger, data: r };
     });
+    const anyTarget = rows.some((r) => Number.isFinite(r.target));
     const events = rows.map((r) => ({
       datum: r.datum,
       index: r.i,
       key: r.label,
       label: r.label,
       value: Number.isFinite(r.value) ? r.value : null,
+      ...(anyTarget
+        ? {
+            columns: [
+              { name: this.words.value, value: Number.isFinite(r.value) ? r.value : null, text: fvx(r.value), total: true },
+              { name: "Target", value: Number.isFinite(r.target) ? r.target : null, text: Number.isFinite(r.target) ? f.fv(r.target) : undefined },
+              { name: "Of target", value: Number.isFinite(r.target) && Number.isFinite(r.value) ? (r.value / (r.target || 1)) * 100 : null, text: Number.isFinite(r.target) && Number.isFinite(r.value) ? f.pct((r.value / (r.target || 1)) * 100) : undefined },
+            ],
+          }
+        : {}),
       formatted: `${fvx(r.value)}${Number.isFinite(r.target) ? ` / target ${f.fv(r.target)}${Number.isFinite(r.value) ? ` (${f.pct((r.value / (r.target || 1)) * 100)})` : ""}` : ""}`,
     }));
     const summary = rows.map((r) => `${r.label} ${fvx(r.value)}${Number.isFinite(r.target) ? ` (target ${f.fv(r.target)})` : ""}`).join(", ");

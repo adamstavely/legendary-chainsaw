@@ -13,6 +13,15 @@ import "../../src/elements/combo-chart";
 import "../../src/elements/bubble-chart";
 import "../../src/elements/pie-chart";
 import "../../src/elements/bump-chart";
+import "../../src/elements/candlestick-chart";
+import "../../src/elements/box-plot";
+import "../../src/elements/dumbbell-chart";
+import "../../src/elements/bullet-chart";
+import "../../src/elements/pareto-chart";
+import "../../src/elements/parallel-chart";
+import "../../src/elements/slope-chart";
+import "../../src/elements/waterfall-chart";
+import "../../src/elements/funnel-chart";
 import type { TcBarChart } from "../../src/elements/bar-chart";
 import type { TcLineChart } from "../../src/elements/line-chart";
 import type { TcSunburstChart } from "../../src/elements/sunburst-chart";
@@ -290,10 +299,12 @@ describe("the table view matches the CSV", () => {
     expect(csv(el).slice(0, 3)).toEqual([["Point", "Group", "Hours", "Score"], ["Run 1", "A", "1", "3"], ["Run 2", "B", "2", "5"]]);
   });
 
-  test("a pie: item | value", async () => {
+  test("a pie: item | value | share", async () => {
     const el = await chart<HTMLElement>("tc-pie-chart", html`<tc-pie-chart heading="Jobs" .data=${[{ label: "Pending", value: 4 }, { label: "Running", value: 6 }]} still></tc-pie-chart>`);
     const t = grid(await showTable(el));
-    expect(t[0]).toEqual(["Item", "Value"]);
+    expect(t[0]).toEqual(["Item", "Value", "Share"]);
+    expect(t[1]).toEqual(["Pending", "4", "40%"]);
+    expect(csv(el)[1]).toEqual(["Pending", "4", "40"]);
     sameShape(t, csv(el));
   });
 
@@ -314,5 +325,72 @@ describe("the table view matches the CSV", () => {
       ["2025", "1", "2"],
       ["2026", "2", "1"],
     ]);
+  });
+  test("a candlestick chart: a row per period – open, high, low, close, the change and volume each in a column", async () => {
+    const days = [
+      { date: "2026-10-01", open: -80, high: -79.5, low: -80.6, close: -79.8, volume: 12 },
+      { date: "2026-10-02", open: -79.8, high: -79.1, low: -80.1, close: -79.4, volume: 9 },
+    ];
+    const el = await chart<HTMLElement>("tc-candlestick-chart", html`<tc-candlestick-chart heading="Freezer B" .data=${days} .volume=${"volume"} still></tc-candlestick-chart>`);
+    const t = grid(await showTable(el));
+    expect(t[0]).toEqual(["Period", "Open", "High", "Low", "Close", "Change", "Volume"]);
+    expect(t[1]).toEqual(["Oct 1, 2026", "-80", "-79.5", "-80.6", "-79.8", "–", "12"]);
+    expect(t[2][5]).toBe("+0.5%");
+    const file = csv(el);
+    expect(file[0]).toEqual(["Period", "Open", "High", "Low", "Close", "Change", "Volume"]);
+    // The change raw, as a percentage (the date's comma splits this naive reading, so count from the end)
+    expect(Number(file[2].at(-2))).toBeCloseTo(0.5013, 3);
+  });
+
+  test("a box plot: a row per group – sample size, whiskers, quartiles, median and outliers", async () => {
+    const vals = [1, 2, 3, 4, 5, 6, 7, 8, 9, 40].map((value) => ({ group: "A", value }));
+    const el = await chart<HTMLElement>("tc-box-plot", html`<tc-box-plot heading="Turnaround" .data=${vals} still></tc-box-plot>`);
+    const t = grid(await showTable(el));
+    expect(t[0]).toEqual(["Group", "Sample size", "Min (whisker)", "Q1", "Median", "Q3", "Max (whisker)", "Outliers"]);
+    expect(t[1][1]).toBe("10");
+    expect(t[1][7]).toBe("1");
+    sameShape(t, csv(el));
+    // The CSV's numbers raw – the table rounds them as the chart writes them
+    expect(csv(el)[1]).toEqual(["A", "10", "1", "3.25", "5.5", "7.75", "9", "1"]);
+  });
+
+  test("two values per item each get a column: dumbbell start, end and the difference; bullet value, target and share of it", async () => {
+    const dumb = await chart<HTMLElement>("tc-dumbbell-chart", html`<tc-dumbbell-chart heading="Scores" start-label="Spring" end-label="Autumn" .data=${[{ label: "Neuro", start: 69, end: 84 }]} still></tc-dumbbell-chart>`);
+    const d = grid(await showTable(dumb));
+    expect(d.slice(0, 2)).toEqual([["Item", "Spring", "Autumn", "Difference"], ["Neuro", "69", "84", "+15"]]);
+    expect(csv(dumb)[1]).toEqual(["Neuro", "69", "84", "15"]);
+    sameShape(d, csv(dumb));
+    const bullet = await chart<HTMLElement>("tc-bullet-chart", html`<tc-bullet-chart heading="Audits" .data=${[{ label: "Biosafety", value: 72, target: 80 }]} still></tc-bullet-chart>`);
+    const b = grid(await showTable(bullet));
+    expect(b.slice(0, 2)).toEqual([["Measure", "Value", "Target", "Of target"], ["Biosafety", "72", "80", "90%"]]);
+    expect(csv(bullet)[1]).toEqual(["Biosafety", "72", "80", "90"]);
+  });
+
+  test("a pareto chart: value, share and cumulative share; a parallel chart: a column per dimension", async () => {
+    const pareto = await chart<HTMLElement>("tc-pareto-chart", html`<tc-pareto-chart heading="Faults" .data=${[{ label: "Labels", value: 6 }, { label: "Seals", value: 4 }]} still></tc-pareto-chart>`);
+    const p = grid(await showTable(pareto));
+    expect(p.slice(0, 3)).toEqual([["Category", "Value", "Share", "Cumulative"], ["Labels", "6", "60%", "60%"], ["Seals", "4", "40%", "100%"]]);
+    sameShape(p, csv(pareto));
+    const rows = [{ name: "Cryo-EM", uptime: 97, queue: 6 }, { name: "NMR", uptime: 91, queue: 2 }];
+    const par = await chart<HTMLElement>("tc-parallel-chart", html`<tc-parallel-chart heading="Instruments" .data=${rows} .dimensions=${["uptime", "queue"]} .label=${"name"} still></tc-parallel-chart>`);
+    const q = grid(await showTable(par));
+    expect(q[0].slice(1)).toHaveLength(2);
+    expect(q[1]).toEqual(["Cryo-EM", "97", "6"]);
+    expect(csv(par)[1]).toEqual(["Cryo-EM", "97", "6"]);
+  });
+  test("derived columns: a slope's change, a waterfall's running total, a funnel's drop-off", async () => {
+    const slope = await chart<HTMLElement>("tc-slope-chart", html`<tc-slope-chart heading="Uptake" .data=${[{ label: "Imaging", x: "2024", value: 27 }, { label: "Imaging", x: "2025", value: 22 }]} still></tc-slope-chart>`);
+    const sl = grid(await showTable(slope));
+    expect(sl.slice(0, 2)).toEqual([["Item", "2024", "2025", "Change"], ["Imaging", "27", "22", "−5"]]);
+    expect(csv(slope)[1]).toEqual(["Imaging", "27", "22", "-5"]);
+    const fall = await chart<HTMLElement>("tc-waterfall-chart", html`<tc-waterfall-chart heading="Budget" .data=${[{ label: "Awarded", value: 480 }, { label: "Staff", value: -190 }]} still></tc-waterfall-chart>`);
+    const wf = grid(await showTable(fall));
+    expect(wf[0]).toEqual(["Step", "Value", "Cumulative"]);
+    expect(csv(fall)[2]).toEqual(["Staff", "-190", "290"]);
+    const funnel = await chart<HTMLElement>("tc-funnel-chart", html`<tc-funnel-chart heading="Ideas" .data=${[{ label: "Logged", value: 200 }, { label: "Drafted", value: 150 }]} still></tc-funnel-chart>`);
+    const fn = grid(await showTable(funnel));
+    expect(fn[0].at(-1)).toBe("Drop-off");
+    expect(fn[2].at(-1)).toBe("50");
+    sameShape(fn, csv(funnel));
   });
 });

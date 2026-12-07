@@ -120,12 +120,17 @@ export class TcFunnelChart<T = Row> extends TcChartElement<Stage<T>, T> {
     this.stages = rows.map((r, i) => ({ i, label: r.label, value: r.value, rate: rates[i], w: Math.max(list ? barH : 10, (r.value / widest) * plotW), hi: hi.has(i), ink: emphasisInk(hi.has(i)), datum: r.d }));
     const marks = this.stages.map((s, i) => ({ key: `f:${s.label}`, to: [s.w, 1], from: [s.w * 0.15, 0], enter: [0, 0], delay: i * this.stagger, data: s }));
     const rateText = (s: Stage<T>) => `${f.pct(s.rate ?? 0)} of ${first ? "first" : "previous"} step`;
-    const events = this.stages.map((s) => ({
+    const events = this.stages.map((s, i) => ({
       datum: s.datum,
       index: s.i,
       key: s.label,
       label: s.label,
       value: s.value,
+      columns: [
+        { name: this.words.value, value: s.value, text: f.fv(s.value), total: true },
+        { name: first ? "Of first step" : "Of previous step", value: s.rate, text: s.rate !== null ? f.pct(s.rate) : "" },
+        { name: "Drop-off", value: i > 0 ? this.stages[i - 1].value - s.value : null, text: i > 0 ? f.fv(this.stages[i - 1].value - s.value) : "" },
+      ],
       formatted: `${f.fv(s.value)}${s.rate !== null ? ` · ${rateText(s)}` : ""}`,
     }));
     const n = this.stages.length;

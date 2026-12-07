@@ -157,7 +157,7 @@ export class TcParallelChart<T = Row> extends TcChartElement<PLine<T> | null, T>
     }
     const events = lazyArray(lines.length, (k) => {
       const l = lines[k];
-      return { datum: l.datum, index: l.i, key: `${l.i}`, label: this.rowName(l), value: Number.isFinite(l.vals[0]) ? l.vals[0] : null, formatted: dims.map((_, j) => `${names[j]} ${Number.isFinite(l.vals[j]) ? fmts[j](l.vals[j]) : "–"}`).join(", ") };
+      return { datum: l.datum, index: l.i, key: `${l.i}`, label: this.rowName(l), value: Number.isFinite(l.vals[0]) ? l.vals[0] : null, columns: dims.map((_, j) => ({ name: names[j], value: Number.isFinite(l.vals[j]) ? l.vals[j] : null, text: Number.isFinite(l.vals[j]) ? fmts[j](l.vals[j]) : undefined })), formatted: dims.map((_, j) => `${names[j]} ${Number.isFinite(l.vals[j]) ? fmts[j](l.vals[j]) : "–"}`).join(", ") };
     });
     const summary = rows.length ? `${plural(rows.length, "row")}, ${plural(dims.length, "axis", "axes")} (${names.join(", ")})` : "";
     return { marks, events, summary };

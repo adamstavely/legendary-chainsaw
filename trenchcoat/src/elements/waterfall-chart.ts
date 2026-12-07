@@ -162,7 +162,7 @@ export class TcWaterfallChart<T = Row> extends TcChartElement<Step, T> {
       const y1 = y(s.end);
       return { key: `w:${s.label}`, to: [y0, y1, 1], from: [y0, y0, 0], enter: [y0, y0, 0], delay: s.k * this.stagger, data: s };
     });
-    const events = steps.map((s) => ({ datum: (s.datum as T) ?? null, index: s.k, key: s.label, label: s.label, value: s.value, formatted: this.stepText(s, f) }));
+    const events = steps.map((s) => ({ datum: (s.datum as T) ?? null, index: s.k, key: s.label, label: s.label, value: s.value, columns: [{ name: this.words.value, value: s.value, text: this.stepText(s, f), total: true }, { name: this.stepWords.cumulative, value: s.end, text: f.fv(s.end) }], formatted: this.stepText(s, f) }));
     const summary = steps.map((s) => `${s.label} ${s.kind === "total" ? f.fv(s.value) : this.signed(s.value, f)}`).join(", ");
     return { marks, events, summary };
   }
