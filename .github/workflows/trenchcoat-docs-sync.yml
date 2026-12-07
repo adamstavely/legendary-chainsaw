@@ -3,7 +3,8 @@ name: Trenchcoat docs sync
 # Mirrors trenchcoat/docs/ (every gallery page as Markdown) and the standalone gallery to the trenchcoat-docs repo on a
 # merge to main, so a new component's page appears there with no manual steps. CI's "Markdown docs" check keeps docs/
 # current on every PR, so main's copy is always the one to publish. The folders it copies are replaced – a page removed
-# here is removed there – and nothing else in trenchcoat-docs is touched, so files added there directly stay.
+# here is removed there, and a folder removed here is removed there (they're listed in trenchcoat-docs' .synced-folders)
+# – and nothing else in trenchcoat-docs is touched, so files and folders added there directly stay.
 #
 # Pushes with a deploy key: TRENCHCOAT_DOCS_DEPLOY_KEY is the private half, and trenchcoat-docs has the public half as
 # a deploy key with write access. Run it by hand (Actions → Trenchcoat docs sync → Run workflow) to resync everything.
@@ -51,11 +52,23 @@ jobs:
         if: steps.key.outputs.ok == 'true'
         run: |
           # Each folder docs/ has is replaced (a page removed here is removed there); top-level files are copied over.
-          # Anything else in trenchcoat-docs – files added there directly – is left alone
+          # A folder the last sync copied that docs/ no longer has is removed: .synced-folders lists what the sync owns.
+          # Anything else in trenchcoat-docs – files and folders added there directly – is left alone
+          if [ -f docs/.synced-folders ]; then
+            while IFS= read -r name; do
+              case "$name" in ""|.*|*/*) continue ;; esac
+              if [ ! -d "source/trenchcoat/docs/$name" ] && [ -d "docs/$name" ]; then
+                echo "removing $name/ – it's no longer in trenchcoat/docs"
+                rm -rf -- "docs/$name"
+              fi
+            done < docs/.synced-folders
+          fi
+          : > docs/.synced-folders
           for dir in source/trenchcoat/docs/*/; do
             name="$(basename "$dir")"
             mkdir -p "docs/$name"
             rsync -a --delete "$dir" "docs/$name/"
+            echo "$name" >> docs/.synced-folders
           done
           find source/trenchcoat/docs -maxdepth 1 -type f -exec cp {} docs/ \;
           cp source/trenchcoat/standalone/trenchcoat-gallery.html docs/
