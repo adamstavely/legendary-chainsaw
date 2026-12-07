@@ -37,9 +37,6 @@
         "person": {
           "type": "string"
         },
-        "unknown": {
-          "type": "string"
-        },
         "company": {
           "type": "string"
         },
@@ -47,6 +44,9 @@
           "type": "string"
         },
         "bank": {
+          "type": "string"
+        },
+        "unknown": {
           "type": "string"
         }
       },

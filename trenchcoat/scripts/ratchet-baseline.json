@@ -249,9 +249,6 @@
     "KB over the 30 KB element budget": 8,
     "hand-rolled listbox or menu (use <tc-select>, <tc-combobox> or <tc-menu-morph>)": 1
   },
-  "src/elements/commit-history.ts": {
-    "clock/environment read": 1
-  },
   "src/elements/configuration-release-control.ts": {
     "KB over the 30 KB element budget": 41
   },

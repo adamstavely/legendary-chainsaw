@@ -34,7 +34,6 @@ components are being ported to Lit web components (`audit/lit-port-plan.md`); th
 - **Approval Chain** (`approval-chain.tsx`) – Several people signing off in order – who's next and who's overdue in words, with Approve, Decline with a note, and Delegate for the person it's waiting on
 - **Artifact Panel** (`artifact-panel.tsx`) – Everything a run produced in one place – files, code, documents and images with a preview for each, versions you can diff, and download
 - **Assignee Picker** (`assignee-picker.tsx`) – Assign a case or task to a person, a team or a team's round-robin – a chip that opens a search with Assign to me, each person's open items and a load bar against their capacity, Away and Over capacity in words, and Unassign
-- **Assistant Setup** (`assistant-setup.tsx`) – first-run setup for an assistant: a goal, a role, then a review of the persona, templates and tools it sets up, each of which can be switched off before Start
 - **Attestation Check** (`attestation-check.tsx`) – Verify a signed evidence package by its hash or file – signature, chain integrity and what it covers, checked locally
 - **Audience Mix** (`audience-mix.tsx`) – Who is reading – a sector mix as bars, an internal-versus-external split and the top places, each with its share, and the row under the pointer or focus named in full
 - **Autonomy Dial** (`autonomy-dial.tsx`) – How much an agent may do on its own – a three-stop dial, and its real actions gliding between “Runs on its own” and “Asks you first”, with a lock for what always asks
@@ -94,7 +93,6 @@ components are being ported to Lit web components (`audit/lit-port-plan.md`); th
 - **Command Menu** (`command-menu.tsx`) – Search and run anything from one field – tool actions with logos and ⌘1–⌘5, everyday commands with icons
 - **Comment Thread** (`comment-thread.tsx`) – One comment with replies – an assistant reports what it did, folds open details and answers @mentions
 - **Comments Panel** (`comments-panel.tsx`) – Comment feed with filters, runnable /edit commands, resolve and a composer
-- **Commit History** (`commit-history.tsx`) – the commits on a branch by day, with checks, refs and copyable hashes, merges that fold their commits, picking two to compare, and Load more
 - **Confidence Brief** (`confidence-brief.tsx`) – An answer explained for someone who wasn't there – what we conclude, the kind of uncertainty, what would change it, assumptions, signs to watch and the track record
 - **Configuration release control** (`configuration-release-control.tsx`) – A configuration version moving through environments: the pipeline, a gate on evidence and approvals, confirmed promote and rollback
 - **Conflict Radar** (`conflict-radar.tsx`) – Which parallel agents touch the same files and where they collide – a grid of files by agents, conflicts first, status in words, and who changed which lines
@@ -115,7 +113,6 @@ components are being ported to Lit web components (`audit/lit-port-plan.md`); th
 - **Day Rhythm** (`day-rhythm.tsx`) – A typical day as a strip of blocks by kind of place or activity – Home, Work, Transit – one row per kind of day, with hour ticks, a now marker, a legend and the block under the pointer named in full
 - **Decision Card** (`decision-card.tsx`) – One question an agent needs answered before it carries on, docked above the composer – how long it has waited, numbered options with one recommended (focused, never picked), 1–9 to pick, Something else, or Approve and Decline with a reason, a queue to step through, and a receipt with Undo
 - **Decision Inbox** (`decision-inbox.tsx`) – Open decisions with two quick answers each – answered ones confirm and fold away
-- **Decision Table** (`decision-table.tsx`) – a policy as rules, with hit policy and hit counts: test a case, see which rules match and why, and get warnings about overlaps, rules that never fire and gaps
 - **Deploy Channels** (`deploy-channels.tsx`) – Where an agent can be reached, one row per channel – live first, status as a mark and a word, the version it serves, last week's messages, and Set up, Configure, Pause or Resume
 - **Dialog** (`dialog.tsx`) – A native modal with interactive content and restored focus
 - **Diff Table** (`diff-table.tsx`) – An AI's proposed edits to a table, reviewed in place – old values struck and new ones marked, added and removed rows, accept or reject per edit, per row or all, undo, a popover with the reason, and edits that sweep in while streaming
@@ -123,7 +120,6 @@ components are being ported to Lit web components (`audit/lit-port-plan.md`); th
 - **Digest** (`digest.tsx`) – A one-minute digest of a pile of information, arranged around what the reader needs – what matters, what to do (ticked off as you go), what changed and what's safe to ignore, with a reading-time estimate and points that cite their sources
 - **Disagreement Banner** (`disagreement-banner.tsx`) – When today's answer contradicts an earlier one on the same question – both side by side, the difference marked
 - **Dropzone** (`dropzone.tsx`) – Drag files in and watch them upload – fanning documents, colored type badges, progress with time left, errors with retry
-- **Dry Run** (`dry-run.tsx`) – what an action would do before it runs: simulated effects grouped by kind with diffs, field changes and receipts, warnings, totals, then Run for real
 - **Dumbbell Chart** (`dumbbell-chart.tsx`) – Two values per item, before and after or target and actual, as a hollow and a solid dot joined by a bar, ordered by the second, the biggest move emphasised, bars that stretch in, and a table view
 - **Edit Region** (`edit-region.tsx`) – Brush a mask over an image and say what should change – brush, eraser and a box you move from the keyboard, undo and redo, how much is selected, and Generate with the mask as a PNG at the image's size
 - **Email Draft** (`email-draft.tsx`) – Agent-written email for review – switch recipient and tone, edit inline, remove the attachment, send or discard with undo
@@ -332,7 +328,6 @@ components are being ported to Lit web components (`audit/lit-port-plan.md`); th
 - **Speed Reader** (`speed-reader.tsx`) – Speed reading one word at a time in a fixed frame – the recognition point on a guide mark, longer pauses at sentence ends, 100–1000 words a minute, 1–3 words at a time, a scrubber with the time left, and the sentence around the word when paused
 - **Spend Limits** (`spend-limits.tsx`) – Spend caps per member, team or API key – the workspace default on top, each row's spent of its cap in words and a meter, over-limit rows first, the cap edited in place, Block / Warn / Notify at the cap, Remove and Add limit
 - **Stack Trace** (`stack-trace.tsx`) – an error and its stack (V8, Firefox/Safari, Python, Java): the project's own frames with file:line buttons, library frames folded, source lines with the failing one marked, and the "Caused by" chain
-- **State Machine** (`state-machine.tsx`) – states and labelled transitions laid out from the initial state: the current state, the path so far with visit counts, events to fire that say why when they can't, unreachable states flagged, and a transitions table
 - **Status Tracker** (`status-tracker.tsx`) – Where work stands in a fixed sequence of steps – gates or stages on a line, each cleared, pending, blocked or not reached in words and marks, the line filling as they clear, the current step marked, a legend, and a step's evidence record on click
 - **Step Inspector** (`step-inspector.tsx`) – One workflow step's settings – its title and each input with where it comes from, typed in or mapped from an earlier step's output as a chip ("Extract fields › amount"), what's missing in words, Test with sample, and the last run's input and output as JSON
 - **Step Picker** (`step-picker.tsx`) – What to add next to a workflow – a search over step kinds and tools grouped as Triggers, AI, Tools, Logic, People and Output, led by suggested steps with why and recent ones, inline or as a popover by the button that opened it
@@ -357,7 +352,6 @@ components are being ported to Lit web components (`audit/lit-port-plan.md`); th
 - **Thinking Loader** (`thinking-loader.tsx`) – A small working pill for AI replies – an eight-ray spinner and a shimmering label that rolls through phases and settles on a check
 - **Thinking State** (`thinking-state.tsx`) – AI working panel with a live timer, searched sources and thinking steps that appear one by one
 - **Thread Header** (`thread-header.tsx`) – The bar at the top of a chat thread – the title renamed in place, model and project chips, Share, side-panel toggles and a menu of actions, folding into the menu when narrow
-- **Threat Model** (`threat-model.tsx`) – a data-flow diagram of an AI feature with trust boundaries, personal-data and secret marks, and STRIDE threats as numbered badges and a filterable list
 - **Tile Grid Map** (`tile-grid-map.tsx`) – A value per region as equal-size square or hex tiles that keep the map's rough shape, stepped shades with a legend; US states built in, or your own grid.
 - **To-do List** (`todo-list.tsx`) – A to-do list people keep themselves – add, tick off, edit in place, move with Alt + arrows and remove with Undo, with All / To do / Done tabs, progress and Clear done
 - **Toaster** (`toaster.tsx`) – Calm toasts from anywhere – a stack that fans out on hover, promise toasts that morph from spinner to check, swipe to dismiss

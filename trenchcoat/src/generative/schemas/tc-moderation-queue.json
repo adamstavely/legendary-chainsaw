@@ -40,10 +40,10 @@
         "keep": {
           "type": "string"
         },
-        "escalate": {
+        "restrict": {
           "type": "string"
         },
-        "restrict": {
+        "escalate": {
           "type": "string"
         }
       },
