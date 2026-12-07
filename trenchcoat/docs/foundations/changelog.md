@@ -2,7 +2,7 @@
 
 # Changelog
 
-## Unreleased – Maps, cohort and horizon charts; chart annotations, a live line, PNG download and a period switcher; Chat Message and Chat Thread, streaming Markdown, Stack Trace, Prompt Enhancer, NL Filter, PDF Viewer; a message queue in Chat Composer; a flame graph on Trace Waterfall
+## 0.41.0 – Maps, cohort and horizon charts; chart annotations, a live line, PNG download and a period switcher; one value per chart table cell, with the CSV to match; Chat Message and Chat Thread, streaming Markdown, Stack Trace, Prompt Enhancer, NL Filter, PDF Viewer; a message queue in Chat Composer; a flame graph on Trace Waterfall
 
 - **New maps** on the chart base (⋮ menu, table view, CSV, SVG, alt text, locale), with a shared GeoJSON module (`internal/geo.ts`: projections, paths, centroids, neighbours for the arrow keys) – pages pass their own `regions`:
   - **[Choropleth Map](../components/choropleth-map.md)** (`tc-choropleth-map`): regions shaded in steps by value (quantize, quantile or `thresholds`; sequential or diverging), a stepped legend, hatched no-data regions, the highest and lowest ranked beside the map, arrow keys between neighbouring regions and a selectable region (`tc-region-select`).
