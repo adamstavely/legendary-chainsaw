@@ -2,6 +2,10 @@
 
 # Changelog
 
+## 0.42.0 – Side Nav: a subtitle under the brand
+
+- **[Side Nav](../components/side-nav.md):** `brand-subtitle` (`brandSubtitle`) puts a short, quieter line under the product's name – what the product is, say ("Live architecture"). It sits inside the brand link, is cut off with an ellipsis when long, and is hidden from sight in the rail. `--tc-snav-brand-subtitle-size` sets its size (`--tc-font-size-xs` by default). Without it, the brand is unchanged.
+
 ## 0.41.0 – Maps, cohort and horizon charts; chart annotations, a live line, PNG download and a period switcher; one value per chart table cell, with the CSV to match; Chat Message and Chat Thread, streaming Markdown, Stack Trace, Prompt Enhancer, NL Filter, PDF Viewer; a message queue in Chat Composer; a flame graph on Trace Waterfall
 
 - **New maps** on the chart base (⋮ menu, table view, CSV, SVG, alt text, locale), with a shared GeoJSON module (`internal/geo.ts`: projections, paths, centroids, neighbours for the arrow keys) – pages pass their own `regions`:

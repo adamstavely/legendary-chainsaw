@@ -30,7 +30,9 @@ icon-only rail.
 
 1. **Head** `.ui-snav__head` – the brand and the collapse button; `--tc-snav-head-gap` is the space under it
 2. **Brand** `.ui-snav__brand` – the logo and the product's name, a link when `brand-href` is set; the name's size
-   and weight are `--tc-snav-brand-size` and `--tc-snav-brand-weight`, the logo's box `--tc-snav-logo-size`
+   and weight are `--tc-snav-brand-size` and `--tc-snav-brand-weight`, the logo's box `--tc-snav-logo-size`. With
+   `brand-subtitle`, a quieter line sits under the name (`.ui-snav__brand-subtitle`, sized by
+   `--tc-snav-brand-subtitle-size`) and is hidden from sight in the rail
 3. **Collapse** `.ui-snav__toggle` – folds the bar into a rail and back
 4. **Nav** `.ui-snav__nav` – the navigation landmark, named by `label`
 5. **Section** `.ui-snav__section` – a caption over a group of items
@@ -49,6 +51,7 @@ The brand takes its size and the space under it from the page too:
 |---|---|---|
 | `--tc-snav-brand-size` | The product name's font size | The bar's own size (`--tc-font-size-md`) |
 | `--tc-snav-brand-weight` | The product name's weight | `--tc-font-weight-semibold` |
+| `--tc-snav-brand-subtitle-size` | The size of the line under the name (`brand-subtitle`) | `--tc-font-size-xs` |
 | `--tc-snav-logo-size` | The logo's width and height | 28px, never more than the rail's inner width (44px by default) |
 | `--tc-snav-head-gap` | The space between the brand's row and the first item, open or as a rail | `--tc-space-2`, the space between the bar's other parts |
 

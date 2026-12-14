@@ -9,7 +9,7 @@
 An app's main navigation down the side – brand, places with icons and badges in sections, the current page, real links with a cancelable `tc-navigate` for routing, a footer of the page's own and a fold into an icon-only rail
 
 - **Element:** `<tc-side-nav>`
-- **Size:** 7.4 KB gzip · 22.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.6 KB gzip · 23.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -71,6 +71,7 @@ The brand takes its size and the space under it from the page too:
 |---|---|---|
 | `--tc-snav-brand-size` | The product name's font size | The bar's own size (`--tc-font-size-md`) |
 | `--tc-snav-brand-weight` | The product name's weight | `--tc-font-weight-semibold` |
+| `--tc-snav-brand-subtitle-size` | The size of the line under the name (`brand-subtitle`) | `--tc-font-size-xs` |
 | `--tc-snav-logo-size` | The logo's width and height | 28px, never more than the rail's inner width (44px by default) |
 | `--tc-snav-head-gap` | The space between the brand's row and the first item, open or as a rail | `--tc-space-2`, the space between the bar's other parts |
 
@@ -207,6 +208,7 @@ export class SideNavExample {
 | `items` | – | `SideNavItem[]` | `[]` | The places, top to bottom |
 | `current` | `current` | `string \| null` | `null` | The id of the current page's item – it gets aria-current="page" |
 | `brand` | `brand` | `string` | `""` | The product's name at the top |
+| `brandSubtitle` | `brand-subtitle` | `string` | `""` | A short line under the product's name, e.g. what it is ("Live architecture"); hidden in the rail |
 | `brandHref` | `brand-href` | `string \| undefined` | `undefined` | Where the brand links to; without it the brand is plain text |
 | `brandIcon` | – | `Element \| undefined` | `undefined` | The product's logo (an SVG or img element), cloned before its name |
 | `label` | `label` | `string` | `"Main"` | The navigation landmark's name |
@@ -236,13 +238,14 @@ export class SideNavExample {
 | `--tc-snav-brand-weight` | `var(--tc-font-weight-semibold)` – not set; this fallback applies |
 | `--tc-snav-brand-size` | `1em` – not set; this fallback applies |
 | `--tc-snav-brand-line-height` | `1.2` – not set; this fallback applies |
+| `--tc-snav-brand-subtitle-size` | `var(--tc-font-size-xs)` – not set; this fallback applies |
 | `--tc-snav-logo-size` | `28px` – not set; this fallback applies |
 | `--tc-snav-item-gap` | `var(--tc-space-0-5)` – not set; this fallback applies |
 | `--tc-snav-item-height` | `var(--tc-control-h-md)` – not set; this fallback applies |
 
-#### Design tokens it reads (42)
+#### Design tokens it reads (43)
 
-`--tc-accent-solid`, `--tc-accent-text`, `--tc-border-subtle`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-control-h-md`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-focus-ring`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-semibold`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-primary`, `--tc-text-secondary`
+`--tc-accent-solid`, `--tc-accent-text`, `--tc-border-subtle`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-control-h-md`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-focus-ring`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -275,7 +278,7 @@ export class SideNavExample {
 | `brandIcon` | `el.brandIcon = …;` | `<… brandIcon={…} />` | `<tc-side-nav :brandIcon="…">` | `<tc-side-nav [brandIcon]="…">` | `<tc-side-nav {brandIcon}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-side-nav :labels="…">` | `<tc-side-nav [labels]="…">` | `<tc-side-nav {labels}>` |
 
-*Also attributes: `current`, `brand`, `brand-href`, `label`, `collapsed`, `collapsible` – see the API table.*
+*Also attributes: `current`, `brand`, `brand-subtitle`, `brand-href`, `label`, `collapsed`, `collapsible` – see the API table.*
 
 ### Events
 

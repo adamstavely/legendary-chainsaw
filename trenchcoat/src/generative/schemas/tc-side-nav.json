@@ -20,6 +20,10 @@
       "type": "string",
       "description": "The product's name at the top"
     },
+    "brandSubtitle": {
+      "type": "string",
+      "description": "A short line under the product's name, e.g. what it is (\"Live architecture\"); hidden in the rail"
+    },
     "brandHref": {
       "type": "string",
       "description": "Where the brand links to; without it the brand is plain text"

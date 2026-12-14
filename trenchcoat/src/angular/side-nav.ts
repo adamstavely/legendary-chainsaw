@@ -27,6 +27,10 @@ export class SideNav {
   @Input() set brand(v: TcSideNav["brand"]) {
     this.#el.brand = v;
   }
+  /** A short line under the product's name, e.g. what it is ("Live architecture"); hidden in the rail */
+  @Input() set brandSubtitle(v: TcSideNav["brandSubtitle"]) {
+    this.#el.brandSubtitle = v;
+  }
   /** Where the brand links to; without it the brand is plain text */
   @Input() set brandHref(v: TcSideNav["brandHref"]) {
     this.#el.brandHref = v;
