@@ -538,6 +538,9 @@ export class TcSegmentedControl extends TcElement {
   justify-content: center;
   height: var(--tc-segmented-control-h);
   padding: 0 var(--tc-segmented-control-px);
+  /* Never narrower than its content: text spacing or a longer label widens it at once, before measure() catches up, so
+     nothing is cut off (WCAG 1.4.12). A shrinking option still glides down */
+  min-width: max-content;
   overflow: clip;
   border-radius: calc(var(--tc-seg-track-radius) - var(--tc-seg-pad));
   white-space: nowrap;
