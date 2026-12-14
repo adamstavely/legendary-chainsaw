@@ -201,6 +201,28 @@ describe(`tc-segmented-control`, () => {
   });
 });
 
+test("text spacing applied after render (WCAG 1.4.12) never cuts a label off, not even for a frame", async () => {
+  for (const variant of ["buttons", "tray", "underline"] as const) {
+    for (const fullWidth of [false, true]) {
+      const el = await fixture<TcSegmentedControl>(
+        html`<div style="width: 600px"><tc-segmented-control aria-label="Pick" variant=${variant} ?full-width=${fullWidth} .options=${[...options, { value: "c", label: "Gamma ray", count: 12 }]}></tc-segmented-control></div>`,
+      );
+      await Promise.all(document.getAnimations().map((a) => a.finished));
+      const style = document.createElement("style");
+      style.textContent = "* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }";
+      document.head.append(style);
+      try {
+        // Read at once: before the observer re-measures and while no width has glided yet
+        const cut = [...el.querySelectorAll<HTMLElement>(".ui-seg__opt")].filter((b) => b.scrollWidth > b.clientWidth + 1).map((b) => b.textContent);
+        expect(cut, `${variant}${fullWidth ? " full-width" : ""}`).toEqual([]);
+      } finally {
+        style.remove();
+        cleanup();
+      }
+    }
+  }
+});
+
 test("removing the element stops its observers and timers", async () => {
   const disconnect = vi.spyOn(ResizeObserver.prototype, "disconnect");
   const el = await fixture<TcSegmentedControl>(html`<tc-segmented-control aria-label="Pick" .options=${options}></tc-segmented-control>`);
