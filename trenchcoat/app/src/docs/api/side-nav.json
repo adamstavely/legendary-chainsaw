@@ -30,6 +30,14 @@
      "readonly": false
     },
     {
+     "name": "brandSubtitle",
+     "attribute": "brand-subtitle",
+     "type": "string",
+     "default": "\"\"",
+     "description": "A short line under the product's name, e.g. what it is (\"Live architecture\"); hidden in the rail",
+     "readonly": false
+    },
+    {
      "name": "brandHref",
      "attribute": "brand-href",
      "type": "string | undefined",
@@ -137,6 +145,11 @@
      "fallback": true
     },
     {
+     "name": "--tc-snav-brand-subtitle-size",
+     "value": "var(--tc-font-size-xs)",
+     "fallback": true
+    },
+    {
      "name": "--tc-snav-logo-size",
      "value": "28px",
      "fallback": true
@@ -175,6 +188,7 @@
     "--tc-font-size-md",
     "--tc-font-size-xs",
     "--tc-font-weight-medium",
+    "--tc-font-weight-regular",
     "--tc-font-weight-semibold",
     "--tc-icon-muted",
     "--tc-line-height-none",
@@ -283,6 +297,10 @@
     {
      "name": "brand",
      "attribute": "brand"
+    },
+    {
+     "name": "brandSubtitle",
+     "attribute": "brand-subtitle"
     },
     {
      "name": "brandHref",
@@ -494,7 +512,7 @@
   "windowed": false
  },
  "size": {
-  "min": 23051,
-  "gzip": 7571
+  "min": 23832,
+  "gzip": 7735
  }
 }

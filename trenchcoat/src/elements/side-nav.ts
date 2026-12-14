@@ -17,8 +17,9 @@ import { safeUrl } from "./internal/safe-url";
  * The element renders its own parts first, so reading and Tab order is brand, items, then the page's children, which
  * sit at the bottom. Arrow keys also move between items; Home and End go to the first and last.
  * A white bar with a hairline edge, the current item tinted.
+ * `brand-subtitle` puts a short line under the product's name (what it is, say).
  * Sized from the page with custom properties on tc-side-nav: --tc-snav-brand-size, --tc-snav-brand-weight,
- * --tc-snav-brand-line-height and --tc-snav-logo-size for the brand; --tc-snav-head-gap under it;
+ * --tc-snav-brand-line-height, --tc-snav-brand-subtitle-size and --tc-snav-logo-size for the brand; --tc-snav-head-gap under it;
  * --tc-snav-item-gap between items (default --tc-space-0-5) and --tc-snav-item-height for each item's least height
  * (default --tc-control-h-md) – the rail uses the same two.
  *
@@ -90,6 +91,8 @@ export class TcSideNav extends TcElement {
   @property() accessor current: string | null = null;
   /** The product's name at the top */
   @property() accessor brand = "";
+  /** A short line under the product's name, e.g. what it is ("Live architecture"); hidden in the rail */
+  @property({ attribute: "brand-subtitle" }) accessor brandSubtitle = "";
   /** Where the brand links to; without it the brand is plain text */
   @property({ attribute: "brand-href" }) accessor brandHref: string | undefined = undefined;
   /** The product's logo (an SVG or img element), cloned before its name */
@@ -190,7 +193,10 @@ export class TcSideNav extends TcElement {
 
   private brandPart() {
     if (!this.brand && !this.brandIcon) return nothing;
-    const body = html`${this.icon(this.brandIcon, "ui-snav__logo")}<span class="ui-snav__brand-name">${this.brand}</span>`;
+    const name = html`<span class="ui-snav__brand-name">${this.brand}</span>`;
+    const body = html`${this.icon(this.brandIcon, "ui-snav__logo")}${this.brandSubtitle
+      ? html`<span class="ui-snav__brand-text">${name}<span class="ui-snav__brand-subtitle">${this.brandSubtitle}</span></span>`
+      : name}`;
     const href = this.brandHref ? safeUrl(this.brandHref) : undefined;
     return href
       ? html`<a class="ui-snav__brand" href=${href} title=${ifDefined(this.collapsed ? this.brand : undefined)} @click=${(e: MouseEvent) => this.navigateBrand(e, href)}>${body}</a>`
@@ -270,6 +276,9 @@ export class TcSideNav extends TcElement {
 /* A line height relative to the name's own size (--tc-snav-brand-line-height, 1.2 by default), so a large name isn't
    clipped by the bar's fixed one */
 .ui-snav__brand-name { overflow: hidden; font-size: var(--tc-snav-brand-size, 1em); line-height: var(--tc-snav-brand-line-height, 1.2); text-overflow: ellipsis; white-space: nowrap; }
+/* The subtitle sits under the name, smaller and quieter (--tc-snav-brand-subtitle-size, --tc-font-size-xs by default) */
+.ui-snav__brand-text { display: flex; flex-direction: column; min-width: 0; }
+.ui-snav__brand-subtitle { overflow: hidden; font-size: var(--tc-snav-brand-subtitle-size, var(--tc-font-size-xs)); font-weight: var(--tc-font-weight-regular); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); text-overflow: ellipsis; white-space: nowrap; }
 .ui-snav__logo { display: grid; flex: none; place-items: center; width: min(var(--tc-snav-logo-size, 28px), var(--tc-snav-rail) - 2 * var(--tc-space-2)); aspect-ratio: 1; }
 .ui-snav__logo > * { max-width: 100%; max-height: 100%; }
 .ui-snav__toggle { display: grid; flex: none; place-items: center; width: var(--tc-control-h-md); height: var(--tc-control-h-md); border-radius: var(--tc-radius-md); color: var(--tc-icon-muted); }
@@ -311,7 +320,7 @@ export class TcSideNav extends TcElement {
 
 /* The rail: icons only, centred; the label stays the item's name for screen readers */
 [data-ui="snav"][collapsed] .ui-snav__link { justify-content: center; padding: 0; }
-[data-ui="snav"][collapsed] :is(.ui-snav__label, .ui-snav__badge, .ui-snav__brand-name, .ui-snav__section) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-ui="snav"][collapsed] :is(.ui-snav__label, .ui-snav__badge, .ui-snav__brand-name, .ui-snav__brand-subtitle, .ui-snav__section) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-ui="snav"][collapsed] .ui-snav__brand { flex: none; justify-content: center; }
 [data-ui="snav"][collapsed] .ui-snav__dot { position: absolute; top: 6px; right: 10px; display: block; width: 6px; height: 6px; border-radius: var(--tc-radius-full); background: var(--tc-accent-solid); }
 

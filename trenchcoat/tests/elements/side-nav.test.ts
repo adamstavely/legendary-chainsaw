@@ -242,6 +242,25 @@ describe("tc-side-nav", () => {
     probe.remove();
   });
 
+  test("brand-subtitle puts a quieter line under the name, inside the brand link; the rail hides it from sight", async () => {
+    const el = await fixture<TcSideNav>(html`<tc-side-nav brand="Archmap" brand-subtitle="Live architecture" brand-href="#home" collapsible .items=${ITEMS}></tc-side-nav>`);
+    const brand = el.querySelector<HTMLAnchorElement>("a.ui-snav__brand")!;
+    const name = brand.querySelector<HTMLElement>(".ui-snav__brand-name")!;
+    const sub = brand.querySelector<HTMLElement>(".ui-snav__brand-subtitle")!;
+    expect(text(sub)).toBe("Live architecture");
+    expect(sub.getBoundingClientRect().top).toBeGreaterThanOrEqual(name.getBoundingClientRect().bottom - 1);
+    expect(parseFloat(getComputedStyle(sub).fontSize)).toBeLessThan(parseFloat(getComputedStyle(name).fontSize));
+    expect(getComputedStyle(sub).color).not.toBe(getComputedStyle(name).color);
+    expect(getComputedStyle(sub).textOverflow).toBe("ellipsis");
+    el.collapsed = true;
+    await el.updateComplete;
+    expect(sub.getBoundingClientRect().width).toBeLessThanOrEqual(1);
+    // Without one, the brand is as it was: the name straight after the logo
+    const plain = await fixture<TcSideNav>(html`<tc-side-nav brand="Archmap" .items=${ITEMS}></tc-side-nav>`);
+    expect(plain.querySelector(".ui-snav__brand-subtitle")).toBeNull();
+    expect(plain.querySelector(".ui-snav__brand > .ui-snav__brand-name")).not.toBeNull();
+  });
+
   test("a large brand name isn't clipped: its line height follows its own size, not the bar's", async () => {
     const el = await fixture<TcSideNav>(html`<tc-side-nav brand="Intellect" brand-href="#home" .items=${ITEMS} style="line-height: 16px; --tc-snav-brand-size: 48px"></tc-side-nav>`);
     const name = el.querySelector<HTMLElement>(".ui-snav__brand-name")!;
