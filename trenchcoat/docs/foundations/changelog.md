@@ -2,6 +2,11 @@
 
 # Changelog
 
+## 0.42.2 – Side Nav: long labels wrap instead of being cut off; a tall list scrolls under the head
+
+- **[Side Nav](../components/side-nav.md):** an item's label, the brand's name and subtitle, and a section heading wrap onto a second line when they're too long for the bar, and the item grows to hold them, instead of being cut off with an ellipsis. Text spacing applied by a reader (WCAG 1.4.12) no longer hides the end of a long label such as "Reference architectures". Short labels look as before.
+- **[Side Nav](../components/side-nav.md):** when the items are taller than the bar (a short window, or a rail with many items), the bar scrolls and its head keeps its height. Before, the head was squeezed, so in the rail the collapse button sat over the first item – and failed the 24px target-size check.
+
 ## 0.42.1 – Segmented Control: labels never cut off by text spacing
 
 - **[Segmented Control](../components/segmented-control.md):** an option is never narrower than its content. Text spacing applied after the control renders (a reader's style sheet, WCAG 1.4.12) or a longer label widened the content at once, while the option kept its measured width for a frame and then glided to the new one – cutting the label off meanwhile. It now widens at once; shrinking still glides.

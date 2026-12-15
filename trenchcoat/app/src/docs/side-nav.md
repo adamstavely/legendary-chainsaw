@@ -56,8 +56,9 @@ The brand takes its size and the space under it from the page too:
 | `--tc-snav-head-gap` | The space between the brand's row and the first item, open or as a rail | `--tc-space-2`, the space between the bar's other parts |
 
 A 32px logo and an xl name (`--tc-snav-brand-size: var(--tc-font-size-xl)`) fit beside the collapse button at the
-default width for a short name like a product's; a longer one is cut off with an ellipsis. Folded into the rail, the
-logo stays centred.
+default width for a short name like a product's; a longer one wraps onto a second line rather than being cut off, as
+do a long subtitle, section heading or item label, and text spacing (WCAG 1.4.12) never hides any of them. Folded
+into the rail, the logo stays centred.
 
 ## Keyboard
 
