@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.42.2 – Side Nav: long labels wrap instead of being cut off
+
+- **[Side Nav](#/side-nav):** an item's label, the brand's name and subtitle, and a section heading wrap onto a second line when they're too long for the bar, and the item grows to hold them, instead of being cut off with an ellipsis. Text spacing applied by a reader (WCAG 1.4.12) no longer hides the end of a long label such as "Reference architectures". Short labels look as before.
+
 ## 0.42.1 – Segmented Control: labels never cut off by text spacing
 
 - **[Segmented Control](#/segmented-control):** an option is never narrower than its content. Text spacing applied after the control renders (a reader's style sheet, WCAG 1.4.12) or a longer label widened the content at once, while the option kept its measured width for a frame and then glided to the new one – cutting the label off meanwhile. It now widens at once; shrinking still glides.

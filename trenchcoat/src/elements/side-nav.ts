@@ -274,11 +274,11 @@ export class TcSideNav extends TcElement {
    --tc-snav-logo-size on tc-side-nav. The logo never grows past the rail's inner width, so the rail can centre it */
 .ui-snav__brand { display: flex; flex: 1; align-items: center; gap: var(--tc-space-2); min-width: 0; color: var(--tc-text-primary); font-weight: var(--tc-snav-brand-weight, var(--tc-font-weight-semibold)); text-decoration: none; border-radius: var(--tc-radius-md); }
 /* A line height relative to the name's own size (--tc-snav-brand-line-height, 1.2 by default), so a large name isn't
-   clipped by the bar's fixed one */
-.ui-snav__brand-name { overflow: hidden; font-size: var(--tc-snav-brand-size, 1em); line-height: var(--tc-snav-brand-line-height, 1.2); text-overflow: ellipsis; white-space: nowrap; }
+   clipped by the bar's fixed one. A name, subtitle or section too long for the bar wraps rather than being cut off */
+.ui-snav__brand-name { font-size: var(--tc-snav-brand-size, 1em); line-height: var(--tc-snav-brand-line-height, 1.2); overflow-wrap: anywhere; }
 /* The subtitle sits under the name, smaller and quieter (--tc-snav-brand-subtitle-size, --tc-font-size-xs by default) */
 .ui-snav__brand-text { display: flex; flex-direction: column; min-width: 0; }
-.ui-snav__brand-subtitle { overflow: hidden; font-size: var(--tc-snav-brand-subtitle-size, var(--tc-font-size-xs)); font-weight: var(--tc-font-weight-regular); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); text-overflow: ellipsis; white-space: nowrap; }
+.ui-snav__brand-subtitle { font-size: var(--tc-snav-brand-subtitle-size, var(--tc-font-size-xs)); font-weight: var(--tc-font-weight-regular); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); overflow-wrap: anywhere; }
 .ui-snav__logo { display: grid; flex: none; place-items: center; width: min(var(--tc-snav-logo-size, 28px), var(--tc-snav-rail) - 2 * var(--tc-space-2)); aspect-ratio: 1; }
 .ui-snav__logo > * { max-width: 100%; max-height: 100%; }
 .ui-snav__toggle { display: grid; flex: none; place-items: center; width: var(--tc-control-h-md); height: var(--tc-control-h-md); border-radius: var(--tc-radius-md); color: var(--tc-icon-muted); }
@@ -286,7 +286,7 @@ export class TcSideNav extends TcElement {
 .ui-snav__toggle svg { width: var(--tc-snav-icon); height: var(--tc-snav-icon); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 .ui-snav__nav { display: flex; flex: 1 0 auto; flex-direction: column; gap: var(--tc-space-3); }
-.ui-snav__section { margin: 0 0 var(--tc-space-1); padding: 0 var(--tc-space-2); font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ui-snav__section { margin: 0 0 var(--tc-space-1); padding: 0 var(--tc-space-2); font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); overflow-wrap: anywhere; }
 /* The space between items is --tc-snav-item-gap and an item's least height --tc-snav-item-height, open or as a rail */
 .ui-snav__list { display: flex; flex-direction: column; gap: var(--tc-snav-item-gap, var(--tc-space-0-5)); margin: 0; padding: 0; list-style: none; }
 
@@ -314,7 +314,9 @@ export class TcSideNav extends TcElement {
 .ui-snav__link[aria-disabled="true"] .ui-snav__icon { color: inherit; }
 .ui-snav__icon > svg { width: 100%; height: 100%; }
 .ui-snav__initial { border-radius: var(--tc-radius-sm); background: var(--tc-fill-default); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-semibold); }
-.ui-snav__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Text never cut off: a label too long for the bar, or widened by text spacing (WCAG 1.4.12), wraps onto a second
+   line, and the item grows to fit it */
+.ui-snav__label { flex: 1; min-width: 0; padding-block: var(--tc-space-1); line-height: var(--tc-line-height-tight); overflow-wrap: anywhere; }
 .ui-snav__badge { display: inline-grid; flex: none; place-items: center; min-width: var(--tc-pill-h); height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); color: var(--tc-text-secondary); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-none); font-variant-numeric: tabular-nums; }
 .ui-snav__dot { display: none; }
 

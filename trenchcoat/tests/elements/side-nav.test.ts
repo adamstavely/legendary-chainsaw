@@ -251,7 +251,7 @@ describe("tc-side-nav", () => {
     expect(sub.getBoundingClientRect().top).toBeGreaterThanOrEqual(name.getBoundingClientRect().bottom - 1);
     expect(parseFloat(getComputedStyle(sub).fontSize)).toBeLessThan(parseFloat(getComputedStyle(name).fontSize));
     expect(getComputedStyle(sub).color).not.toBe(getComputedStyle(name).color);
-    expect(getComputedStyle(sub).textOverflow).toBe("ellipsis");
+    expect(getComputedStyle(sub).overflowWrap).toBe("anywhere");
     el.collapsed = true;
     await el.updateComplete;
     expect(sub.getBoundingClientRect().width).toBeLessThanOrEqual(1);
@@ -268,7 +268,37 @@ describe("tc-side-nav", () => {
     expect(parseFloat(getComputedStyle(name).lineHeight)).toBeCloseTo(48 * 1.2, 0);
     expect(name.getBoundingClientRect().height).toBeGreaterThanOrEqual(48);
     expect(name.scrollHeight).toBeLessThanOrEqual(name.clientHeight + 1);
-    expect(getComputedStyle(name).textOverflow).toBe("ellipsis");
+    expect(getComputedStyle(name).textOverflow).not.toBe("ellipsis");
+  });
+
+  test("text too long for the bar, or widened by text spacing (WCAG 1.4.12), wraps: no label, brand or section is cut off", async () => {
+    const long: SideNavItem[] = [
+      { id: "ref", label: "Reference architectures", href: "#ref", icon: icon(), section: "Governance and standards" },
+      { id: "radar", label: "Tech radar", href: "#radar", icon: icon(), section: "Governance and standards", badge: 3 },
+    ];
+    const el = await fixture<TcSideNav>(
+      html`<tc-side-nav brand="Mission Control for platforms" brand-subtitle="Live architecture, from the code" brand-href="#home" collapsible current="ref" .items=${long} style="width: 200px; height: 480px"></tc-side-nav>`,
+    );
+    const style = document.createElement("style");
+    style.textContent = "* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }";
+    document.head.append(style);
+    try {
+      const parts = [...el.querySelectorAll<HTMLElement>(".ui-snav__label, .ui-snav__brand-name, .ui-snav__brand-subtitle, .ui-snav__section")];
+      expect(parts.length).toBe(5);
+      const cut = parts.filter((p) => p.scrollWidth > p.clientWidth + 1 || p.scrollHeight > p.clientHeight + 1).map(text);
+      expect(cut).toEqual([]);
+      // The long label takes two lines, inside its item, and the item grows to hold it
+      const item = el.querySelector<HTMLElement>('[data-index="0"] .ui-snav__link')!;
+      const label = item.querySelector<HTMLElement>(".ui-snav__label")!;
+      expect(text(label)).toBe("Reference architectures");
+      expect(label.getBoundingClientRect().height).toBeGreaterThan(30);
+      expect(item.getBoundingClientRect().bottom).toBeGreaterThanOrEqual(label.getBoundingClientRect().bottom);
+      // The badge keeps to its own size beside it
+      const badge = el.querySelector<HTMLElement>(".ui-snav__badge")!;
+      expect(badge.scrollWidth).toBeLessThanOrEqual(badge.clientWidth + 1);
+    } finally {
+      style.remove();
+    }
   });
 
   test("the page sizes the brand: name size and weight, logo box; defaults keep today's look; the rail centres a capped logo", async () => {
