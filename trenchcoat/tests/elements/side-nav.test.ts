@@ -271,6 +271,22 @@ describe("tc-side-nav", () => {
     expect(getComputedStyle(name).textOverflow).not.toBe("ellipsis");
   });
 
+  test("items taller than the bar: it scrolls, and the head is never squeezed over the first item, open or as a rail", async () => {
+    const many: SideNavItem[] = Array.from({ length: 16 }, (_, i) => ({ id: `i${i}`, label: `Item ${i}`, href: `#i${i}`, icon: icon() }));
+    const el = await fixture<TcSideNav>(html`<tc-side-nav brand="Archmap" brand-subtitle="Live architecture" brand-href="#home" collapsible .brandIcon=${icon()} .items=${many} style="height: 320px"></tc-side-nav>`);
+    for (const collapsed of [false, true]) {
+      el.collapsed = collapsed;
+      await el.updateComplete;
+      await finish(el);
+      const bar = el;
+      expect(bar.scrollHeight, collapsed ? "rail" : "open").toBeGreaterThan(bar.clientHeight);
+      const first = el.querySelector<HTMLElement>(".ui-snav__link")!.getBoundingClientRect();
+      for (const part of el.querySelectorAll<HTMLElement>(".ui-snav__toggle, .ui-snav__brand")) {
+        expect(part.getBoundingClientRect().bottom, `${part.className} ${collapsed ? "rail" : "open"}`).toBeLessThanOrEqual(first.top + 0.5);
+      }
+    }
+  });
+
   test("text too long for the bar, or widened by text spacing (WCAG 1.4.12), wraps: no label, brand or section is cut off", async () => {
     const long: SideNavItem[] = [
       { id: "ref", label: "Reference architectures", href: "#ref", icon: icon(), section: "Governance and standards" },

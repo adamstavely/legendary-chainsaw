@@ -264,8 +264,9 @@ export class TcSideNav extends TcElement {
 [data-ui="snav"][collapsed] > :not(.ui-snav__head, .ui-snav__nav, .tc-sr-only, [slot="brand"]) { display: none; }
 
 /* The space under the head is --tc-snav-head-gap: the host's gap plus whatever more (or less) the page asks for, so the
-   gap between the other children stays as it is */
-.ui-snav__head { display: flex; align-items: center; gap: var(--tc-space-1); min-height: var(--tc-control-h-md); margin-block-end: calc(var(--tc-snav-head-gap, var(--tc-space-2)) - var(--tc-space-2)); padding: 0 var(--tc-space-1); }
+   gap between the other children stays as it is. It never shrinks: when the items are taller than the bar, the bar
+   scrolls rather than squeezing the brand and the collapse button over the first item */
+.ui-snav__head { display: flex; flex: none; align-items: center; gap: var(--tc-space-1); min-height: var(--tc-control-h-md); margin-block-end: calc(var(--tc-snav-head-gap, var(--tc-space-2)) - var(--tc-space-2)); padding: 0 var(--tc-space-1); }
 [data-ui="snav"][collapsed] .ui-snav__head { flex-direction: column; padding: 0; }
 /* Without a brand (it's in the app's header, say), the collapse button keeps to the end of the bar, as it does beside one */
 .ui-snav__head[data-brandless] { justify-content: flex-end; }
